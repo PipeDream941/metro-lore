@@ -56,17 +56,46 @@ export interface WalkingConnection {
 
 export interface NetworkSource {
   title?: string
+  url?: string
   publisherCredit?: string
   receivedDate?: string
   scope?: string
 }
 
+export interface MapReference {
+  title: string
+  url: string
+}
+
 export interface DistrictOverlay {
   scope: string
+  credit?: MapReference
   bounds?: { x0: number; y0: number; x1: number; y1: number }
-  references: { title: string; url: string }[]
+  references: MapReference[]
   regions: { id: string; name: string; boundary: string; label: Coord }[]
 }
+
+/** Supplementary geography has no route IDs, stops, fares or tour steps of its own. */
+export interface MapContext {
+  /** Old place names and themes found in the station texts. */
+  searchExamples?: string[]
+  roads?: {
+    name: string
+    extent: string
+    path: string
+    label: Coord & { angle?: number }
+    reference: MapReference
+  }[]
+  crossing?: {
+    name: string
+    ports: (Coord & { name: string; checkpoint: string; stationIds: string[] })[]
+    via: Coord & { name: string }
+    towards: string
+    references: MapReference[]
+  }
+}
+
+export type MapLayers = Record<'districts' | 'roads' | 'hk', boolean>
 
 export interface CityNetwork {
   cityId: string
@@ -75,6 +104,7 @@ export interface CityNetwork {
   viewBox: [number, number, number, number]
   source?: NetworkSource
   districtOverlay?: DistrictOverlay
+  context?: MapContext
   lines: Line[]
   stations: Station[]
   outOfGateTransfers?: [string, string][]

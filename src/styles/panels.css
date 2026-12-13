@@ -964,7 +964,7 @@ kbd {
 .lp-stop.is-planned .lp-dot {
   border-style: dashed;
 }
-.lp-stop.has-lore .lp-dot::after {
+.lp-stop.has-note .lp-dot::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -1149,7 +1149,7 @@ kbd {
 .strip-stop.is-xfer i {
   border-color: var(--ink);
 }
-.strip-stop.has-lore i {
+.strip-stop.has-note i {
   background: var(--accent);
   border-color: var(--panel-solid);
   box-shadow: 0 0 0 1.4px var(--accent);
@@ -1351,14 +1351,21 @@ kbd {
   letter-spacing: 0.04em;
   color: var(--ink);
 }
-.pi-name mark {
+.pi-name mark,
+.pi-excerpt mark {
   background: none;
   color: var(--accent);
 }
-.pi-en {
+.pi-excerpt, .pi-en {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+.pi-excerpt {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.pi-en {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 14px;
@@ -1383,6 +1390,8 @@ kbd {
   color: var(--muted);
 }
 .palette-featured {
+  max-height: 52dvh;
+  overflow-y: auto;
   padding: 14px 18px 18px;
   border-top: 1px solid var(--hairline);
 }
@@ -1397,6 +1406,8 @@ kbd {
   gap: 6px;
   margin-top: 10px;
 }
+.pf-keywords { margin-bottom: 16px; }
+.pf-keywords .pf-chip { color: var(--accent); }
 .pf-chip {
   height: 28px;
   padding: 0 11px;
@@ -1564,6 +1575,18 @@ kbd {
 /* ───────────────────────── Small screens ───────────────────────── */
 
 @media (max-width: 720px) {
+  .palette-field input { font-size: 16px; }
+  .palette-item {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px 8px;
+    min-height: 58px;
+    height: auto;
+    padding-block: 8px;
+  }
+  .pi-lines, .pi-lore { grid-row: 1; }
+  .pi-lines { grid-column: 2; }
+  .pi-lore { grid-column: 3; }
+  .pi-excerpt, .pi-en { grid-column: 1 / -1; grid-row: 2; }
   .masthead {
     top: 14px;
     left: 16px;

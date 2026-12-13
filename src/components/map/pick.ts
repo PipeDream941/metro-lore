@@ -24,6 +24,8 @@ export interface PickView {
   names: OverviewLabel[]
   /** The line whose page is showing. */
   openLine?: string | null
+  /** At the smallest district view only highlighted terminal plates are visible. */
+  visiblePlates?: string[]
 }
 
 interface Reach {
@@ -57,7 +59,7 @@ function nearestOn(a: Pt, b: Pt, p: Pt): Pt {
 }
 
 /** `p` is in map units. */
-export function pickAt(scene: Scene, p: Pt, { k, pointer, names, openLine }: PickView): Hit | null {
+export function pickAt(scene: Scene, p: Pt, { k, pointer, names, openLine, visiblePlates }: PickView): Hit | null {
   const reach = REACH[pointer]
   const overview = k < LOD_LABELS
   const named = new Set(overview ? names.map((n) => n.id) : [])
@@ -90,7 +92,7 @@ export function pickAt(scene: Scene, p: Pt, { k, pointer, names, openLine }: Pic
 
   // A line's number plate at the end of its track is the line itself.
   for (const b of scene.badges) {
-    if (b.lineId === openLine) continue
+    if (b.lineId === openLine || (visiblePlates && !visiblePlates.includes(b.lineId))) continue
     const dx = (p.x - b.x) * k - b.ox
     const dy = (p.y - b.y) * k - b.oy
     if (Math.abs(dx) <= b.w / 2 + reach.plate && Math.abs(dy) <= b.h / 2 + reach.plate) {

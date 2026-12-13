@@ -1,0 +1,229 @@
+/* The layer key and the geographic reference marks below the rail diagram. */
+.tool-layers { position: relative; }
+.tool-layers i {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.toolbar:has(.layer-menu) { z-index: 24; }
+.layer-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(296px, 100vw - 28px);
+  max-height: calc(100dvh - 136px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 17px;
+  padding: 6px;
+  color: var(--ink);
+  box-shadow: var(--shadow-panel);
+  animation: fade-in 0.18s ease both;
+}
+.layer-option {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 26px 1fr 26px;
+  gap: 11px;
+  align-items: center;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 12px 10px;
+  border-radius: 11px;
+}
+.layer-option:hover,
+.layer-locate:hover { background: var(--sunken); }
+.layer-option small,
+.layer-menu p {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  opacity: 0.82;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.layer-option small { margin-top: 3px; text-wrap: balance; }
+.layer-menu p {
+  border-top: 1px solid var(--hairline);
+  margin: 5px 10px 3px;
+  padding: 10px 0 2px;
+}
+.layer-locate {
+  color: var(--accent);
+  font-size: 12px;
+  padding: 4px 9px;
+  margin: -4px 0 5px 38px;
+  border-radius: 6px;
+}
+.layer-sample { display: block; width: 25px; }
+.sample-districts {
+  height: 16px;
+  border-radius: 4px;
+  border: 1px dashed var(--ink-soft);
+  background: color-mix(in srgb, #529889 13%, transparent);
+}
+.sample-roads {
+  height: 5px;
+  border-block: 1px solid var(--road-ink);
+  background: var(--road-fill);
+}
+.sample-hk {
+  position: relative;
+  height: 2px;
+  background: var(--crossing-ink);
+}
+.sample-hk::before, .sample-hk::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--crossing-ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.sample-hk::after { right: 0; }
+.layer-switch {
+  display: block;
+  width: 26px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--hairline-strong);
+  transition: background-color 0.2s;
+}
+.layer-switch::after {
+  content: '';
+  display: block;
+  background: #fffdf7;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  box-shadow: var(--shadow-soft);
+  transition: translate 0.22s var(--ease-out-quint);
+}
+.layer-option[aria-pressed='true'] .layer-switch { background: var(--accent); }
+.layer-option[aria-pressed='true'] .layer-switch::after { translate: 10px; }
+
+.map-credit {
+  position: fixed;
+  bottom: 20px;
+  right: 76px;
+  z-index: 11;
+  border-radius: 5px;
+  padding: 3px 5px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  background: var(--panel);
+}
+.map-credit:hover, .about-src a:hover { text-decoration: underline; }
+.app[data-panel='open'] .map-credit { right: 500px; bottom: 92px; }
+/* Leave the masthead clear when a reading panel consumes the right side. */
+@media (min-width: 1021px) and (max-width: 1199px) {
+  .app[data-panel='open'] .tool-search > span,
+  .app[data-panel='open'] .tool-search > kbd,
+  .app[data-panel='open'] .tool-layers > span { display: none; }
+}
+@media (max-width: 1020px) {
+  .tool-layers span { display: none; }
+  .app[data-panel='open'] .layer-menu {
+    max-height: calc(100dvh - 172px);
+    max-width: calc(100vw - 460px);
+  }
+  .app[data-panel='open'] .map-credit { right: 448px; bottom: 112px; }
+  .map-credit { bottom: 65px; }
+}
+@media (max-width: 720px) {
+  .map-credit {
+    left: 10px;
+    right: auto;
+    top: 64px;
+    bottom: auto;
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .map-credit { top: 103px; }
+}
+
+:root {
+  --road-ink: #967042;
+  --road-fill: #efe1c7;
+  --crossing-ink: #3c758f;
+}
+:root[data-theme='dark'] {
+  --road-ink: #d3ae77;
+  --road-fill: #403728;
+  --crossing-ink: #79b4cd;
+}
+.road-layer, .crossing-layer { animation: fade-in 0.28s ease both; }
+/* On a phone at city scale the terminal numbers cover the districts. Selected routes
+   keep their numbers via the separate highlight group, and the legend stays in reach. */
+.map[data-detail='small'][data-districts='true'] .map-base > .badges { visibility: hidden; }
+.road-layer path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.road-edge {
+  stroke: var(--road-ink);
+  stroke-width: calc(2px + 3.2px * var(--ks));
+  stroke-opacity: 0.65;
+}
+.road-surface {
+  stroke: var(--road-fill);
+  stroke-width: calc(2px + 1.4px * var(--ks));
+}
+.road-label, .crossing-layer text {
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  stroke: var(--paper);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.road-label { fill: var(--road-ink); }
+.crossing-track, .crossing-stop, .crossing-arrow {
+  fill: none;
+  stroke: var(--crossing-ink);
+  stroke-width: calc(2px + 1.5px * var(--ks));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.crossing-stop { fill: var(--paper); stroke-width: 1.7px; }
+.crossing-arrow { stroke-width: 1.7px; }
+.crossing-layer text { fill: var(--crossing-ink); }
+.crossing-layer .crossing-stop-name { font-size: 12px; fill: var(--ink-soft); }
+.crossing-layer .crossing-gate,
+.crossing-layer .crossing-destination { font-weight: 400; }
+[data-detail='large'] .crossing-title { font-size: 14px; letter-spacing: 0.16em; }
+.crossing-compact,
+[data-detail='small'] :is(.road-label, .crossing-stop-name, .crossing-destination, .crossing-title),
+[data-detail='medium'] .crossing-gate,
+[data-detail='small'] .crossing-gate { display: none; }
+[data-detail='small'] .crossing-compact { display: block; font-size: 10px; }
+[data-detail='small'] .crossing-stop { r: 2.2px; stroke-width: 1.2px; }
+[data-detail='medium'] .crossing-stop { r: 2.6px; stroke-width: 1.4px; }
+
+.port-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--crossing-ink);
+  background: color-mix(in srgb, var(--crossing-ink) 7%, transparent);
+}
+.port-link:hover { background: color-mix(in srgb, var(--crossing-ink) 13%, transparent); }
+.port-link svg { flex: none; }

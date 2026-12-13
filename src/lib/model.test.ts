@@ -65,6 +65,14 @@ describe('shenzhen network model', () => {
   })
 
   it('resolves lore by id and shares it across same-named stations', () => {
+    expect(lore).toHaveLength(new Set(model.stations.map((s) => s.name)).size)
+    expect(model.lore.size).toBe(model.stations.length)
+    const articles = new Map<string, LoreEntry>()
+    for (const { id, name } of model.stations) {
+      const entry = model.lore.get(id)!
+      if (articles.has(name)) expect(entry, name).toBe(articles.get(name))
+      articles.set(name, entry)
+    }
     for (const entry of lore) {
       if (model.stationById.has(entry.stationId)) expect(model.lore.get(entry.stationId)).toBe(entry)
     }
@@ -74,14 +82,11 @@ describe('shenzhen network model', () => {
     }
   })
 
-  it('finds the nearest researched stations along a line', () => {
-    const withLore = [...model.lore.keys()]
-    if (!withLore.length) return
-    const line = model.lineById.get(model.stationById.get(withLore[0]!)!.lines[0]!)!
-    const plain = line.stationIds.find((id) => !model.lore.has(id))
-    if (!plain) return
-    const near = nearestLore(model, plain, line.id)
-    expect(near.prev ?? near.next).toBeTruthy()
+  it('finds neighbouring stories even if a future city is only partly researched', () => {
+    const sample = buildModel(network, lore.filter((e) => e.stationId !== 'sz-车公庙'))
+    const near = nearestLore(sample, 'sz-车公庙', 'line-1')
+    expect(near.prev?.hops).toBe(1)
+    expect(near.next?.hops).toBe(1)
   })
 })
 

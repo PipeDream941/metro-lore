@@ -1,9 +1,119 @@
-import { memo, type CSSProperties } from 'react'
+/** The SVG of the map, one memoised layer for each kind of thing in scene.ts. */
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { memo, type CSSProperties, type ReactNode } from 'react'
 import type { DistrictOverlay } from '../../types/network'
 import type { OverviewLabel, Scene } from './scene'
 
 const cls = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
 const vars = (v: Record<string, string | number>) => v as CSSProperties
+
+/** One reusable SVG group per set of lines, so a transfer belongs to either spotlight. */
+function byLines<T extends { lines: string }>(kind: string, items: T[], render: (item: T) => ReactNode) {
+  const groups = new Map<string, T[]>()
+  for (const item of items) {
+    const group = groups.get(item.lines)
+    if (group) group.push(item)
+    else groups.set(item.lines, [item])
+  }
+  return Array.from(groups, ([lines, group]) => (
+    <g key={lines} id={groupId(kind, lines)}>
+      {group.map(render)}
+    </g>
+  ))
+}
+
+/** Tracks and stops use map units, badges and overview names use screen pixels. */
+interface LayerProps {
+  scene: Scene
+  lines?: string[]
+}
+
+/** A shared marker, name or connection is painted once, even at a four-line station. */
+const belongs = (group: string, lines: string[]) => group.split(' ').some((id) => lines.includes(id))
+
+/** Match a highlight to its source without copying paths, text or live station classes. */
+const groupId = (kind: string, lines: string) => `metro-${kind}-${lines.replaceAll(' ', '+')}`
+
+/** Crossfade whole sets, leaving the backing layer untouched. */
+function Highlight({ lines, children }: { lines: string[]; children: ReactNode }) {
+  const reduced = useReducedMotion()
+  return (
+    <g className="map-highlight">
+      <AnimatePresence initial={false}>
+        <motion.g
+          key={lines.join(' ')}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: reduced ? 0 : 0.36, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </motion.g>
+      </AnimatePresence>
+    </g>
+  )
+}
+
+/** The whole network fades as a unit. Reuse the tracks in the map's original paint order. */
+export const Tracks = memo(function Tracks({ scene, lines, playing }: LayerProps & { playing: boolean }) {
+  return (
+    <>
+      <g className="map-base">
+        <Lines scene={scene} playing={playing} />
+        <Links scene={scene} playing={playing} />
+      </g>
+      {lines && (
+        <Highlight lines={lines}>
+          {scene.lines.map((l) => lines.includes(l.id) && <use key={l.id} href={`#metro-track-${l.id}`} />)}
+          {scene.through.map((t, i) => belongs(t.lines, lines) && <use key={t.key} href={`#metro-through-${i}`} />)}
+          {scene.outOfGate.map((t, i) => belongs(t.lines, lines) && <use key={t.key} href={`#metro-transfer-${i}`} />)}
+        </Highlight>
+      )}
+    </>
+  )
+})
+
+/** The two name layers follow the same zoom thresholds in both copies. */
+export const Stops = memo(function Stops({ scene, lines }: LayerProps) {
+  const groups = new Set<string>()
+  if (lines) for (const s of scene.stations) if (belongs(s.lines, lines)) groups.add(s.lines)
+  const highlight = (kind: string) => Array.from(groups, (group) => <use key={group} href={`#${groupId(kind, group)}`} />)
+  return (
+    <>
+      <g className="map-base">
+        <Stations scene={scene} />
+        <Labels scene={scene} />
+      </g>
+      {lines && (
+        <Highlight lines={lines}>
+          {highlight('stop')}
+          <g className="lb-layer lb-layer-cn">{highlight('cn')}</g>
+          <g className="lb-layer lb-layer-en">{highlight('en')}</g>
+        </Highlight>
+      )}
+    </>
+  )
+})
+
+/** Reference the moving anchors so the camera only ever positions each pin once. */
+export const Pins = memo(function Pins({ scene, lines, items }: LayerProps & { items: OverviewLabel[] }) {
+  return (
+    <>
+      <g className="map-base">
+        <Badges scene={scene} />
+        <Overview scene={scene} items={items} />
+      </g>
+      {lines && (
+        <Highlight lines={lines}>
+          {scene.badges.map((b, i) => lines.includes(b.lineId) && <use key={b.key} href={`#metro-badge-${i}`} />)}
+          <g className="ov">
+            {items.map((o) => belongs(o.lines, lines) && <use key={o.id} href={`#metro-name-${o.id}`} />)}
+          </g>
+        </Highlight>
+      )}
+    </>
+  )
+})
 
 export const Districts = memo(function Districts({ overlay, visible }: { overlay: DistrictOverlay; visible: boolean }) {
   return (
@@ -37,7 +147,7 @@ export const Frames = memo(function Frames({ scene }: { scene: Scene }) {
   )
 })
 
-export const Lines = memo(function Lines({ scene, playing }: { scene: Scene; playing: boolean }) {
+const Lines = memo(function Lines({ scene, playing }: { scene: Scene; playing: boolean }) {
   const draw = playing ? 'ln-draw' : ''
   const len = playing ? { pathLength: 1 } : {}
   return (
@@ -46,7 +156,7 @@ export const Lines = memo(function Lines({ scene, playing }: { scene: Scene; pla
         const trunkTiming = vars({ '--delay': `${l.delay}ms`, '--dur': `${l.dur}ms` })
         const plannedTiming = vars({ '--delay': `${l.delay + l.dur}ms` })
         return (
-          <g key={l.id} className="ln-g lc" data-line={l.id} style={vars({ '--c': l.color, '--lw': `${l.lw}px` })}>
+          <g key={l.id} id={`metro-track-${l.id}`} className="ln-g lc" data-line={l.id} style={vars({ '--c': l.color, '--lw': `${l.lw}px` })}>
             <path className={cls('ln ln-casing', draw)} d={l.trunk} style={trunkTiming} {...len} />
             {l.branches.map((b, i) => (
               <path key={i} className={cls('ln ln-casing', draw)} d={b.d} style={vars({ '--delay': `${b.delay}ms`, '--dur': `${b.dur}ms` })} {...len} />
@@ -64,12 +174,12 @@ export const Lines = memo(function Lines({ scene, playing }: { scene: Scene; pla
   )
 })
 
-export const Links = memo(function Links({ scene, playing }: { scene: Scene; playing: boolean }) {
+const Links = memo(function Links({ scene, playing }: { scene: Scene; playing: boolean }) {
   const end = scene.introEnd - 700
   return (
     <g className={cls('links', playing && 'fade-draw')} style={vars({ '--delay': `${end}ms` })}>
       {scene.through.map((t, i) => (
-        <g key={t.key} className="thru" data-lines={t.lines} style={vars({ '--lw': `${t.lw}px` })}>
+        <g key={t.key} id={`metro-through-${i}`} style={vars({ '--lw': `${t.lw}px` })}>
           <defs>
             <linearGradient id={`thru-${i}`} gradientUnits="userSpaceOnUse" x1={t.a.x} y1={t.a.y} x2={t.b.x} y2={t.b.y}>
               <stop className="lc" offset="0" style={vars({ '--c': t.colorA, stopColor: 'var(--lc)' })} />
@@ -80,17 +190,17 @@ export const Links = memo(function Links({ scene, playing }: { scene: Scene; pla
           <line className="ln ln-through" x1={t.a.x} y1={t.a.y} x2={t.b.x} y2={t.b.y} stroke={`url(#thru-${i})`} />
         </g>
       ))}
-      {scene.outOfGate.map((o) => (
-        <line key={o.key} className="xfer-link" data-lines={o.lines} x1={o.a.x} y1={o.a.y} x2={o.b.x} y2={o.b.y} />
+      {scene.outOfGate.map((o, i) => (
+        <line key={o.key} id={`metro-transfer-${i}`} className="xfer-link" x1={o.a.x} y1={o.a.y} x2={o.b.x} y2={o.b.y} />
       ))}
     </g>
   )
 })
 
-export const Stations = memo(function Stations({ scene }: { scene: Scene }) {
+const Stations = memo(function Stations({ scene }: { scene: Scene }) {
   return (
     <g className="stations">
-      {scene.stations.map((s) => (
+      {byLines('stop', scene.stations, (s) => (
         <g
           key={s.id}
           className={cls('st lc', s.xfer && 'is-xfer', s.planned && 'is-planned')}
@@ -100,9 +210,9 @@ export const Stations = memo(function Stations({ scene }: { scene: Scene }) {
           style={vars({ '--c': s.color, '--d': `${Math.round(s.delay)}ms` })}
         >
           <g className="st-pop">
-            {s.lore && <circle className="st-glow" r={s.r + 5.5} />}
+            {s.hasNote && <circle className="st-glow" r={s.r + 5.5} />}
             <circle className="st-ring" r={s.r} />
-            {s.lore && <circle className="st-lore" r={s.xfer ? 2 : 1.55} />}
+            {s.hasNote && <circle className="st-lore" r={s.xfer ? 2 : 1.55} />}
           </g>
         </g>
       ))}
@@ -111,14 +221,14 @@ export const Stations = memo(function Stations({ scene }: { scene: Scene }) {
 })
 
 /**
- * Chinese and English names live in two flat layers so a zoom-level change fades
+ * Chinese and English names live in separate layers so a zoom-level change fades
  * two groups instead of starting hundreds of per-label transitions mid-flight.
  */
-export const Labels = memo(function Labels({ scene }: { scene: Scene }) {
+const Labels = memo(function Labels({ scene }: { scene: Scene }) {
   return (
     <g className="labels">
       <g className="lb-layer lb-layer-cn">
-        {scene.labels.map((l) => (
+        {byLines('cn', scene.labels, (l) => (
           <text
             key={l.id}
             className={cls('lb lb-cn', l.xfer && 'is-xfer', l.planned && 'is-planned', l.halo && 'has-halo')}
@@ -134,7 +244,7 @@ export const Labels = memo(function Labels({ scene }: { scene: Scene }) {
         ))}
       </g>
       <g className="lb-layer lb-layer-en">
-        {scene.labels.map((l) =>
+        {byLines('en', scene.labels, (l) =>
           l.en.length ? (
             <text key={l.id} className={cls('lb lb-en', l.halo && 'has-halo')} data-sid={l.id} data-lines={l.lines} fontSize={l.fsEn} textAnchor={l.p.anchor}>
               {l.en.map((t, i) => (
@@ -150,12 +260,12 @@ export const Labels = memo(function Labels({ scene }: { scene: Scene }) {
   )
 })
 
-export const Badges = memo(function Badges({ scene }: { scene: Scene }) {
+const Badges = memo(function Badges({ scene }: { scene: Scene }) {
   return (
     <g className="badges">
-      {scene.badges.map((b) => (
-        <g key={b.key} className="bdg-wrap" data-lines={b.lineId}>
-          <g className="bdg lc" style={vars({ '--x': `${b.x}px`, '--y': `${b.y}px`, '--c': b.color, '--d': `${Math.round(b.delay)}ms` })}>
+      {scene.badges.map((b, i) => (
+        <g key={b.key} id={`metro-badge-${i}`}>
+          <g className="bdg lc" data-x={b.x} data-y={b.y} style={vars({ '--c': b.color, '--d': `${Math.round(b.delay)}ms` })}>
             <g className="bdg-body" transform={`translate(${b.ox} ${b.oy})`}>
               <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={3.6} />
               <text y={3.6} textAnchor="middle" fill={b.ink}>
@@ -169,13 +279,13 @@ export const Badges = memo(function Badges({ scene }: { scene: Scene }) {
   )
 })
 
-export const Overview = memo(function Overview({ scene, items }: { scene: Scene; items: OverviewLabel[] }) {
+const Overview = memo(function Overview({ scene, items }: { scene: Scene; items: OverviewLabel[] }) {
   return (
     <g className="ov">
       {items.map((o) => {
         const s = scene.stationById.get(o.id)!
         return (
-          <g key={o.id} className="ov-item" data-sid={o.id} data-lines={o.lines} style={vars({ '--x': `${s.x}px`, '--y': `${s.y}px`, '--d': `${Math.round(s.delay + 260)}ms` })}>
+          <g key={o.id} id={`metro-name-${o.id}`} className="ov-item" data-sid={o.id} data-lines={o.lines} data-x={s.x} data-y={s.y} style={vars({ '--d': `${Math.round(s.delay + 260)}ms` })}>
             <text className={cls(o.halo && 'has-halo')} x={o.dx} y={o.dy} textAnchor={o.anchor}>
               {o.text}
             </text>

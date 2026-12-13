@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "ui": "node scripts/ui/run.mjs"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "^5.3.1",

@@ -1,0 +1,46 @@
+{
+  "searchExamples": ["水背", "望天湖", "鱼灯舞", "围屋"],
+  "roads": [
+    {
+      "name": "机荷高速",
+      "extent": "机场一带经清湖至荷坳",
+      "path": "M 318 953 L 395 953 Q 415 953 430 938 L 507 861 Q 522 846 545 846 L 722 846 Q 746 846 762 830 L 791 801 Q 807 785 831 785 L 965 785 Q 990 785 1005 800 L 1032 827 Q 1047 842 1072 842 L 1261 842 Q 1285 842 1301 858 L 1366 923 Q 1382 939 1405 939 L 1599 939 Q 1622 939 1638 955 L 1664 981",
+      "label": { "x": 664, "y": 846 },
+      "reference": { "title": "深圳市交通运输局 · 高速公路（G15 机荷高速）", "url": "https://jtys.sz.gov.cn/zwgk/ggqsydw/gsgl/" }
+    },
+    {
+      "name": "龙岗大道",
+      "extent": "布吉至双龙一带",
+      "path": "M 1472 1203 L 1520 1175 Q 1533 1167 1544 1156 L 1902 798",
+      "label": { "x": 1627, "y": 1073, "angle": -45 },
+      "reference": { "title": "深圳市住房和建设局 · “宜居深圳”道路篇", "url": "https://zjj.sz.gov.cn/gkmlpt/content/12/12195/post_12195519.html" }
+    },
+    {
+      "name": "深南大道",
+      "extent": "南头经华侨城至福田中心区",
+      "path": "M 360 1578 L 819 1578 Q 838 1578 853 1563 L 903 1513 Q 917 1499 937 1499 L 1070 1499 Q 1091 1499 1106 1514 L 1141 1549",
+      "label": { "x": 743, "y": 1578 },
+      "reference": { "title": "深圳市第一批地名保护名录 · 深南大道（第 49 至 50 页）", "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=49" }
+    },
+    {
+      "name": "滨海大道",
+      "extent": "沙河东路立交至广深高速一带",
+      "path": "M 613 1808 L 765 1808 Q 783 1808 797 1794 L 857 1734 Q 870 1721 870 1703 L 870 1688",
+      "label": { "x": 714, "y": 1808 },
+      "reference": { "title": "深圳市交通运输局 · 滨海大道（总部基地段）交通综合改造工程", "url": "https://jtys.sz.gov.cn/pcjt/tsjt/content/post_12123186.html" }
+    }
+  ],
+  "crossing": {
+    "name": "港铁东铁线",
+    "ports": [
+      { "name": "落马洲", "checkpoint": "福田口岸", "stationIds": ["sz-福田口岸-4", "sz-福田口岸-10"], "x": 1070, "y": 1930 },
+      { "name": "罗湖", "checkpoint": "罗湖口岸", "stationIds": ["sz-罗湖"], "x": 1475, "y": 1930 }
+    ],
+    "via": { "name": "上水", "x": 1272, "y": 2012 },
+    "towards": "金钟",
+    "references": [
+      { "title": "港铁 · 东铁线过境服务", "url": "https://www.mtr.com.hk/ch/customer/services/to_from_lw_lmc.html" },
+      { "title": "港铁 · 上水与两条口岸支线", "url": "https://www.mtr.com.hk/ch/customer/services/train_service_index.html" }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+/** Station search, opened with / or ⌘K. */
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import type { NetworkModel } from '../../lib/model'
@@ -7,6 +8,7 @@ import { LineMark } from './LineChip'
 
 const spring = { type: 'spring' as const, stiffness: 420, damping: 34 }
 
+/** Mark only the matched text in either the name or the article excerpt. */
 function Highlight({ text, query }: { text: string; query: string }) {
   const i = query ? text.indexOf(query.trim()) : -1
   if (i < 0) return <>{text}</>
@@ -26,6 +28,7 @@ export function SearchPalette({ open, model, onClose, onPick }: { open: boolean;
   const [pinyinReady, setPinyinReady] = useState(false)
   const items = useMemo(() => buildSearchIndex(model), [model])
   const listRef = useRef<HTMLUListElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!open || pinyinReady) return
@@ -44,7 +47,16 @@ export function SearchPalette({ open, model, onClose, onPick }: { open: boolean;
 
   // pinyinReady re-runs the search once initials become available.
   const results = useMemo(() => searchStations(items, query, 8), [items, query, pinyinReady]) // eslint-disable-line react-hooks/exhaustive-deps
-  const featured = useMemo(() => items.filter((it) => it.hasLore).slice(0, 12), [items])
+  const examples = useMemo(
+    () => model.city.context?.searchExamples?.filter((word) => items.some((it) => it.story.includes(word))) ?? [],
+    [model, items],
+  )
+  // Spread the opening suggestions across the city instead of listing the start of the first line.
+  const featured = useMemo(() => {
+    const entries = items.filter((it) => it.hasLore)
+    const count = Math.min(entries.length, examples.length ? 6 : 12)
+    return Array.from({ length: count }, (_, i) => entries[Math.floor((i * entries.length) / count)]!)
+  }, [items, examples])
 
   useEffect(() => setActive(0), [query])
   useEffect(() => {
@@ -57,6 +69,7 @@ export function SearchPalette({ open, model, onClose, onPick }: { open: boolean;
   }
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return
     if (e.key === 'Escape') {
       e.preventDefault()
       onClose()
@@ -80,7 +93,7 @@ export function SearchPalette({ open, model, onClose, onPick }: { open: boolean;
             className="palette glass"
             role="dialog"
             aria-modal="true"
-            aria-label="搜索站名"
+            aria-label="搜索站名与风物"
             initial={{ opacity: 0, y: -14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.14 } }}
@@ -90,11 +103,13 @@ export function SearchPalette({ open, model, onClose, onPick }: { open: boolean;
             <div className="palette-field">
               <SearchIcon className="palette-icon" width={20} height={20} />
               <input
+                ref={inputRef}
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onKey}
-                placeholder="站名、拼音首字母或英文"
+                placeholder="站名、拼音、英文或风物"
+                aria-label="搜索站名与风物"
                 role="combobox"
                 aria-expanded={results.length > 0}
                 aria-controls="palette-list"
@@ -121,14 +136,20 @@ export function SearchPalette({ open, model, onClose, onPick }: { open: boolean;
                       <span className="pi-name">
                         <Highlight text={r.name} query={query} />
                       </span>
-                      <span className="pi-en">{r.nameEn}</span>
+                      {r.excerpt ? (
+                        <span className="pi-excerpt" title={r.excerpt}>
+                          <Highlight text={r.excerpt} query={query} />
+                        </span>
+                      ) : (
+                        <span className="pi-en">{r.nameEn}</span>
+                      )}
                       <span className="pi-lines">
                         {r.lines.map((id) => {
                           const l = model.lineById.get(id)
                           return l ? <LineMark key={id} line={l} size="sm" /> : null
                         })}
                       </span>
-                      <span className={`pi-lore${r.hasLore ? ' is-on' : ''}`} title={r.hasLore ? '有考据' : undefined} />
+                      <span className={`pi-lore${r.hasNote ? ' is-on' : ''}`} title={r.hasNote ? '有风物小记' : undefined} />
                     </li>
                   ))
                 ) : (
@@ -138,7 +159,22 @@ export function SearchPalette({ open, model, onClose, onPick }: { open: boolean;
             ) : (
               featured.length > 0 && (
                 <div className="palette-featured">
-                  <span className="pf-cap">已考据的车站</span>
+                  {examples.length > 0 && (
+                    <>
+                      <span className="pf-cap">试试旧地名或风物</span>
+                      <div className="pf-list pf-keywords">
+                        {examples.map((word) => (
+                          <button key={word} type="button" className="pf-chip" onClick={() => {
+                            setQuery(word)
+                            inputRef.current?.focus()
+                          }}>
+                            {word}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  <span className="pf-cap">从一站读起</span>
                   <div className="pf-list">
                     {featured.map((it) => (
                       <button key={it.id} type="button" className="pf-chip" onClick={() => pick(it.id)}>

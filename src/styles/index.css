@@ -4,6 +4,7 @@
 @import './tokens.css';
 @import './map.css';
 @import './panels.css';
+@import './geography.css';
 @import './era.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

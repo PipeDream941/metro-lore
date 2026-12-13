@@ -1,12 +1,18 @@
+/**
+ * The map: camera, what a tap or a resting pointer means, the spotlight, and the marker that
+ * glides along the track. What is drawn is worked out in scene.ts and rendered by layers.tsx.
+ */
 import { animate } from 'motion/react'
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { Camera, type View } from '../../lib/camera'
 import { bindGestures } from '../../lib/gestures'
-import { lineFacts } from '../../lib/line'
+import { lineFacts, stationLines } from '../../lib/line'
 import { tourPath, type NetworkModel } from '../../lib/model'
-import { emptyBox, growBox, unionBox, type Polyline } from '../../lib/path'
+import { boxesOverlap, emptyBox, growBox, unionBox, type Polyline } from '../../lib/path'
+import type { MapLayers } from '../../types/network'
 import { LineMark } from '../ui/LineChip'
-import { Badges, Districts, Frames, Fx, Labels, Lines, Links, Overview, Stations } from './layers'
+import { Crossing, Roads } from './Geography'
+import { Districts, Frames, Fx, Pins, Stops, Tracks } from './layers'
 import { pickAt, type Hit, type Pointer } from './pick'
 import { buildOverview, buildScene, canvasMeasure, FOCUS_ZOOM, LOD_ENGLISH, LOD_LABELS } from './scene'
 
@@ -21,15 +27,18 @@ export interface MapNav {
   n: number
 }
 
-/** The spotlit line: pointed at, open as a page, or toured while a station is read. */
+/** One active route for navigation, possibly several illuminated tracks. */
 export interface Spot {
   lineId: string
+  lines: string[]
   mode: 'hover' | 'line' | 'read'
 }
 
 export interface MetroMapHandle {
+  clearHover(): void
   zoomBy(factor: number): void
   fitAll(): void
+  showPorts(): void
 }
 
 interface Props {
@@ -45,7 +54,7 @@ interface Props {
   intro: boolean
   reducedMotion: boolean
   compact: boolean
-  districtsVisible: boolean
+  layers: MapLayers
   onSelect(id: string): void
   onSelectLine(id: string): void
   /** A line rested on with the pointer, or null once it has left. */
@@ -79,7 +88,7 @@ function useStationClass(root: RefObject<HTMLDivElement | null>, id: string | nu
   }, [root, id, className, dep])
 }
 
-/** The latest non-null value, so a card keeps its words while it fades out. */
+/** Keep the previous content in place until its fade completes. */
 function useLast<T>(value: T | undefined): T | undefined {
   const last = useRef(value)
   if (value !== undefined) last.current = value
@@ -87,9 +96,13 @@ function useLast<T>(value: T | undefined): T | undefined {
 }
 
 export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(props, ref) {
-  const { model, nav, line, peek, spot, occlusion, intro, reducedMotion, compact, districtsVisible } = props
+  const { model, nav, line, peek, spot, occlusion, intro, reducedMotion, compact, layers } = props
+  const { crossing, roads } = model.city.context ?? {}
   const containerRef = useRef<HTMLDivElement>(null)
-  const viewportRef = useRef<SVGGElement>(null)
+  const backgroundRef = useRef<SVGGElement>(null)
+  const networkRef = useRef<SVGSVGElement>(null)
+  const pinsRef = useRef<SVGGElement>(null)
+  const fxRef = useRef<SVGGElement>(null)
   const trainRef = useRef<SVGGElement>(null)
   const trailRef = useRef<SVGPathElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
@@ -99,13 +112,13 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   const measure = useMemo(() => canvasMeasure(), [])
   const scene = useMemo(() => buildScene(model, measure), [model, measure])
   const [band, setBand] = useState(0)
-  const bandCache = useMemo(() => new Map<number, ReturnType<typeof buildOverview>>(), [scene])
+  const bandCache = useMemo(() => new Map<number, ReturnType<typeof buildOverview>>(), [scene, layers])
   const overview = useMemo(() => {
     if (!band) return []
     let items = bandCache.get(band)
-    if (!items) bandCache.set(band, (items = buildOverview(model, scene, LOD_LABELS / OV_STEP ** band, measure)))
+    if (!items) bandCache.set(band, (items = buildOverview(model, scene, LOD_LABELS / OV_STEP ** band, measure, layers)))
     return items
-  }, [model, scene, band, bandCache, measure])
+  }, [model, scene, band, bandCache, measure, layers])
   const [playing, setPlaying] = useState(intro && !reducedMotion)
   /** The camera knows the size of the screen, so it can be pointed at things. */
   const [sized, setSized] = useState(false)
@@ -120,8 +133,21 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   const live = useRef({ props, selectedId, pointed, hover, overview, userMoved: false })
   Object.assign(live.current, { props, selectedId, pointed, hover, overview })
 
-  const padding = () => (compact ? { top: 88, right: 18, bottom: 96, left: 18 } : { top: 104, right: 56, bottom: 92, left: 56 })
-  const districtBounds = districtsVisible ? model.city.districtOverlay?.bounds : undefined
+  const padding = () => (live.current.props.compact ? { top: 88, right: 18, bottom: 96, left: 18 } : { top: 104, right: 56, bottom: 92, left: 56 })
+  const districtBounds = layers.districts ? model.city.districtOverlay?.bounds : undefined
+
+  /** The view that shows a whole line in the open part of the screen. */
+  const lineView = (lineId: string): View | null => {
+    let box = emptyBox()
+    for (const poly of model.drawn.get(lineId) ?? []) for (const p of poly.pts) growBox(box, p.x, p.y)
+    for (const l of scene.labels) if (l.lines.split(' ').includes(lineId)) box = unionBox(box, l.p.box)
+    if (!isFinite(box.x0)) return null
+    // Clear of the masthead, or of the toolbar where a narrow window moves it down; and on a
+    // phone, of the legend riding on the sheet.
+    const clear = live.current.props.compact ? { bottom: 60 } : { top: cam.width <= 1020 ? 160 : 132 }
+    const fit = cam.fitView(box, { ...padding(), ...clear })
+    return fit.k > FRAME_ZOOM ? cam.viewAt({ x: (box.x0 + box.x1) / 2, y: (box.y0 + box.y1) / 2 }, FRAME_ZOOM) : fit
+  }
 
   const moveDirectly = (target: View, duration?: number) => {
     if (live.current.props.reducedMotion) {
@@ -149,10 +175,17 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   // ── Camera ↔ DOM ──
   /** Where the pointer meets the line it is over. */
   const onTrack = useRef<{ x: number; y: number; rise: number } | null>(null)
+  const cardSize = useRef(new Map<HTMLElement, { w: number; h: number }>())
   const placeCards = (v: View = cam.view) => {
     const place = (card: HTMLDivElement | null, x: number, y: number, rise: number) => {
+      if (!card) return
       const p = cam.toScreen(x, y, v)
-      if (card) card.style.transform = `translate(${p.x}px, ${p.y - rise}px) translate(-50%, -100%)`
+      const { w, h } = cardSize.current.get(card) ?? { w: 0, h: 0 }
+      const { x0, x1 } = cam.visible()
+      const left = p.x < x0 || p.x > x1 ? p.x : Math.max(x0 + w / 2 + 10, Math.min(p.x, x1 - w / 2 - 10))
+      // Above its point, or below it where the masthead or the toolbar would cover the card.
+      const below = p.y - rise - h < (left - w / 2 < 400 ? 130 : 64)
+      card.style.transform = `translate(${left}px, ${p.y + (below ? rise + 8 : -rise)}px) translate(-50%, ${below ? 0 : -100}%)`
     }
     const id = live.current.hover
     const s = id ? scene.stationById.get(id) : undefined
@@ -162,21 +195,54 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   }
 
   useLayoutEffect(() => {
-    const g = viewportRef.current!
+    const background = backgroundRef.current!
+    const network = networkRef.current!
+    const fx = fxRef.current!
     const el = containerRef.current!
-    // Only the screen-size layers read --ks; setting it on the root would restyle every node per frame.
-    const screenSized = g.querySelectorAll<SVGGElement>(':scope > .district-layer, :scope > .frames, :scope > .badges, :scope > .ov')
+    // Even offscreen SVG text participates in layer composition. Use the existing
+    // label boxes, never a DOM measurement inside a camera frame.
+    const labels = Array.from(network.querySelectorAll<SVGTextElement>('.lb'), (node) => ({
+      node,
+      box: scene.labelById.get(node.dataset.sid!)!.p.box,
+      hidden: node.style.visibility === 'hidden',
+    }))
+    /** Bring names in before they reach the edge and retire them a little farther out. */
+    const showNearbyNames = (v: View) => {
+      // The overscan is in screen pixels. Label boxes are in map coordinates.
+      const bounds = (pad: number) => ({
+        x0: (-v.x - pad) / v.k,
+        y0: (-v.y - pad) / v.k,
+        x1: (cam.width - v.x + pad) / v.k,
+        y1: (cam.height - v.y + pad) / v.k,
+      })
+      const enter = bounds(96)
+      const keep = bounds(192)
+      for (const label of labels) {
+        const hidden = !boxesOverlap(label.box, label.hidden ? enter : keep)
+        if (hidden === label.hidden) continue
+        label.hidden = hidden
+        label.node.style.visibility = hidden ? 'hidden' : ''
+      }
+    }
     let lod = -1
     let ks = ''
     let bandNow = 0
     const apply = (v: View) => {
-      g.setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.k})`)
+      // Transform the network as a single image. Changing its inner SVG coordinate
+      // system would lay out hundreds of station names on every zoom frame.
+      network.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.k})`
+      const transform = `translate(${v.x} ${v.y}) scale(${v.k})`
+      background.setAttribute('transform', transform)
+      fx.setAttribute('transform', transform)
       const nextKs = (1 / v.k).toFixed(4)
       if (nextKs !== ks) {
         ks = nextKs
-        screenSized.forEach((n) => n.style.setProperty('--ks', ks))
+        background.style.setProperty('--ks', ks)
+        const detail = v.k < 0.27 ? 'small' : v.k < 0.52 ? 'medium' : 'large'
+        if (el.dataset.detail !== detail) el.dataset.detail = detail
       }
       const next = v.k < LOD_LABELS ? 0 : v.k < LOD_ENGLISH ? 2 : 3
+      if (next) showNearbyNames(v)
       if (next !== lod) {
         lod = next
         el.dataset.lod = String(next)
@@ -188,10 +254,35 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
       }
       placeCards(v)
     }
-    apply(cam.view)
+    // The unsized camera starts at k=1. Showing it would flash every Chinese
+    // name before the first ResizeObserver callback fits the overview.
+    if (cam.width > 1) apply(cam.view)
     return cam.subscribe(apply)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cam, scene])
+
+  // Badges and hub names stay at screen size. Move just their anchors, without
+  // scaling the text and then undoing that scale on every descendant.
+  useLayoutEffect(() => {
+    const pins = Array.from(pinsRef.current!.querySelectorAll<SVGGElement>('[data-x]'), (node) => ({
+      node,
+      x: Number(node.dataset.x),
+      y: Number(node.dataset.y),
+      outside: false,
+    }))
+    const place = (view: View) => {
+      for (const pin of pins) {
+        const { x, y } = cam.toScreen(pin.x, pin.y, view)
+        // Park offscreen labels beyond the top left so resizing can't expose a stale position.
+        const outside = x < -120 || x > cam.width + 120 || y < -120 || y > cam.height + 120
+        if (outside && pin.outside) continue
+        pin.outside = outside
+        pin.node.setAttribute('transform', outside ? 'translate(-120 -120)' : `translate(${x} ${y})`)
+      }
+    }
+    place(cam.view)
+    return cam.subscribe(place)
+  }, [cam, overview])
 
   useLayoutEffect(() => {
     const el = containerRef.current!
@@ -216,7 +307,11 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
           cam.set(fit)
         }
       } else if (center) {
-        cam.set(cam.viewAt(center, cam.view.k))
+        const { line } = live.current.props
+        if (line && !live.current.userMoved) {
+          cam.stop()
+          cam.set(lineView(line) ?? fit)
+        } else cam.set(cam.viewAt(center, cam.view.k))
       }
     })
     ro.observe(el)
@@ -231,10 +326,19 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   }, [playing, scene.introEnd])
 
   // ── Gestures, hit-testing, hover ──
+  const leaveMap = useRef<(() => void) | null>(null)
   useEffect(() => {
     const el = containerRef.current!
-    const pick = (px: number, py: number, pointer: Pointer): Hit | null =>
-      pickAt(scene, cam.toMap(px, py), { k: cam.view.k, pointer, names: live.current.overview, openLine: live.current.props.line })
+    const pick = (px: number, py: number, pointer: Pointer): Hit | null => {
+      const { props, overview } = live.current
+      return pickAt(scene, cam.toMap(px, py), {
+        k: cam.view.k,
+        pointer,
+        names: overview,
+        openLine: props.line,
+        visiblePlates: el.dataset.detail === 'small' && props.layers.districts ? props.spot?.lines ?? [] : undefined,
+      })
+    }
 
     // The spotlight follows a pointer that rests on a line, not one that sweeps across the map.
     let lit: string | null = null
@@ -258,6 +362,7 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
       light(null, 0)
       el.classList.remove('is-pointing')
     }
+    leaveMap.current = leave
 
     const unbind = bindGestures(el, cam, {
       onTap: (px, py, type) => {
@@ -279,13 +384,14 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
           light(hit.id, DWELL)
         } else {
           setOverLine(null)
-          // A line stays lit while the pointer passes over its own stops.
-          const along = stop && wanted && model.stationById.get(stop)!.lines.includes(wanted)
-          if (!along) light(null, GRACE)
+          // A lit line stays lit while the pointer passes over its own stops.
+          const along = stop && lit && model.stationById.get(stop)!.lines.includes(lit)
+          light(along ? lit : null, GRACE)
         }
       },
       onHoverEnd: leave,
       onInteract: () => {
+        leave()
         live.current.userMoved = true
         live.current.props.onInteract()
       },
@@ -297,21 +403,17 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cam, scene, model])
 
-  useLayoutEffect(() => placeCards(), [hover]) // eslint-disable-line react-hooks/exhaustive-deps
+  // A new page moves the map under a pointer at rest: what it was on is no longer there.
+  useEffect(() => leaveMap.current?.(), [nav?.n, line])
+
+  // New words, new size: measure the cards, then set them in place.
+  useLayoutEffect(() => {
+    for (const card of [cardRef.current, lineCardRef.current]) if (card) cardSize.current.set(card, { w: card.offsetWidth, h: card.offsetHeight })
+    placeCards()
+  }, [hover, overLine]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useStationClass(containerRef, hover, 'is-hover', scene)
   useStationClass(containerRef, selectedId, 'is-selected', scene)
-
-  useEffect(() => {
-    const el = containerRef.current!
-    if (spot) {
-      el.dataset.spot = spot.lineId
-      el.dataset.spotMode = spot.mode
-    } else {
-      delete el.dataset.spot
-      delete el.dataset.spotMode
-    }
-  }, [spot?.lineId, spot?.mode]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Focus & tour ──
   const focusStation = (id: string, delay = 0) => {
@@ -323,13 +425,9 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   }
 
   const frameLine = (lineId: string) => {
-    let box = emptyBox()
-    for (const poly of model.drawn.get(lineId) ?? []) for (const p of poly.pts) growBox(box, p.x, p.y)
-    for (const l of scene.labels) if (l.lines.split(' ').includes(lineId)) box = unionBox(box, l.p.box)
-    if (!isFinite(box.x0)) return
-    // Clear of the masthead, where a line may end; and on a phone, of the legend riding on the sheet.
-    const fit = cam.fitView(box, { ...padding(), ...(compact ? { bottom: 60 } : { top: 132 }) })
-    const target = fit.k > FRAME_ZOOM ? cam.viewAt({ x: (box.x0 + box.x1) / 2, y: (box.y0 + box.y1) / 2 }, FRAME_ZOOM) : fit
+    const target = lineView(lineId)
+    if (!target) return
+    live.current.userMoved = false
     if (live.current.props.reducedMotion) {
       cam.stop()
       cam.set(target)
@@ -428,6 +526,9 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   useImperativeHandle(
     ref,
     () => ({
+      clearHover() {
+        leaveMap.current?.()
+      },
       zoomBy(factor) {
         const v = cam.visible()
         cam.zoomAround((v.x0 + v.x1) / 2, (v.y0 + v.y1) / 2, factor, true)
@@ -435,34 +536,67 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
       fitAll() {
         cam.flyTo(cam.fitView(cam.content, padding()))
       },
+      showPorts() {
+        if (!crossing) return
+        const box = emptyBox()
+        for (const port of crossing.ports) {
+          for (const id of port.stationIds) {
+            const stop = model.stationById.get(id)
+            if (stop) growBox(box, stop.coord.x, stop.coord.y, 72)
+          }
+        }
+        growBox(box, crossing.via.x, crossing.via.y + 70, 32)
+        const view = cam.fitView(box, padding(), false)
+        moveDirectly(view, 620)
+      },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cam, scene, model, compact],
+    [cam, scene, model, compact, crossing],
   )
 
-  const hovered = useLast(hover ? model.stationById.get(hover) : undefined)
+  // Pointed at in the list, a stop only needs its name here; the list has the rest.
+  const card = useLast(hover ? { station: model.stationById.get(hover), brief: !pointed } : undefined)
+  const hovered = card?.station
+  const hoverRoutes = hovered ? stationLines(model, hovered, hovered.lines[0]!) : []
   const hoveredLine = useLast(overLine ? model.lineById.get(overLine) : undefined)
   const facts = useMemo(() => hoveredLine && lineFacts(model, hoveredLine.id), [model, hoveredLine])
+  const highlight = useLast(spot?.lines)
 
   return (
-    <div ref={containerRef} className="map" data-lod="0" role="application" aria-label={`${model.city.name}轨道交通线网图`}>
-      <style>{scene.spotCss}</style>
-      <svg className={playing ? 'intro' : undefined} aria-hidden="true">
-        <g ref={viewportRef}>
-          {model.city.districtOverlay && <Districts overlay={model.city.districtOverlay} visible={districtsVisible} />}
+    <div
+      ref={containerRef}
+      className="map"
+      data-lod="0"
+      data-districts={layers.districts}
+      data-spot={spot?.lineId}
+      data-spot-lines={spot?.lines.join(' ')}
+      data-spot-mode={spot?.mode}
+      role="application"
+      aria-label={`${model.city.name}轨道交通线网图`}
+    >
+      <svg aria-hidden="true">
+        <g ref={backgroundRef}>
+          {model.city.districtOverlay && <Districts overlay={model.city.districtOverlay} visible={layers.districts} />}
+          {layers.roads && roads && <Roads roads={roads} />}
+          {layers.hk && crossing && <Crossing crossing={crossing} />}
           <Frames scene={scene} />
-          <Lines scene={scene} playing={playing} />
-          <Links scene={scene} playing={playing} />
-          <path ref={trailRef} className="ln train-trail lc" pointerEvents="none" />
-          <Stations scene={scene} />
-          <g ref={trainRef} className="train lc">
-            <circle className="train-glow" r={13} />
-            <circle className="train-body" r={5.2} />
-            <circle className="train-core" r={2.1} />
-          </g>
-          <Labels scene={scene} />
-          <Badges scene={scene} />
-          <Overview scene={scene} items={overview} />
+        </g>
+      </svg>
+      <svg ref={networkRef} className={playing ? 'map-network intro' : 'map-network'} aria-hidden="true">
+        <Tracks scene={scene} lines={highlight} playing={playing} />
+        <path ref={trailRef} className="ln train-trail lc" pointerEvents="none" />
+        <Stops scene={scene} lines={highlight} />
+        <g ref={trainRef} className="train lc">
+          <circle className="train-glow" r={13} />
+          <circle className="train-body" r={5.2} />
+          <circle className="train-core" r={2.1} />
+        </g>
+      </svg>
+      <svg className={playing ? 'intro' : undefined} aria-hidden="true">
+        <g ref={pinsRef}>
+          <Pins scene={scene} lines={highlight} items={overview} />
+        </g>
+        <g ref={fxRef}>
           <Fx scene={scene} selectedId={selectedId} ripple={ripple} />
         </g>
       </svg>
@@ -480,19 +614,23 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
           </>
         )}
       </div>
-      <div ref={cardRef} className={`hover-card${hover ? ' is-on' : ''}`} aria-hidden="true">
+      <div ref={cardRef} className={`hover-card${hover ? ' is-on' : ''}${card?.brief ? ' is-brief' : ''}`} aria-hidden="true">
         {hovered && (
           <>
             <div className="hc-name">{hovered.name}</div>
-            {hovered.nameEn && <div className="hc-en">{hovered.nameEn}</div>}
-            <div className="hc-lines">
-              {hovered.lines.map((id) => {
-                const l = model.lineById.get(id)
-                return l ? <span key={id} className="hc-line lc" style={{ '--c': l.color } as CSSProperties} /> : null
-              })}
-              <span className="hc-line-names">{hovered.lines.map((id) => model.lineById.get(id)?.name).join(' · ')}</span>
-            </div>
-            {model.lore.has(hovered.id) && <div className="hc-lore">有考据 · 点击阅读</div>}
+            {!card?.brief && (
+              <>
+                {hovered.nameEn && <div className="hc-en">{hovered.nameEn}</div>}
+                <div className="hc-lines">
+                  {hoverRoutes.map((id) => {
+                    const l = model.lineById.get(id)
+                    return l ? <span key={id} className="hc-line lc" style={{ '--c': l.color } as CSSProperties} /> : null
+                  })}
+                  <span className="hc-line-names">{hoverRoutes.map((id) => model.lineById.get(id)?.name).join(' · ')}</span>
+                </div>
+                {model.lore.has(hovered.id) && <div className="hc-lore">点击阅读风物</div>}
+              </>
+            )}
           </>
         )}
       </div>

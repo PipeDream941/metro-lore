@@ -1,5 +1,6 @@
 import { animate, AnimatePresence, motion, useDragControls, useMotionValue, type Variants } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { serves, stationLines } from '../../lib/line'
 import { nearestLore, sequenceOf, stepFrom, type NetworkModel, type Sequence } from '../../lib/model'
 import type { CityEras } from '../../types/era'
 import type { LoreEntry, Station } from '../../types/network'
@@ -20,8 +21,8 @@ const article: Variants = {
 
 const EVIDENCE: Record<string, string> = {
   'place-history': '地名沿革',
-  landmark: '地标得名',
-  partial: '考据未竟',
+  landmark: '相关地标',
+  partial: '词源待考',
 }
 
 interface Props {
@@ -46,6 +47,7 @@ interface Props {
   onStep(dir: 1 | -1): void
   onAlong(stationId: string): void
   onJump(stationId: string): void
+  onShowPorts(): void
   onClose(): void
   onSheetChange(full: boolean): void
 }
@@ -163,29 +165,35 @@ function Sheet({ children, viewportHeight, onClose, onFull, label }: { children:
   )
 }
 
-function StationArticle({ model, station, lineId, seqKey, onLineChange, onLine, onJump, onAlong }: StationProps) {
+function StationArticle({ model, station, lineId, seqKey, onLineChange, onLine, onJump, onAlong, onShowPorts }: StationProps) {
   const lore = model.lore.get(station.id)
-  const lines = station.lines.map((id) => model.lineById.get(id)).filter((l) => !!l)
+  const crossing = model.city.context?.crossing
+  const port = crossing?.ports.find((p) => p.stationIds.includes(station.id))
+  const lines = stationLines(model, station, lineId).map((id) => model.lineById.get(id)!)
+  const paired = model.outOfGate.find((pair) => pair.includes(station.id))?.find((id) => id !== station.id)
   const isTerminal = model.terminals.some((t) => t.stationId === station.id)
   const pills: { text: string; tone?: 'accent' | 'quiet' }[] = []
-  if (lines.length > 1) pills.push({ text: `换乘站 · ${lines.length} 线` })
+  if (lines.length > 1) pills.push({ text: paired ? '出站换乘' : `换乘站 · ${lines.length} 线` })
   if (isTerminal) pills.push({ text: '线路端点', tone: 'quiet' })
-  if (station.status === 'not-open') pills.push({ text: '暂未开通', tone: 'quiet' })
+  if (!serves(model, station, lineId)) pills.push({ text: `${lines[0]?.name ?? ''}暂未开通`, tone: 'quiet' })
   if (lore?.namingEvidence && EVIDENCE[lore.namingEvidence]) pills.push({ text: EVIDENCE[lore.namingEvidence]!, tone: 'accent' })
 
   return (
     <>
       <motion.div variants={item} className="st-lines">
-        {lines.map((l) => (
-          <LineChip
-            key={l.id}
-            line={l}
-            active={l.id === lineId}
-            compact={lines.length > 2}
-            onClick={() => (l.id === lineId ? onLine : onLineChange)(l.id)}
-            title={l.id === lineId ? `查看${l.name}` : `沿${l.name}漫游`}
-          />
-        ))}
+        {lines.map((l) => {
+          const other = !station.lines.includes(l.id) && paired
+          return (
+            <LineChip
+              key={l.id}
+              line={l}
+              active={l.id === lineId}
+              compact={lines.length > 2}
+              onClick={() => other ? onJump(other) : (l.id === lineId ? onLine : onLineChange)(l.id)}
+              title={other ? `出站换乘${l.name}` : l.id === lineId ? `查看${l.name}` : `沿${l.name}漫游`}
+            />
+          )
+        })}
       </motion.div>
       <motion.h2 variants={item} className="st-name">
         {station.name}
@@ -203,6 +211,12 @@ function StationArticle({ model, station, lineId, seqKey, onLineChange, onLine, 
             </span>
           ))}
         </motion.div>
+      )}
+      {crossing && port && (
+        <motion.button type="button" variants={item} className="port-link" onClick={onShowPorts} aria-label="查看两处口岸示意">
+          <span>经{port.checkpoint}过关后，可在{crossing.name}{port.name}站乘车，经{crossing.via.name}往{crossing.towards}。</span>
+          <ArrowIcon width={14} height={14} />
+        </motion.button>
       )}
       {lore ? <LoreBody lore={lore} /> : <Pending model={model} station={station} lineId={lineId} seqKey={seqKey} onAlong={onAlong} />}
       <Connections model={model} station={station} onJump={onJump} />
@@ -228,7 +242,9 @@ function LoreBody({ lore }: { lore: LoreEntry }) {
       )}
       {lore.etymology?.trim() && (
         <motion.section variants={item} className="sec">
-          <SectionHead cn="由来" en="Etymology" />
+          {lore.namingEvidence === 'partial' ? <SectionHead cn="线索" en="Clues" />
+            : lore.namingEvidence === 'landmark' ? <SectionHead cn="地标" en="Landmark" />
+              : <SectionHead cn="地名" en="Place name" />}
           {paragraphs(lore.etymology).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -236,7 +252,7 @@ function LoreBody({ lore }: { lore: LoreEntry }) {
       )}
       {lore.folklore?.trim() && (
         <motion.section variants={item} className="sec">
-          <SectionHead cn="民俗" en="Folklore" />
+          <SectionHead cn="风物小记" en="Local life" />
           {paragraphs(lore.folklore).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -370,7 +386,7 @@ function TourBar({ model, station, lineId, seqKey, onStep, onAlong, onLine }: St
   const p = label(prev, '起点站')
   const n = label(next, '终点站')
   const name = (id?: string) => model.stationById.get(id ?? '')?.name
-  const loreCount = seq?.stationIds.filter((id) => model.lore.has(id)).length
+  const noteCount = seq?.stationIds.filter((id) => model.lore.get(id)?.folklore?.trim()).length
   return (
     <footer className="tour lc" style={{ '--c': line.color } as CSSProperties}>
       {seq && (
@@ -381,7 +397,7 @@ function TourBar({ model, station, lineId, seqKey, onStep, onAlong, onLine }: St
               <ChevronIcon className="strip-go" />
             </button>
             <span className="strip-count">
-              {seq.stationIds.length} 站{loreCount ? ` · ${loreCount} 则风物` : ''}
+              {seq.stationIds.length} 站{noteCount ? ` · ${noteCount} 篇小记` : ''}
             </span>
           </span>
           <span className="strip-ends">
@@ -447,7 +463,7 @@ function LineStrip({ model, seq, currentId, onStop, children }: { model: Network
             <button
               key={id}
               type="button"
-              className={['strip-stop', current && 'is-current', model.lore.has(id) && 'has-lore', s.lines.length > 1 && 'is-xfer'].filter(Boolean).join(' ')}
+              className={['strip-stop', current && 'is-current', model.lore.get(id)?.folklore?.trim() && 'has-note', stationLines(model, s, seq.lineId).length > 1 && 'is-xfer'].filter(Boolean).join(' ')}
               data-name={s.name}
               aria-label={s.name}
               aria-current={current ? 'location' : undefined}

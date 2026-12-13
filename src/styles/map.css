@@ -1,14 +1,16 @@
+/* The map canvas: lines, stations and names, and how they recede under a spotlight. */
 /* ───────────────────────── Map canvas ───────────────────────── */
 
 .map {
   position: fixed;
   inset: 0;
   z-index: 1;
+  /* Clip the transformed network at the screen, including during layer fades. */
+  contain: paint;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   cursor: default;
-  --dim: 0.12;
 }
 .map.is-grabbing {
   cursor: grabbing;
@@ -16,11 +18,29 @@
 .map.is-pointing {
   cursor: pointer;
 }
-.map svg {
+/* One hit surface above the SVG. Otherwise a camera move under a stationary
+   pointer can make the browser walk the drawing before our own pickAt runs. */
+.map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+.map > svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  /* Hit testing is on .map. Don't inherit each cursor change into the whole drawing. */
+  cursor: default;
+}
+.map > .map-network {
   overflow: visible;
+  transform-origin: 0 0;
+  will-change: transform;
 }
 .map text {
   font-family: var(--font-sans);
@@ -40,20 +60,25 @@
   transition: opacity 0.24s ease, visibility 0s;
 }
 .district-boundary {
-  fill: color-mix(in oklab, var(--ink-soft) 6%, transparent);
-  stroke: color-mix(in oklab, var(--ink-soft) 58%, transparent);
-  stroke-width: 1px;
-  stroke-dasharray: 4 4;
+  fill: color-mix(in srgb, var(--district, #679c91) 12%, transparent);
+  stroke: color-mix(in oklab, var(--ink-soft) 56%, transparent);
+  stroke-width: 1.15px;
+  stroke-dasharray: 5 3;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
+.district-layer > g:nth-child(3n + 2) { --district: #be9172; }
+.district-layer > g:nth-child(3n) { --district: #8692be; }
+.district-layer > g:nth-child(4n) { --district: #bbab64; }
+[data-detail='large'] .district-label { font-size: 16px; letter-spacing: 0.2em; }
+[data-detail='small'] .district-label { font-size: 10px; letter-spacing: 0.03em; }
 .district-label {
   fill: var(--ink-soft);
   stroke: var(--paper);
-  stroke-width: 2.5px;
+  stroke-width: 3.5px;
   stroke-linejoin: round;
   paint-order: stroke;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
 }
@@ -164,7 +189,6 @@
 .st-glow {
   fill: var(--accent);
   opacity: 0.17;
-  transition: opacity 0.4s ease;
 }
 .map[data-lod='2'] .st-glow,
 .map[data-lod='3'] .st-glow {
@@ -192,7 +216,6 @@
   font-weight: 500;
   letter-spacing: 0.02em;
   transition:
-    opacity 0.5s var(--ease-out-quint),
     fill 0.3s ease,
     stroke 0.5s ease;
 }
@@ -260,7 +283,6 @@
     visibility 0s linear 0.25s;
 }
 .ov-item {
-  transform: translate(var(--x), var(--y)) scale(var(--ks, 1));
   /* Names joining when the zoom band changes ease in rather than pop, up to whatever the spotlight leaves them. */
   animation: ov-join 0.4s ease;
 }
@@ -282,7 +304,6 @@
 
 /* ───────── Terminal badges & insets ───────── */
 
-.bdg,
 .pin {
   transform: translate(var(--x), var(--y)) scale(var(--ks, 1));
 }
@@ -319,22 +340,24 @@
 
 /* ───────── Spotlight ───────── */
 
-.ln-g,
-.st,
-.lb-en,
-.bdg-wrap,
-.ov-item,
-.xfer-link {
+/* Keep a stable backing layer for each plane. Fading each path and name separately
+   makes the browser split and reassemble hundreds of layers at high zoom. */
+.map-base {
+  will-change: opacity;
   transition: opacity 0.5s var(--ease-out-quint);
 }
-.map[data-spot-mode='hover'] {
-  --dim: 0.09;
+.map[data-spot] .map-base {
+  opacity: 0.12;
 }
-.map[data-spot-mode='line'] {
-  --dim: 0.12;
+.map[data-spot-mode='read'] .map-base {
+  opacity: 0.3;
 }
-.map[data-spot-mode='read'] {
-  --dim: 0.3;
+/* Keep the last line bright until its backing layer has returned to full strength. */
+.map:not([data-spot]) .map-highlight {
+  opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0s linear 0.5s;
+  }
 }
 
 /* ───────── Selection, ripple & tour marker ───────── */

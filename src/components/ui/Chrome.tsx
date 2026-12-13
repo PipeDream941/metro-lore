@@ -1,9 +1,11 @@
+/** The controls around the map: masthead, toolbar, line legend, zoom, and the opening hint. */
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import { inkOn } from '../../lib/color'
-import type { Line } from '../../types/network'
+import type { CityNetwork, Line, MapLayers } from '../../types/network'
 import { EraIcon } from '../era/icons'
-import { DistrictIcon, FitIcon, InfoIcon, MinusIcon, MoonIcon, PlusIcon, SearchIcon, SunIcon } from './icons'
+import { FitIcon, InfoIcon, MinusIcon, MoonIcon, PlusIcon, SearchIcon, SunIcon } from './icons'
+import { LayerPicker } from './LayerPicker'
 
 const cls = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
 
@@ -41,7 +43,7 @@ export function Masthead({
               <>
                 {' · '}
                 <i className="mh-dot" aria-hidden="true" />
-                {lore} 站已考据
+                {lore} 则风物
               </>
             )}
           </p>
@@ -55,8 +57,10 @@ export function Toolbar({
   theme,
   compact,
   aboutOpen,
-  districtsVisible,
-  onToggleDistricts,
+  city,
+  layers,
+  onToggleLayer,
+  onLocate,
   onSearch,
   onTheme,
   onAbout,
@@ -65,8 +69,10 @@ export function Toolbar({
   theme: 'light' | 'dark'
   compact: boolean
   aboutOpen: boolean
-  districtsVisible: boolean
-  onToggleDistricts?: () => void
+  city: CityNetwork
+  layers: MapLayers
+  onToggleLayer(key: keyof MapLayers): void
+  onLocate(): void
   onSearch(): void
   onTheme(origin: { x: number; y: number }): void
   onAbout(): void
@@ -76,11 +82,11 @@ export function Toolbar({
   return (
     <motion.div className="toolbar" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}>
       {!era?.on && (
-        <button type="button" className="tool tool-search glass" onClick={onSearch} aria-label="搜索站名">
+        <button type="button" className="tool tool-search glass" onClick={onSearch} aria-label="搜索站名与风物">
           <SearchIcon />
           {!compact && (
             <>
-              <span>搜索站名</span>
+              <span>搜索站名与风物</span>
               <kbd>/</kbd>
             </>
           )}
@@ -99,18 +105,7 @@ export function Toolbar({
           {!compact && <span>年代</span>}
         </button>
       )}
-      {onToggleDistricts && !era?.on && (
-        <button
-          type="button"
-          className={cls('tool glass', districtsVisible && 'is-on')}
-          onClick={onToggleDistricts}
-          aria-label="区划示意"
-          aria-pressed={districtsVisible}
-          title={districtsVisible ? '关闭区划示意' : '显示区划示意'}
-        >
-          <DistrictIcon />
-        </button>
-      )}
+      {!era?.on && <LayerPicker city={city} layers={layers} onToggle={onToggleLayer} onLocate={onLocate} />}
       <button
         type="button"
         className="tool glass"
@@ -147,7 +142,7 @@ export function LineLegend({
   onToggle,
 }: {
   lines: Line[]
-  spot: string | null
+  spot?: string[]
   /** The line being read, as a page or along a station's tour. */
   current: string | null
   onHover(id: string | null): void
@@ -170,11 +165,13 @@ export function LineLegend({
         <button
           key={l.id}
           type="button"
-          className={cls('legend-btn lc', spot && spot !== l.id && 'is-dim', current === l.id && 'is-active', l.shortName.length > 2 && 'is-wide')}
+          className={cls('legend-btn lc', spot && !spot.includes(l.id) && 'is-dim', current === l.id && 'is-active', l.shortName.length > 2 && 'is-wide')}
           style={{ '--c': l.color, color: inkOn(l.color) } as CSSProperties}
-          onPointerEnter={hoverOnly(() => onHover(l.id))}
+          // Moved to, not merely under: closing a search uncovers the tile beneath a mouse at rest.
+          onPointerMove={hoverOnly(() => onHover(l.id))}
           onPointerLeave={hoverOnly(() => onHover(null))}
-          onFocus={() => onHover(l.id)}
+          // Only when tabbed to: focus also comes back here by itself, with the window.
+          onKeyUp={(e) => e.key === 'Tab' && onHover(l.id)}
           onBlur={() => onHover(null)}
           onClick={() => onToggle(l.id)}
           aria-current={current === l.id ? 'true' : undefined}

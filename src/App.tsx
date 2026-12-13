@@ -1,3 +1,14 @@
+/**
+ * Loads a city and holds what is on screen together: what is open, the URL, the keys.
+ *
+ * One panel, three levels: the map, a line's page, a station's page.
+ * - `nav` is the open station. `openLine` is the line whose page is open, or lies beneath
+ *   that station. `tour.lineId` is the line the station is being read along.
+ * - Esc goes up one level, × closes everything, → and ← travel along the line.
+ * - Every state has its link: ?line= ?station= ?view=era&year= ?districts=1 ?roads=1 ?hk=1 ?city=
+ * - `spot` lights all lines at an interchange. Only `tour` controls where the arrows go.
+ * - `compact` (720px and under) is the phone layout, with the panel as a sheet from below.
+ */
 import { AnimatePresence, MotionConfig, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EraView } from './components/era/EraView'
@@ -9,7 +20,9 @@ import { SearchPalette } from './components/ui/SearchPalette'
 import { HMR_RELOAD_FLAG, loadCity } from './data/cities'
 import { hasEras, loadEras } from './data/eras'
 import { scopeOf } from './lib/era'
+import { stationLines } from './lib/line'
 import type { CityEras } from './types/era'
+import type { MapLayers } from './types/network'
 import { useMediaQuery, useTheme, useViewport } from './hooks/useEnvironment'
 import { buildModel, sequenceOf, stepFrom, type NetworkModel } from './lib/model'
 
@@ -73,13 +86,23 @@ function Atlas({ model }: { model: NetworkModel }) {
     nav ? { lineId: openLine ?? model.stationById.get(nav.id)!.lines[0]! } : null,
   )
   const [direction, setDirection] = useState(0)
-  const [hoverLine, setHoverLine] = useState<string | null>(null)
+  // Kept apart: a pointer reaches a legend tile before the map has seen it leave.
+  const [trackLine, setTrackLine] = useState<string | null>(null)
+  const [tileLine, setTileLine] = useState<string | null>(null)
+  const hoverLine = tileLine ?? trackLine
   /** On a line's page: the stop the reader came back from, and the one they point at. */
   const [place, setPlace] = useState<string | null>(null)
   const [peek, setPeek] = useState<string | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
-  const [districtsVisible, setDistrictsVisible] = useState(() => new URLSearchParams(location.search).get('districts') === '1')
+  const [layers, setLayers] = useState<MapLayers>(() => {
+    const q = new URLSearchParams(location.search)
+    return {
+      districts: !!model.city.districtOverlay && q.get('districts') === '1',
+      roads: !!model.city.context?.roads?.length && q.get('roads') === '1',
+      hk: !!model.city.context?.crossing && q.get('hk') === '1',
+    }
+  })
   const [touched, setTouched] = useState(!!nav || !!openLine)
   const [, setSheetFull] = useState(false)
   // 年代: the network year by year, from sourced opening dates (?view=era&year=2009).
@@ -111,10 +134,10 @@ function Atlas({ model }: { model: NetworkModel }) {
   const homeLine = openLine && (lineId ?? openLine)
   const pageLine = station || eraOn ? null : openLine
   const panelOpen = !!station || !!pageLine
-  const districtOverlay = model.city.districtOverlay
 
   const go = useCallback((id: string, via: NavVia, extra?: Partial<MapNav>) => {
     setNav({ id, via, n: ++counter.current, ...extra })
+    setTileLine(null)
     setPeek(null)
     setTouched(true)
   }, [])
@@ -140,7 +163,7 @@ function Atlas({ model }: { model: NetworkModel }) {
       setOpenLine(id)
       setNav(null)
       setPeek(null)
-      setHoverLine(null)
+      setTileLine(null)
       setDirection(0)
       setTouched(true)
     },
@@ -185,10 +208,19 @@ function Atlas({ model }: { model: NetworkModel }) {
     setNav(null)
     setOpenLine(null)
     setPeek(null)
+    setTileLine(null)
     setSheetFull(false)
   }, [])
 
   const toggleLine = useCallback((id: string) => (pageLine === id ? close() : showLine(id)), [pageLine, close, showLine])
+
+  /** Both sides of the crossing fit once the reading panel has stepped aside. */
+  const showPorts = () => {
+    close()
+    setTouched(true)
+    setLayers((l) => ({ ...l, hk: true }))
+    requestAnimationFrame(() => mapRef.current?.showPorts())
+  }
 
   // An open line stays open underneath, to come back to.
   const showEra = useCallback(
@@ -197,7 +229,7 @@ function Atlas({ model }: { model: NetworkModel }) {
       setOpenLine(homeLine)
       setPlace(null)
       setPeek(null)
-      setHoverLine(null)
+      setTileLine(null)
       setSheetFull(false)
       setSearchOpen(false)
       setEraYear(year)
@@ -208,23 +240,29 @@ function Atlas({ model }: { model: NetworkModel }) {
   )
   const toggleEra = useCallback(() => (view === 'map' ? showEra() : setView('map')), [view, showEra])
 
-  // Keep the open page and the district layer in the shareable map URL.
+  // Keep independent layers in the link, including when returning from 年代.
   useEffect(() => {
     const url = new URL(location.href)
     const keep = (key: string, value?: string | null | false) => (value ? url.searchParams.set(key, value) : url.searchParams.delete(key))
     keep('line', !eraOn && homeLine)
     keep('station', station?.id)
-    keep('districts', districtsVisible && districtOverlay && '1')
+    for (const [key, enabled] of Object.entries(layers)) keep(key, enabled && '1')
     history.replaceState(null, '', url)
-  }, [homeLine, station, eraOn, districtsVisible, districtOverlay])
+  }, [homeLine, station, eraOn, layers])
 
   useEffect(() => {
+    /** Keyboard navigation takes over from the pointer, including a pending track preview. */
+    const clearPreview = () => {
+      setTileLine(null)
+      mapRef.current?.clearHover()
+    }
     const onKey = (e: KeyboardEvent) => {
       // The era view keeps its own keys; only closing About falls through.
       if (eraOn && !(aboutOpen && e.key === 'Escape')) return
       const typing = (e.target as HTMLElement | null)?.closest?.('input, textarea, [contenteditable="true"]')
       if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
         e.preventDefault()
+        clearPreview()
         setSearchOpen(true)
         return
       }
@@ -263,18 +301,21 @@ function Atlas({ model }: { model: NetworkModel }) {
         case '0':
           mapRef.current?.fitAll()
           break
+        default:
+          return
       }
+      clearPreview()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [searchOpen, aboutOpen, model, station, pageLine, homeLine, panelOpen, close, showLine, board, step, eraOn])
 
   const spot: Spot | null = useMemo(() => {
-    if (hoverLine) return { lineId: hoverLine, mode: 'hover' }
-    if (station && lineId) return { lineId, mode: 'read' }
-    if (pageLine) return { lineId: pageLine, mode: 'line' }
+    if (hoverLine) return { lineId: hoverLine, lines: [hoverLine], mode: 'hover' }
+    if (station && lineId) return { lineId, lines: stationLines(model, station, lineId), mode: 'read' }
+    if (pageLine) return { lineId: pageLine, lines: [pageLine], mode: 'line' }
     return null
-  }, [hoverLine, pageLine, station, lineId])
+  }, [hoverLine, pageLine, station, lineId, model])
 
   const occlusion = useMemo(() => {
     if (!panelOpen) return { right: 0, bottom: 0 }
@@ -308,10 +349,10 @@ function Atlas({ model }: { model: NetworkModel }) {
         intro={intro}
         reducedMotion={reducedMotion}
         compact={compact}
-        districtsVisible={districtsVisible}
+        layers={layers}
         onSelect={(id) => select(id, 'map')}
         onSelectLine={showLine}
-        onHoverLine={setHoverLine}
+        onHoverLine={setTrackLine}
         onInteract={onInteract}
       />
       <Masthead city={model.city.name} lines={stats.lines} stations={stats.stations} lore={stats.lore} note={eraOn ? eraNote : undefined} />
@@ -319,17 +360,25 @@ function Atlas({ model }: { model: NetworkModel }) {
         theme={theme}
         compact={compact}
         aboutOpen={aboutOpen}
-        districtsVisible={districtsVisible}
-        onToggleDistricts={districtOverlay ? () => setDistrictsVisible((visible) => !visible) : undefined}
+        city={model.city}
+        layers={layers}
+        onToggleLayer={(key) => {
+          setTouched(true)
+          setLayers((l) => ({ ...l, [key]: !l[key] }))
+        }}
+        onLocate={showPorts}
         onSearch={() => setSearchOpen(true)}
         onTheme={toggleTheme}
         onAbout={() => setAboutOpen((o) => !o)}
         era={eras ? { on: eraOn, onToggle: toggleEra } : undefined}
       />
       {!eraOn && (
-        <LineLegend lines={model.lines} spot={spot?.mode === 'read' ? null : (spot?.lineId ?? null)} current={pageLine ?? lineId ?? null} onHover={setHoverLine} onToggle={toggleLine} />
+        <LineLegend lines={model.lines} spot={spot?.lines} current={pageLine ?? lineId ?? null} onHover={setTileLine} onToggle={toggleLine} />
       )}
       {!compact && !eraOn && <ZoomControls onZoom={(f) => mapRef.current?.zoomBy(f)} onFit={() => mapRef.current?.fitAll()} />}
+      {!eraOn && layers.districts && model.city.districtOverlay?.credit && (
+        <a className="map-credit" href={model.city.districtOverlay.credit.url} target="_blank" rel="noreferrer">{model.city.districtOverlay.credit.title}</a>
+      )}
       <Hint show={!touched && !eraOn} compact={compact} />
       <AnimatePresence>
         {eraOn && (
@@ -367,13 +416,14 @@ function Atlas({ model }: { model: NetworkModel }) {
             onStep={step}
             onAlong={along}
             onJump={(id) => select(id, 'link')}
+            onShowPorts={showPorts}
             onClose={close}
             onSheetChange={setSheetFull}
           />
         )}
       </AnimatePresence>
       <SearchPalette open={searchOpen} model={model} onClose={() => setSearchOpen(false)} onPick={(id) => select(id, 'search')} />
-      <AboutPanel open={aboutOpen} source={model.city.source} districtOverlay={districtOverlay} loreCount={stats.lore} onClose={() => setAboutOpen(false)} />
+      <AboutPanel open={aboutOpen} city={model.city} loreCount={stats.lore} onClose={() => setAboutOpen(false)} />
     </div>
   )
 }

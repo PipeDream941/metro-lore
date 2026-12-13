@@ -1,17 +1,19 @@
 import { AnimatePresence, motion } from 'motion/react'
-import type { DistrictOverlay, NetworkSource } from '../../types/network'
+import type { CityNetwork } from '../../types/network'
 
 const spring = { type: 'spring' as const, stiffness: 420, damping: 34 }
 
 const KEYS: [string, string][] = [
-  ['/', '搜索站名'],
+  ['/', '搜索站名或风物'],
   ['← →', '沿线上一站 / 下一站'],
   ['+ −', '放大 / 缩小'],
   ['0', '回到全图'],
   ['Esc', '返回上一层 / 关闭面板'],
 ]
 
-export function AboutPanel({ open, source, districtOverlay, loreCount, onClose }: { open: boolean; source?: NetworkSource; districtOverlay?: DistrictOverlay; loreCount: number; onClose(): void }) {
+/** List each schematic layer with its own scope and evidence. */
+export function AboutPanel({ open, city, loreCount, onClose }: { open: boolean; city: CityNetwork; loreCount: number; onClose(): void }) {
+  const { source, districtOverlay, context } = city
   return (
     <AnimatePresence>
       {open && (
@@ -28,7 +30,7 @@ export function AboutPanel({ open, source, districtOverlay, loreCount, onClose }
           >
             <h2 className="about-title">把通勤线网读成一本风物志</h2>
             <p className="about-p">
-              点开任意车站，读它的站名由来与民俗掌故。词条只收录能溯源的考据{loreCount ? `，目前已有 ${loreCount} 站` : ''}；尚未考据的车站同样可以点开，并沿线漫游到最近的一则。点开线路，可以看它的站序、换乘与沿线风物。
+              {loreCount ? `已收录 ${loreCount} 个站名的风物。` : ''}点换乘站会亮起可换乘的线路。在站名上方选一条线，即可沿它逐站阅读。点已选的色块，可看整条线的站序。
             </p>
 
             <h3 className="about-h">图例</h3>
@@ -54,7 +56,7 @@ export function AboutPanel({ open, source, districtOverlay, loreCount, onClose }
                   <circle cx="14" cy="7" r="3.6" className="lg-ring" />
                   <circle cx="14" cy="7" r="1.4" className="lg-dot" />
                 </svg>
-                已考据
+                有风物小记
               </li>
               <li>
                 <svg viewBox="0 0 28 14" aria-hidden="true">
@@ -72,6 +74,10 @@ export function AboutPanel({ open, source, districtOverlay, loreCount, onClose }
                 出站换乘
               </li>
             </ul>
+
+            <h3 className="about-h">怎样读一站</h3>
+            <p className="about-src">「地名沿革」记录地名的历史与不同说法。「相关地标」介绍附近的建筑、道路或机构。「词源待考」只列已查到的线索。每篇末尾可查出处。</p>
+            <p className="about-src">也可以搜两个字以上的旧地名或风物关键词，找出提到它们的车站。</p>
 
             <h3 className="about-h">操作</h3>
             <dl className="about-keys">
@@ -91,7 +97,7 @@ export function AboutPanel({ open, source, districtOverlay, loreCount, onClose }
               <>
                 <h3 className="about-h">线网来源</h3>
                 <p className="about-src">
-                  据《{source.title}》重绘{source.publisherCredit ? `，原图编制：${source.publisherCredit}` : ''}。示意图坐标，不作测量依据。
+                  据{source.url ? <a href={source.url} target="_blank" rel="noreferrer">《{source.title}》</a> : `《${source.title}》`}重绘，开通状态依原图{source.publisherCredit ? `。原图由${source.publisherCredit}编制` : ''}。
                 </p>
               </>
             )}
@@ -103,6 +109,26 @@ export function AboutPanel({ open, source, districtOverlay, loreCount, onClose }
                   {districtOverlay.references.map((reference) => (
                     <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">{reference.title}</a></li>
                   ))}
+                </ul>
+              </>
+            )}
+            {context?.roads?.length && (
+              <>
+                <h3 className="about-h">道路示意</h3>
+                <p className="about-src">只画部分路段，位置随线网调整，不能据此判断距离、出入口或通行路线。</p>
+                <ul className="about-district-sources">
+                  {context.roads.map((road) => (
+                    <li key={road.name}><a href={road.reference.url} target="_blank" rel="noreferrer" title={road.reference.title}>{road.name} · {road.extent}</a></li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {context?.crossing && (
+              <>
+                <h3 className="about-h">{context.crossing.name} · 口岸段</h3>
+                <p className="about-src">过关后可转乘港铁。图上仅示两支线经{context.crossing.via.name}往{context.crossing.towards}的关系，港铁站不计入深圳站数。</p>
+                <ul className="about-district-sources">
+                  {context.crossing.references.map((ref) => <li key={ref.url}><a href={ref.url} target="_blank" rel="noreferrer">{ref.title}</a></li>)}
                 </ul>
               </>
             )}

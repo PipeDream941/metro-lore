@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import networkJson from '../../data/cities/shenzhen/network.json'
 import loreJson from '../../data/cities/shenzhen/lore.json'
 import type { CityNetwork, LoreEntry } from '../types/network'
-import { lineFacts, type LineFacts } from './line'
+import { lineFacts, stationLines, type LineFacts } from './line'
 import { buildModel } from './model'
 
 const model = buildModel(networkJson as unknown as CityNetwork, loreJson as unknown as LoreEntry[])
@@ -10,6 +10,38 @@ const stopOf = (facts: LineFacts, name: string) => facts.runs.flatMap((r) => r.s
 const linksOf = (lineId: string, name: string) => stopOf(lineFacts(model, lineId), name).links
 
 describe('line facts', () => {
+  it('highlights all services at every in-station interchange from any arriving line', () => {
+    for (const stop of model.stations) {
+      if (stop.status === 'not-open') continue
+      // Derive service from the runs, independently of the line list on the station.
+      const routes = model.lines.filter((line) =>
+        !line.unopenedStationIds?.includes(stop.id) &&
+        model.sequencesByLine.get(line.id)?.some((seq) => seq.stationIds.includes(stop.id)),
+      ).map((line) => line.id).sort()
+      if (routes.length < 2) continue
+      for (const route of routes) expect(stationLines(model, stop, route).sort(), `${stop.name} on ${route}`).toEqual(routes)
+    }
+  })
+
+  it('lights the whole interchange without changing the line used to travel', () => {
+    const lit = (id: string, lineId?: string) => {
+      const stop = model.stationById.get(id)!
+      return stationLines(model, stop, lineId ?? stop.lines[0]!)
+    }
+    expect(lit('sz-车公庙', 'line-9')).toEqual(['line-1', 'line-7', 'line-9', 'line-11'])
+    expect(lit('sz-景田')).toEqual(['line-2', 'line-9'])
+    expect(lit('sz-竹子林')).toEqual(['line-1'])
+    for (const pair of model.outOfGate) {
+      const both = pair.flatMap((id) => model.stationById.get(id)!.lines).sort()
+      for (const id of pair) expect(lit(id).sort()).toEqual(both)
+    }
+    expect(lit('sz-清湖')).toEqual(['line-4'])
+    expect(lit('sz-莲塘')).toEqual(['line-2'])
+    expect(lit('sz-东角头')).toEqual(['line-2'])
+    expect(lit('sz-东角头', 'line-13')).toEqual(['line-13'])
+    expect(linksOf('line-2', '东角头')).toEqual([])
+  })
+
   it('counts a line once per stop and names its ends', () => {
     const facts = lineFacts(model, 'line-1')
     expect(facts.runs).toHaveLength(1)

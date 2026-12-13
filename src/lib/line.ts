@@ -36,24 +36,41 @@ export interface LineFacts {
   stations: number
   transfers: number
   lore: number
+  notes: number
   planned: number
   /** Lines whose trains run on from this one. */
   through: string[]
 }
 
+/** A planned platform at an otherwise open station does not yet make an interchange. */
+export function serves(model: NetworkModel, station: Station, lineId: string): boolean {
+  const line = model.lineById.get(lineId)
+  return !!line && station.lines.includes(lineId) && station.status !== 'not-open' && !line.unopenedStationIds?.includes(station.id)
+}
+
+/** Lines at this stop, including explicit out-of-gate pairs but not nearby stops or through trains. */
+export function stationLines(model: NetworkModel, station: Station, current: string): string[] {
+  if (!serves(model, station, current)) return [current]
+  const lines = new Set(station.lines.filter((id) => serves(model, station, id)))
+  for (const [a, b] of model.outOfGate) {
+    const other = station.id === a ? b : station.id === b ? a : null
+    if (!other) continue
+    const paired = model.stationById.get(other)!
+    for (const id of paired.lines) if (serves(model, paired, id)) lines.add(id)
+  }
+  return [...lines]
+}
+
+/** Keep different kinds of connection distinct in the line directory. */
 function linksAt(model: NetworkModel, s: Station, lineId: string): StopLink[] {
   const links = new Map<string, StopLink>()
   const add = (link: StopLink) => {
     if (link.lineId !== lineId && model.lineById.has(link.lineId) && !links.has(link.lineId)) links.set(link.lineId, link)
   }
-  for (const id of s.lines) add({ lineId: id, kind: 'transfer' })
+  for (const id of stationLines(model, s, lineId)) add({ lineId: id, kind: s.lines.includes(id) ? 'transfer' : 'out-of-gate' })
   for (const t of model.through) {
     if (t.a === s.id && t.lineA === lineId) add({ lineId: t.lineB, kind: 'through' })
     if (t.b === s.id && t.lineB === lineId) add({ lineId: t.lineA, kind: 'through' })
-  }
-  for (const [a, b] of model.outOfGate) {
-    const other = a === s.id ? b : b === s.id ? a : null
-    for (const id of other ? model.stationById.get(other)!.lines : []) add({ lineId: id, kind: 'out-of-gate' })
   }
   for (const w of model.walking) {
     if (w.from === s.id) add({ lineId: w.lineId, kind: 'walk', meters: w.meters })
@@ -85,8 +102,9 @@ export function lineFacts(model: NetworkModel, lineId: string): LineFacts {
     first: trunk[0]?.station,
     last: trunk[trunk.length - 1]?.station,
     stations: stops.length,
-    transfers: stops.filter((s) => s.station.lines.length > 1).length,
+    transfers: stops.filter((s) => s.links.some((l) => l.kind === 'transfer' || l.kind === 'out-of-gate')).length,
     lore: stops.filter((s) => model.lore.has(s.station.id)).length,
+    notes: stops.filter((s) => model.lore.get(s.station.id)?.folklore?.trim()).length,
     planned: stops.filter((s) => s.planned).length,
     through: [...new Set(through)],
   }

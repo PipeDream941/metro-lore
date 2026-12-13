@@ -1,3 +1,4 @@
+/** Search names first, then the sourced text so a historic name can lead to a modern stop. */
 import type { NetworkModel } from './model'
 
 export interface SearchItem {
@@ -6,6 +7,8 @@ export interface SearchItem {
   nameEn: string
   lines: string[]
   hasLore: boolean
+  hasNote: boolean
+  story: string
   en: string
   py: string
   initials: string
@@ -21,10 +24,10 @@ const norm = (s: string) =>
 export function buildSearchIndex(m: NetworkModel): SearchItem[] {
   const byName = new Map<string, SearchItem>()
   for (const s of m.stations) {
+    const entry = m.lore.get(s.id)
     const seen = byName.get(s.name)
     if (seen) {
       for (const id of s.lines) if (!seen.lines.includes(id)) seen.lines.push(id)
-      seen.hasLore ||= m.lore.has(s.id)
       continue
     }
     byName.set(s.name, {
@@ -32,7 +35,9 @@ export function buildSearchIndex(m: NetworkModel): SearchItem[] {
       name: s.name,
       nameEn: s.nameEn ?? '',
       lines: [...s.lines],
-      hasLore: m.lore.has(s.id),
+      hasLore: !!entry,
+      hasNote: !!entry?.folklore?.trim(),
+      story: entry ? [entry.summary, entry.etymology, entry.folklore].filter(Boolean).join('\n') : '',
       en: norm(s.nameEn ?? ''),
       py: '',
       initials: '',
@@ -54,17 +59,31 @@ export async function addPinyin(items: SearchItem[]): Promise<void> {
   }
 }
 
-export function searchStations(items: SearchItem[], query: string, limit = 8): SearchItem[] {
+export type SearchHit = SearchItem & { excerpt?: string }
+
+/** Keep the match near the start of the preview, even on a narrow phone. */
+function excerptAt(story: string, index: number, length: number): string {
+  const from = Math.max(story.lastIndexOf('\n', index), story.lastIndexOf('。', index - 1)) + 1
+  const start = Math.max(from, index - 5)
+  const rest = story.slice(index + length).split(/\n|(?<=。)/, 1)[0]!
+  const tail = rest.length > 22 ? rest.slice(0, 22) + '…' : rest
+  return (start > from ? '…' : '') + story.slice(start, index + length) + tail
+}
+
+/** A single common character would swamp the name matches with incidental mentions. */
+export function searchStations(items: SearchItem[], query: string, limit = 8): SearchHit[] {
   const q = query.trim()
   if (!q) return []
   const ql = norm(q)
-  const scored: { it: SearchItem; s: number }[] = []
+  const hasHan = /\p{Script=Han}/u.test(q)
+  const inStories = q.length >= 2 && hasHan
+  const scored: { it: SearchHit; s: number }[] = []
   for (const it of items) {
     let s = 0
     if (it.name === q) s = 100
     else if (it.name.startsWith(q)) s = 90
     else if (it.name.includes(q)) s = 70
-    if (ql) {
+    if (ql && !hasHan) {
       if (it.initials === ql) s = Math.max(s, 88)
       else if (it.initials.startsWith(ql)) s = Math.max(s, 80)
       if (it.py.startsWith(ql)) s = Math.max(s, 78)
@@ -73,6 +92,10 @@ export function searchStations(items: SearchItem[], query: string, limit = 8): S
       if (ql.length >= 3 && it.py.includes(ql)) s = Math.max(s, 50)
     }
     if (s) scored.push({ it, s: s + (it.hasLore ? 3 : 0) + it.lines.length * 0.5 })
+    else if (inStories) {
+      const index = it.story.indexOf(q)
+      if (index >= 0) scored.push({ it: { ...it, excerpt: excerptAt(it.story, index, q.length) }, s: 20 + 1 / (index + 1) })
+    }
   }
   scored.sort((a, b) => b.s - a.s || a.it.name.length - b.it.name.length)
   return scored.slice(0, limit).map((x) => x.it)

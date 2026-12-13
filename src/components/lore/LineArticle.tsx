@@ -45,7 +45,7 @@ export function LineArticle({ model, lineId, eras, place, onLine, onBoard, onPee
   const figures = [
     { label: '车站', value: facts.stations },
     { label: '换乘', value: facts.transfers },
-    { label: '风物', value: facts.lore },
+    { label: '小记', value: facts.notes },
     { label: '首通', value: openings[0] ? yearOf(openings[0].opened) : 0 },
   ].filter((f) => f.value > 0)
 
@@ -194,11 +194,12 @@ function Stop({
   onPeek(stationId: string | null): void
 }) {
   const { station, links, planned } = stop
-  const summary = model.lore.get(station.id)?.summary
+  const entry = model.lore.get(station.id)
+  const summary = entry?.summary
   return (
     <li
       ref={ref}
-      className={cls('lp-stop', here && 'is-here', planned && 'is-planned', station.lines.length > 1 && 'is-xfer', model.lore.has(station.id) && 'has-lore')}
+      className={cls('lp-stop', here && 'is-here', planned && 'is-planned', links.some((l) => l.kind === 'transfer' || l.kind === 'out-of-gate') && 'is-xfer', !!entry?.folklore?.trim() && 'has-note')}
       data-before={before}
       data-after={after}
       onPointerEnter={(e) => e.pointerType === 'mouse' && onPeek(station.id)}

@@ -57,6 +57,14 @@ describe('picking on the map', () => {
     }
   })
 
+  it('ignores hidden plates at district scale but still picks highlighted plates', () => {
+    const k = 0.14
+    const b = scene.badges.find((badge) => badge.lineId === 'line-3')!
+    const p = off(b, b.ox, b.oy, k)
+    expect(pickAt(scene, p, view(k, { visiblePlates: [] }))).toEqual(pickAt({ ...scene, badges: [] }, p, view(k)))
+    expect(pickAt(scene, p, view(k, { visiblePlates: ['line-3'] }))).toMatchObject({ kind: 'line', id: 'line-3' })
+  })
+
   it('reads a name as its station, zoomed out and in', () => {
     const names = view(HOME).names
     expect(names.length).toBeGreaterThan(10)

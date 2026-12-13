@@ -1,12 +1,14 @@
 /**
  * Everything the SVG needs, derived once per network: label placement,
- * terminal badges, inset frames, intro timings and spotlight rules.
+ * terminal badges, inset frames and intro timings.
  */
 import { inkOn } from '../../lib/color'
+import { serves } from '../../lib/line'
 import { labelsTouching, placeLabels, wrapEnglish, type Dir, type LabelInput, type Obstacles, type Placement } from '../../lib/labels'
 import type { NetworkModel } from '../../lib/model'
 import { emptyBox, growBox, unionBox, type Box, type Pt } from '../../lib/path'
 import { bezierTimeAt } from '../../lib/timing'
+import type { CityNetwork, Coord, MapLayers } from '../../types/network'
 
 export const LOD_LABELS = 0.92
 export const LOD_ENGLISH = 1.75
@@ -34,7 +36,8 @@ export interface SceneStation {
   lines: string
   xfer: boolean
   planned: boolean
-  lore: boolean
+  /** The red mark singles out an additional local story, beyond the name itself. */
+  hasNote: boolean
   /** Distance to the closest neighbouring stop on any of its lines, map units. */
   gap: number
   delay: number
@@ -109,7 +112,6 @@ export interface Scene {
   outOfGate: { key: string; a: Pt; b: Pt; lines: string }[]
   obstacles: Obstacles
   bounds: Box
-  spotCss: string
   introEnd: number
 }
 
@@ -173,7 +175,7 @@ export function buildScene(model: NetworkModel, measure: Measure): Scene {
   // ── Stations ──
   const stations: SceneStation[] = model.stations.map((s) => {
     const inset = s.lines.every((id) => model.insetOf.has(id))
-    const xfer = s.lines.length > 1
+    const xfer = s.lines.filter((line) => serves(model, s, line)).length > 1
     return {
       id: s.id,
       x: s.coord.x,
@@ -183,7 +185,7 @@ export function buildScene(model: NetworkModel, measure: Measure): Scene {
       lines: s.lines.join(' '),
       xfer,
       planned: s.status === 'not-open',
-      lore: model.lore.has(s.id),
+      hasNote: !!model.lore.get(s.id)?.folklore?.trim(),
       gap: gaps.get(s.id) ?? Infinity,
       delay: arrival.get(s.id) ?? 400,
     }
@@ -324,14 +326,6 @@ export function buildScene(model: NetworkModel, measure: Measure): Scene {
   for (const l of labels) bounds = unionBox(bounds, l.p.box)
   for (const f of frames) bounds = unionBox(bounds, f.box)
 
-  // ── Spotlight: everything not on the spotlit line recedes ──
-  const spotCss = model.lines
-    .map((l) => {
-      const q = JSON.stringify(l.id)
-      return `.map[data-spot=${q}] .ln-g:not([data-line=${q}]),.map[data-spot=${q}] :is(.st,.lb,.bdg-wrap,.ov-item,.thru,.xfer-link):not([data-lines~=${q}]){opacity:var(--dim)}`
-    })
-    .join('\n')
-
   const introEnd = Math.max(0, ...lines.map((l) => Math.max(l.delay + l.dur, ...l.branches.map((b) => b.delay + b.dur)))) + 700
 
   return {
@@ -347,7 +341,6 @@ export function buildScene(model: NetworkModel, measure: Measure): Scene {
     outOfGate,
     obstacles,
     bounds,
-    spotCss,
     introEnd,
   }
 }
@@ -365,12 +358,30 @@ export interface OverviewLabel {
   halo: boolean
 }
 
+/** Reserve room for visible map captions in the same coordinate space as station labels. */
+function captionZones(city: CityNetwork, layers: MapLayers | undefined, k: number): Box[] {
+  const zones: Box[] = []
+  const reserve = ({ x, y }: Coord, chars: number, angled = false) => {
+    const w = (chars * 8 + 4) / k
+    const h = angled ? w : 11 / k
+    zones.push({ x0: x - w, x1: x + w, y0: y - h, y1: y + h })
+  }
+  if (layers?.districts) for (const region of city.districtOverlay?.regions ?? []) reserve(region.label, region.name.length)
+  if (layers?.roads) for (const road of city.context?.roads ?? []) reserve(road.label, road.name.length, !!road.label.angle)
+  if (layers?.hk) for (const port of city.context?.crossing?.ports ?? []) reserve({ ...port, y: port.y - 14 / k }, port.name.length)
+  return zones
+}
+
 /** Sparse, screen-size hub names for the zoomed-out view, laid out at zoom k. */
-export function buildOverview(model: NetworkModel, scene: Scene, k: number, measure: Measure): OverviewLabel[] {
+export function buildOverview(model: NetworkModel, scene: Scene, k: number, measure: Measure, layers?: MapLayers): OverviewLabel[] {
   const size = 11
   const fs = size / k
   const terminals = new Set(model.terminals.map((t) => t.stationId))
-  const candidates = model.stations.filter((s) => (s.lines.length > 1 || terminals.has(s.id)) && !s.lines.every((id) => model.insetOf.has(id)))
+  const districtsFirst = layers?.districts && k < 0.22
+  const candidates = model.stations.filter((s) => {
+    if (districtsFirst) return s.lines.length >= 3
+    return (scene.stationById.get(s.id)?.xfer || terminals.has(s.id)) && !s.lines.every((id) => model.insetOf.has(id))
+  })
   const inputs: LabelInput[] = candidates.map((s) => {
     const st = scene.stationById.get(s.id)!
     return {
@@ -394,7 +405,7 @@ export function buildOverview(model: NetworkModel, scene: Scene, k: number, meas
       const cx = b.x + b.ox / k
       const cy = b.y + b.oy / k
       return { x0: cx - b.w / 2 / k, y0: cy - b.h / 2 / k, x1: cx + b.w / 2 / k, y1: cy + b.h / 2 / k }
-    }),
+    }).concat(captionZones(model.city, layers, k)),
   }
   const placed = placeLabels(inputs, obstacles, { cullAbove: 40, passes: 2 })
   const crowded = labelsTouching(placed, obstacles, 1 / k)
