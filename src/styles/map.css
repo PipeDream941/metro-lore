@@ -1,0 +1,418 @@
+/* ───────────────────────── Map canvas ───────────────────────── */
+
+.map {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  --dim: 0.12;
+}
+.map.is-grabbing {
+  cursor: grabbing;
+}
+.map.is-pointing {
+  cursor: pointer;
+}
+.map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.map text {
+  font-family: var(--font-sans);
+  /* Keeps glyphs at their map size so zooming never re-lays out ~900 labels per frame. */
+  text-rendering: geometricPrecision;
+}
+
+.district-layer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+}
+.district-layer[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.24s ease, visibility 0s;
+}
+.district-boundary {
+  fill: color-mix(in oklab, var(--ink-soft) 6%, transparent);
+  stroke: color-mix(in oklab, var(--ink-soft) 58%, transparent);
+  stroke-width: 1px;
+  stroke-dasharray: 4 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.district-label {
+  fill: var(--ink-soft);
+  stroke: var(--paper);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* Official line colour (--c) balanced against each paper tone. */
+.lc {
+  --lc: var(--c);
+}
+@supports (color: oklch(from red l c h)) {
+  .lc {
+    --lc: oklch(from var(--c) min(l, 0.8) c h);
+  }
+  :root[data-theme='dark'] .lc {
+    --lc: oklch(from var(--c) max(l, 0.66) min(c, 0.2) h);
+  }
+}
+
+/* ───────── Lines ───────── */
+
+.ln {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ln-casing {
+  stroke: var(--paper);
+  stroke-width: calc(var(--lw) + 3.6px);
+  transition: stroke 0.5s ease;
+}
+.ln-stroke {
+  stroke: var(--lc);
+  stroke-width: var(--lw);
+}
+.ln-planned {
+  stroke: var(--lc);
+  stroke-width: calc(var(--lw) * 0.9);
+  stroke-dasharray: 0.01 calc(var(--lw) * 1.75);
+}
+.ln-through {
+  stroke-width: var(--lw);
+}
+.xfer-link {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.3px;
+  stroke-dasharray: 2.6 2.4;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.ln-draw {
+  stroke-dasharray: 1 2;
+  animation: ln-draw var(--dur) cubic-bezier(0.45, 0, 0.25, 1) var(--delay) both;
+}
+@keyframes ln-draw {
+  0% {
+    stroke-dashoffset: 1.001;
+    opacity: 0;
+  }
+  0.1% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+.fade-draw {
+  animation: fade-in 0.6s ease var(--delay) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ───────── Stations ───────── */
+
+.st-pop {
+  transform-origin: 0 0;
+  transition: transform 0.32s var(--ease-out-quint);
+}
+.st.is-hover .st-pop,
+.st.is-selected .st-pop {
+  transform: scale(1.35);
+}
+.st-ring {
+  fill: var(--paper);
+  stroke: var(--lc);
+  stroke-width: 1.9px;
+  transition:
+    fill 0.5s ease,
+    stroke 0.3s ease;
+}
+.st.is-xfer .st-ring {
+  stroke: var(--ink);
+  stroke-width: 1.85px;
+}
+.st.is-planned .st-ring {
+  stroke-dasharray: 1.6 1.5;
+}
+.st-lore {
+  fill: var(--accent);
+}
+.st-glow {
+  fill: var(--accent);
+  opacity: 0.17;
+  transition: opacity 0.4s ease;
+}
+.map[data-lod='2'] .st-glow,
+.map[data-lod='3'] .st-glow {
+  opacity: 0.09;
+}
+
+.intro .st-pop {
+  animation: st-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) both;
+}
+@keyframes st-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ───────── Labels ───────── */
+
+.lb-cn {
+  fill: var(--ink);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition:
+    opacity 0.5s var(--ease-out-quint),
+    fill 0.3s ease,
+    stroke 0.5s ease;
+}
+.lb-cn.is-xfer {
+  font-weight: 600;
+}
+.lb-cn.is-planned {
+  fill: var(--muted);
+}
+.lb-cn.is-selected,
+.lb-cn.is-hover {
+  font-weight: 700;
+}
+.lb-cn.is-selected {
+  fill: var(--accent);
+}
+.lb-en {
+  fill: var(--muted);
+  letter-spacing: 0.01em;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* A paper halo only where a name sits close to other ink (see labelsTouching). */
+.has-halo {
+  stroke: var(--paper);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.lb-cn.has-halo {
+  stroke-width: 3.4px;
+}
+.lb-en.has-halo {
+  stroke-width: 1.8px;
+}
+
+/* Names appear with zoom: Chinese from LOD 2, English from LOD 3, each layer fading as one. */
+.lb-layer {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+.map[data-lod='2'] .lb-layer-cn,
+.map[data-lod='3'] .lb-layer-cn,
+.map[data-lod='3'] .lb-layer-en {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s;
+}
+
+/* Overview labels: hub names that hold a constant screen size while zoomed out. */
+.ov {
+  transition:
+    opacity 0.3s ease,
+    visibility 0s;
+}
+.map:not([data-lod='0']) .ov {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+.ov-item {
+  transform: translate(var(--x), var(--y)) scale(var(--ks, 1));
+  /* Names joining when the zoom band changes ease in rather than pop, up to whatever the spotlight leaves them. */
+  animation: ov-join 0.4s ease;
+}
+@keyframes ov-join {
+  from {
+    opacity: 0;
+  }
+}
+.ov-item text {
+  fill: var(--ink);
+  stroke-width: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.intro .ov-item text {
+  animation: fade-in 0.8s ease var(--d) both;
+}
+
+/* ───────── Terminal badges & insets ───────── */
+
+.bdg,
+.pin {
+  transform: translate(var(--x), var(--y)) scale(var(--ks, 1));
+}
+.bdg rect {
+  fill: var(--lc);
+}
+:root[data-theme='dark'] .bdg rect {
+  fill: var(--c);
+  stroke: rgb(255 255 255 / 0.14);
+  stroke-width: 1px;
+}
+.bdg text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', sans-serif;
+}
+.intro .bdg-body {
+  animation: fade-in 0.6s ease var(--d) both;
+}
+
+.inset-frame {
+  fill: var(--sunken);
+  stroke: var(--hairline-strong);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.inset-cap {
+  fill: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+}
+
+/* ───────── Spotlight ───────── */
+
+.ln-g,
+.st,
+.lb-en,
+.bdg-wrap,
+.ov-item,
+.xfer-link {
+  transition: opacity 0.5s var(--ease-out-quint);
+}
+.map[data-spot-mode='hover'] {
+  --dim: 0.09;
+}
+.map[data-spot-mode='line'] {
+  --dim: 0.12;
+}
+.map[data-spot-mode='read'] {
+  --dim: 0.3;
+}
+
+/* ───────── Selection, ripple & tour marker ───────── */
+
+.fx-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3px;
+  opacity: 0.5;
+}
+.fx-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4px;
+  transform-origin: 0 0;
+  animation: fx-pulse 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes fx-pulse {
+  from {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.fx-ripple {
+  fill: none;
+  stroke: var(--lc);
+  stroke-width: 2px;
+  transform-origin: 0 0;
+  animation: fx-ripple 1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes fx-ripple {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+.fx-sel {
+  animation: fade-in 0.4s ease both;
+}
+
+.train {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.train.is-on {
+  opacity: 1;
+  transition-duration: 0.12s;
+}
+.train-glow {
+  fill: var(--lc);
+  opacity: 0.2;
+}
+.train-body {
+  fill: var(--paper);
+  stroke: var(--lc);
+  stroke-width: 2.6px;
+}
+.train-core {
+  fill: var(--lc);
+}
+.train-trail {
+  fill: none;
+  stroke: color-mix(in oklab, var(--lc) 38%, white);
+  stroke-linecap: round;
+  stroke-width: calc(var(--lw) - 1.6px);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.train-trail.is-on {
+  opacity: 1;
+  transition-duration: 0.12s;
+}

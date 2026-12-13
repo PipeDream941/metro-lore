@@ -1,0 +1,188 @@
+{
+  "cityId": "shenzhen",
+  "asOf": "2026-12-07",
+  "range": [2004, 2026],
+  "convention": "年份代表当年年底（12 月 31 日）的运营状态。拖到某一年，只有当年新开通的区段描线；往年开通的区段直接显示。",
+  "coverage": {
+    "kind": "lines",
+    "label": "1 号线预览",
+    "note": "彩色实线呈现已核实区段的通车进度。灰色细线提供今日线网的方位参照，站名采用现名。"
+  },
+  "sources": [
+    {
+      "id": "szgov-story-2022",
+      "title": "“十年磨一剑”：从无到有的深圳地铁",
+      "publisher": "深圳政府在线 · 深圳故事（来源：深圳市档案馆、i深圳）",
+      "date": "2022-12-18",
+      "url": "https://www.sz.gov.cn/szstory/202212/content/post_10343762.html"
+    },
+    {
+      "id": "szmc-bond-2023",
+      "title": "深圳市地铁集团有限公司 2023 年面向专业投资者公开发行公司债券（第一期）募集说明书摘要",
+      "publisher": "深圳证券交易所信息披露",
+      "date": "2023-04-17",
+      "locator": "PDF 第 78 页（正文第 77 页）",
+      "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2023-04-17/61b521a8-0799-495f-8f89-2bab4a82877e.PDF#page=78"
+    },
+    {
+      "id": "nddaily-2009-09-29",
+      "title": "地铁通深大 五分钟一班",
+      "publisher": "南方都市报 SA28 版 · 南都网（互联网档案馆存档）",
+      "date": "2009-09-29",
+      "url": "https://web.archive.org/web/20091003000733/http://gcontent.nddaily.com/3/94/3948ead63a9f2944/Blog/4d1/d2a6a1.html"
+    },
+    {
+      "id": "szmc-plan-2008",
+      "title": "1号线(罗宝线)续建工程进度计划",
+      "publisher": "深圳地铁网站（互联网档案馆存档）",
+      "date": "2008-04-30",
+      "url": "https://web.archive.org/web/20080601035827/http://www.szmc.net/02constuction/pop.jsp?infoID=381"
+    },
+    {
+      "id": "tqb-2011-05-08",
+      "title": "300市民昨尝鲜坐地铁到机场",
+      "publisher": "深圳特区报 · 新浪新闻转载",
+      "date": "2011-05-08",
+      "url": "https://news.sina.com.cn/o/2011-05-08/090022425357.shtml"
+    },
+    {
+      "id": "sznews-2011-06-14",
+      "title": "明日可乘地铁去机场 1号线续线12站点揭秘",
+      "publisher": "深圳商报 · 深圳新闻网（互联网档案馆存档）",
+      "date": "2011-06-14",
+      "url": "https://web.archive.org/web/20110617064005/http://news.sznews.com/content/2011-06/14/content_5736535.htm"
+    },
+    {
+      "id": "tqb-2011-06-15",
+      "title": "地铁罗宝线今日全线通车",
+      "publisher": "深圳特区报 A01 版（互联网档案馆存档）",
+      "date": "2011-06-15",
+      "url": "https://web.archive.org/web/20110618170619/http://sztqb.sznews.com/html/2011-06/15/content_1617096.htm"
+    }
+  ],
+  "lines": [
+    {
+      "lineId": "line-1",
+      "sections": [
+        {
+          "id": "line-1@2004",
+          "from": "sz-罗湖",
+          "to": "sz-世界之窗",
+          "opened": "2004-12-28",
+          "newStations": 15,
+          "sources": ["szgov-story-2022", "szmc-bond-2023"]
+        },
+        {
+          "id": "line-1@2009",
+          "from": "sz-世界之窗",
+          "to": "sz-深大",
+          "opened": "2009-09-28",
+          "newStations": 3,
+          "sources": ["nddaily-2009-09-29", "szmc-bond-2023"]
+        },
+        {
+          "id": "line-1@2011",
+          "from": "sz-深大",
+          "to": "sz-机场东",
+          "opened": "2011-06-15",
+          "newStations": 12,
+          "sources": ["tqb-2011-06-15", "sznews-2011-06-14"],
+          "note": "债券募集说明书记为 6 月 28 日，此处从开通当日报道。"
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期工程",
+          "extent": "罗湖—世界之窗",
+          "milestones": [
+            {
+              "kind": "筹建",
+              "date": "1992-07",
+              "text": "深圳市开始筹建地铁。",
+              "sources": ["szgov-story-2022"]
+            },
+            {
+              "kind": "立项",
+              "date": "1998-05",
+              "text": "国务院、国家计委批复一期工程项目建议书。1 号线原定罗湖至香蜜湖，长 10.682 公里。",
+              "sources": ["szgov-story-2022"]
+            },
+            {
+              "kind": "调整",
+              "date": "2000-05",
+              "text": "市政府同意西延至会展中心站（今侨城东），增设车公庙、竹子林、会展中心 3 站。",
+              "sources": ["szgov-story-2022"]
+            },
+            {
+              "kind": "调整",
+              "date": "2002-05",
+              "text": "国家计委同意自侨城东西延至世界之窗，增设 2 站。",
+              "sources": ["szgov-story-2022"]
+            },
+            {
+              "kind": "开工",
+              "date": null,
+              "text": "一期工程各标段的开工日期待考。"
+            },
+            {
+              "kind": "通车",
+              "date": "2004-12-28",
+              "text": "罗湖—世界之窗 15 站开通试运营。4 号线首段同日通车。",
+              "sources": ["szgov-story-2022", "szmc-bond-2023"]
+            }
+          ]
+        },
+        {
+          "name": "续建工程",
+          "extent": "世界之窗—机场东",
+          "milestones": [
+            {
+              "kind": "立项",
+              "date": null,
+              "text": "属深圳轨道交通二期工程的 5 条线路之一，批复时间未查到。",
+              "sources": ["tqb-2011-05-08"]
+            },
+            {
+              "kind": "开工",
+              "date": "2005-03",
+              "text": "试验段（世界之窗—深大）土建开工。",
+              "sources": ["szmc-plan-2008"]
+            },
+            {
+              "kind": "开工",
+              "date": "2007-03-30",
+              "text": "西乡以东段土建开工。",
+              "sources": ["szmc-plan-2008"]
+            },
+            {
+              "kind": "开工",
+              "date": null,
+              "text": "机场段（西乡—机场东）的实际开工日未查到，2008 年 4 月的进度计划把它排在当年 8 月。",
+              "sources": ["szmc-plan-2008"]
+            },
+            {
+              "kind": "通车",
+              "date": "2009-09-28",
+              "text": "白石洲、高新园、深大 3 站开通，正线 3.39 公里。",
+              "sources": ["nddaily-2009-09-29", "szmc-bond-2023"]
+            },
+            {
+              "kind": "通车",
+              "date": "2011-06-15",
+              "text": "深大—机场东 12 站开通试运营，30 站全线贯通，全长 40.979 公里。",
+              "sources": ["tqb-2011-06-15", "sznews-2011-06-14"],
+              "note": "债券募集说明书记为 2011 年 6 月 28 日。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "yearNotes": [
+    {
+      "year": 2004,
+      "text": "4 号线首段也在这一天开通，资料待补。",
+      "sources": ["szgov-story-2022"]
+    }
+  ]
+}

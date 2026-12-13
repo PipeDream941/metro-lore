@@ -6,13 +6,26 @@
 
 *An interactive, editorial-grade schematic metro map for exploring station etymology, urban history, and local folklore.*
 
-![Status](https://img.shields.io/badge/status-Phase%201%20Planning-1f2937?style=flat-square)
+![Status](https://img.shields.io/badge/status-Phase%201%20Preview-1f2937?style=flat-square)
 ![First City](https://img.shields.io/badge/city-Shenzhen%20%28Multi--city%20Ready%29-b45309?style=flat-square)
 ![Stack](https://img.shields.io/badge/stack-React%20%C2%B7%20TypeScript%20%C2%B7%20SVG%20%C2%B7%20Motion-0f766e?style=flat-square)
 
 </div>
 
 ---
+
+## 本地运行
+
+```sh
+npm ci
+npm run dev
+```
+
+打开本地地图，在图上点站或用站名、拼音首字母搜索。首批风物词条可沿 1 号线逐站阅读。[打开地图](http://localhost:5173/) · [直达车公庙](http://localhost:5173/?station=sz-%E8%BD%A6%E5%85%AC%E5%BA%99)
+
+右上角的折叠地图按钮开关深圳九个行政区及大鹏新区的区划示意，默认关闭。[预览区划](http://localhost:5173/?districts=1)
+
+右上角的「年代」按钮进入 1 号线历史预览。拖动或播放年份轴可看 2004、2009、2011 年的通车区段，线路档案附开工、立项和通车出处。[预览年代模式](http://localhost:5173/?view=era&year=2004)
 
 ## 为什么做 Metro Lore？
 
@@ -68,23 +81,21 @@
 
 ## 数据结构设计（多城市可扩展）
 
-Metro Lore 采用**视图引擎与城市数据完全解耦**的静态数据驱动设计。每座城市的线网拓扑与站点风物词条均以结构化文件独立维护，无需后端即可部署，也方便后续通过 PR 轻松新增城市或完善考据。
+每座城市的线网与风物词条独立维护，通过站点 ID 关联。深圳首版已经录入图中的 **17 条编号地铁线路、龙华有轨电车和坪山云巴**，共 **388 个站点节点**，保留了图示的未开通站点和出闸换乘关系。站序与深圳市交通运输局公开版核对，地图坐标用于示意。[公开版线网图](https://jtys.sz.gov.cn/attachment/1/1726/1726728/12601090.pdf)
+
+- [线网数据](data/cities/shenzhen/network.json)包含站序、换乘、线路配色和示意坐标。
+- [风物词条](data/cities/shenzhen/lore.json)已收录 1 号线及 11、12、13 号线共 112 站词条，附逐站查证记录：[1 号线](docs/shenzhen-line-1-research.md)、[11 号线](docs/shenzhen-line-11-research.md)、[12 号线](docs/shenzhen-line-12-research.md)、[13 号线](docs/shenzhen-line-13-research.md)。
+- [线路考据顺序](docs/shenzhen-research-priority.md)从 1 号线开始，后续接贯通运营的 2 号线与 8 号线。
+- 区划覆盖深圳九个行政区及大鹏新区。轮廓按站址对齐到线网示意图，数据中附有轮廓与站址出处。[区划数据](data/cities/shenzhen/districts.json)
+
+车公庙的风物词条节选
 
 ```json
 {
-  "id": "sz-chegongmiao",
-  "cityId": "shenzhen",
-  "name": "车公庙",
-  "nameEn": "Chegongmiao",
-  "lines": ["line-1", "line-7", "line-9", "line-11"],
-  "coord": { "x": 540, "y": 460 },
-  "tags": ["庙宇祠堂", "南宋遗风", "地名留存"],
-  "era": "南宋传说 · 近代地名",
-  "summary": "四线交汇的现代 CBD 枢纽，得名于旧时纪念南宋将领「车大元帅」的古庙。",
-  "etymology": "旧时福田下沙一带（土名甜水坑）曾建有车公庙，供奉相传护驾南宋皇室、精于医术济世的「车大元帅」。1938 年庙宇毁于战火，庙去而地名留存至今。",
-  "folklore": "深港两地皆有信奉车公的传统民俗，正月初二「车公诞」转风车祈福的习俗至今盛行于香港沙田；而深圳车公庙虽已无庙，地名却随着特区建设成长为城市核心换乘枢纽。",
-  "formerNames": ["甜水坑（周边旧土名）"],
-  "references": ["《深圳市地名志》", "福田区地方志资料"]
+  "stationId": "sz-车公庙",
+  "summary": "庙址渐被城市覆盖，车公的名字留在了车站。",
+  "etymology": "清嘉庆《新安县志》把车元帅庙记在甜水坑，即今福田下沙一带。",
+  "namingEvidence": "place-history"
 }
 ```
 
@@ -105,9 +116,10 @@ metro-lore/
 ├── data/
 │   └── cities/
 │       └── shenzhen/           # 深圳线网拓扑、官方配色与站点风物词条
-│           ├── meta.json       # 城市元信息与画布配置
-│           ├── lines.json      # 线路折线路径、配色与站点顺序
-│           └── stations/       # 站点站名由来、民俗掌故与考据资料
+│           ├── network.json    # 城市、线路、站序、坐标和换乘
+│           ├── districts.json  # 可选的区划示意和来源
+│           ├── eras.json       # 已核实的通车区段和工程里程碑
+│           └── lore.json       # 站名由来、民俗和考据资料
 ├── src/
 │   ├── components/
 │   │   ├── map/                # SVG 线网画布、轨道描边、站点节点与缩放控制
@@ -131,7 +143,7 @@ metro-lore/
   - 推出策展式「专题文化路线」（如 *沿着 2 号线读懂南山古海丝*、*一条线走过老城九门*）
   - 增加趣味站名专题视图（回文站、镜像站名、易读错站名）
 - **Phase 3 · 视角延展与互动共建**
-  - 探索真实地理底图对照模式与线网历史演变时间轴
+  - 探索真实地理底图对照模式，补齐全网通车时间轴
   - 站点方言/城市声音彩蛋与风物收藏分享卡片
   - 完善社区风物词条贡献与考据校验流程
 
@@ -145,7 +157,7 @@ metro-lore/
 
 ## 参与共建（Contributing）
 
-项目目前正处于 **Phase 1 架构与数据筹备期**。后续完成基础骨架后，非常欢迎你参与共建：
+项目已提供 **Phase 1 本地预览版**，当前正在补录深圳沿线风物。
 
 - **补充风物词条**：为熟悉的家乡地铁站撰写站名由来、古地名考证或民间掌故（附出处更佳）
 - **拓展新城市**：按照多城市 Schema 贡献新的城市线网拓扑与线路配色

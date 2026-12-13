@@ -1,0 +1,2493 @@
+[
+  {
+    "stationId": "sz-罗湖",
+    "summary": "深圳河边的旧村名，后来成为口岸、车站与城区的名字。",
+    "etymology": "深圳站东侧曾有罗湖村。档案资料将罗湖山和口岸一带的名称追溯到这座旧村。特区建设初期，当地平整罗湖山并填高村地，以应对低洼地的水患。",
+    "folklore": "罗湖村名有多种说法。地名保护名录收录当地雨后水流汇集、洼地成湖的讲法，也记录了古越语地名和先民迁徙等解释。",
+    "references": [
+      {
+        "title": "罗湖山去哪儿了？",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_939354.html"
+      },
+      {
+        "title": "《深圳市第一批地名保护名录》罗湖（PDF 第 38 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=38"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-国贸",
+    "summary": "国贸大厦把“三天一层楼”的深圳速度留在站名里。",
+    "etymology": "国贸站旁是深圳国际贸易中心大厦。市档案馆记载，大厦在1985年底投入使用，高层施工曾持续以三天完成一层的速度推进。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳国贸大厦：“深圳速度”从这里响彻全国",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_98506.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-老街",
+    "summary": "东门老街曾叫深圳墟，地铁站保留了它的街名。",
+    "etymology": "市档案馆将这一带的集市往前追溯到明代中期。广九铁路通车后，深圳墟成为内陆与香港之间的交通和贸易节点。1979年深圳建市后，旧墟逐渐以东门老街闻名。",
+    "folklore": "岭南把定期集市称为“墟”。东门的街名留住了这片地方做买卖、赶集的历史。",
+    "references": [
+      {
+        "title": "东门老街的变迁",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_946887.html"
+      },
+      {
+        "title": "“深圳”地名的由来",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.sz.gov.cn/szstory/202212/content/post_11246530.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-大剧院",
+    "summary": "红岭路口的站名，指向深圳特区早期的舞台。",
+    "etymology": "车站附近的深圳大剧院坐落于深南东路与红岭路交会处。1992年剧院创办艺术节，此后成为深圳举办大型文艺演出的重要场地。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳大剧院",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_11906525.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-科学馆",
+    "summary": "上步中路的深圳科学馆，1987年建成。",
+    "etymology": "深圳市科学馆是特区早期由市政府重点建设的八项文化设施之一。展馆就在科学馆站附近，这个站名把早期公共科普设施留在了线网里。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市安全教育星级基地资料汇编（深圳市科学馆）",
+        "publisher": "深圳市应急管理局",
+        "url": "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/ztzl/msss/szsaqjyjd/szsaqkpjyjdzl/content/post_12727752.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-华强路",
+    "summary": "这条路穿过由上步工业区发展起来的电子商圈。",
+    "etymology": "华强路是站名对应的道路。1980年代初，深圳在这一带布局电子工业。1988年赛格电子配套市场开办，工厂集中的片区逐渐成为电子元器件的交易地。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "“中国电子第一街”——华强北",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_948859.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-岗厦",
+    "summary": "村落建在山岗下，“岗下”的旧称留在了岗厦。",
+    "etymology": "康熙《新安县志》已有岗下村的记载。《深圳市地名志》将村名与村落北边的一座山岗联系起来。如今的同名车站位于福田中心区。",
+    "folklore": "福田区图书馆收录的地名调查记载，岗厦文氏与香港落马洲一带的同宗曾在重阳相聚祭祖。",
+    "references": [
+      {
+        "title": "深圳老地名故事：岗厦",
+        "publisher": "深圳市规划国土委、福田区图书馆",
+        "url": "https://www.szftlib.org.cn/zyts/ftwx/ftys/content/post_1234511.html"
+      },
+      {
+        "title": "《深圳市地名志》下册，岗厦条（第 751 页）",
+        "publisher": "深圳市规划和自然资源局"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-会展中心",
+    "summary": "站名指向福田中轴线南端的深圳会展中心。",
+    "etymology": "场馆北临福华三路，与市民中心位于同一条南北轴线上。展览和会议设施集中在这座同名建筑内，从地铁站可步行到达。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳会展中心场馆概况",
+        "publisher": "深圳会展中心",
+        "url": "https://www.szcec.com/szcec/cn-brief/facilities/index.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-购物公园",
+    "summary": "福田中心区的一座商业片区车站。",
+    "etymology": "市交通运输局的慢行规划把购物公园站与民田路、福华路沿线商业设施联系在一起。选用“购物公园”一名时所指的具体项目，有待查阅一期工程的命名材料。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "福田中心区及周边片区慢行系统规划（PDF 第 51 页）",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/attachment/0/295/295769/5564061.pdf#page=51"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-香蜜湖",
+    "summary": "站名中的“蜜”，是香茅水库后来改出的名字。",
+    "etymology": "地名保护名录记载，附近原有香茅水库，后来将名字中的“茅”改为“蜜”。香蜜湖度假村以这个名字进入深圳的旅游记忆，1997年入选“鹏城十景”。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》香蜜湖（PDF 第 39 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=39"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-车公庙",
+    "summary": "庙址渐被城市覆盖，车公的名字留在了车站。",
+    "etymology": "清嘉庆《新安县志》把车元帅庙记在甜水坑，即今福田下沙一带。今天的车公庙站延续了这片地方后来通行的名称。",
+    "folklore": "民间传说把车公与宋末护驾相连。香港非遗资料记载，农历正月初二有善信前往沙田和西贡蚝涌一带的车公庙酬神。",
+    "references": [
+      {
+        "title": "车公庙片区地名与车公信俗",
+        "publisher": "深圳市规划国土发展研究中心",
+        "url": "https://www.szdesigncenter.com/rcbpa"
+      },
+      {
+        "title": "破译深圳地名密码？福田",
+        "publisher": "福田区图书馆",
+        "url": "https://www.szftlib.org.cn/zyts/ftwx/ftys/content/post_1234456.html"
+      },
+      {
+        "title": "香港非物质文化遗产清单增补项目（PDF 第 1 页）",
+        "publisher": "香港康乐及文化事务署",
+        "url": "https://gia.info.gov.hk/general/202412/06/P2024120500438_479984_1_1733463919806.pdf#page=1"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-竹子林",
+    "summary": "一片竹棚营房，有过“竹叶宾馆”的绰号。",
+    "etymology": "这一带旧称黄牛垄。特区建设初期，基建工程兵在坡地上用竹子搭营房。档案馆记录了他们把竹棚戏称为“竹叶宾馆”的往事，“竹子林”随后保留为片区名。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "“竹叶宾馆”的记忆：基建工程兵南下",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_939567.html"
+      },
+      {
+        "title": "《深圳市标准地名词典》竹子林（PDF 第 136 页）",
+        "publisher": "深圳市规划和自然资源局"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-侨城东",
+    "summary": "从华侨城东侧继续向西，曾是地铁一期的一次延伸。",
+    "etymology": "站名中的“侨城”指向华侨城片区。档案馆记载，2002年国家计委同意将一期1号线从侨城东再向西延至世界之窗，增加两座车站。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "“十年磨一剑”：从无到有的深圳地铁",
+        "publisher": "深圳市档案馆、深圳政府在线",
+        "url": "https://www.sz.gov.cn/szstory/202212/content/post_10343762.html"
+      },
+      {
+        "title": "深圳市南山区沙河街道“侨胞之家”揭牌（华侨城沿革）",
+        "publisher": "深圳市委统战部",
+        "url": "https://tzb.sz.gov.cn/xwzx/gzdt/gqgz/content/post_1115263.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-华侨城",
+    "summary": "“华侨城”可以追溯到沙河华侨农场和工业区。",
+    "etymology": "1985年，有关部门从沙河华侨工业区划出约4.8平方公里建设深圳特区华侨城。归侨参与建设的历史，随这片兼具工商业与文化旅游功能的片区一同进入站名。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市南山区沙河街道“侨胞之家”揭牌（华侨城沿革）",
+        "publisher": "深圳市委统战部",
+        "url": "https://tzb.sz.gov.cn/xwzx/gzdt/gqgz/content/post_1115263.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-世界之窗",
+    "summary": "车站与1994年开园的世界之窗景区同名。",
+    "etymology": "世界之窗在深南大道南侧，于1994年6月18日开放。它以各地建筑与文化景观为主题，后来成为深圳地铁一期向西延伸的终点。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "世界之窗景区",
+        "publisher": "深圳市南山区人民政府",
+        "url": "https://www.szns.gov.cn/mlns/whns/lyjq/content/post_12590149.html"
+      },
+      {
+        "title": "近亿游客来此“游览全世界”",
+        "publisher": "深圳市文化广电旅游体育局",
+        "url": "https://wtl.sz.gov.cn/lyfw/lyxw/content/post_11377909.html"
+      },
+      {
+        "title": "“十年磨一剑”：从无到有的深圳地铁",
+        "publisher": "深圳市档案馆、深圳政府在线",
+        "url": "https://www.sz.gov.cn/szstory/202212/content/post_10343762.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-白石洲",
+    "summary": "村子建在海湾沙洲上，村后山坡有一块白石。",
+    "etymology": "市地名保护名录记载，康熙《新安县志》中已有“白石村”。村落原在深圳湾的沙洲上，村后小山有一块浅色花岗岩，合成了白石洲这个名字。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》白石洲（PDF 第 43 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=43"
+      },
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-高新园",
+    "summary": "三个字缩写了深圳高新技术产业园区。",
+    "etymology": "深圳科技工业园于1980年代启动建设。1996年，国家科委同意深圳将科技工业园及周边多个园区纳入统筹管理，成为高新区发展的一段关键沿革。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "内地第一个高科技园区——深圳科技工业园",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_946619.html"
+      },
+      {
+        "title": "国家科委关于深圳市高新技术产业园区实施一区多园管理体制的复函",
+        "publisher": "深圳市人民政府公报",
+        "url": "https://www.sz.gov.cn/zfgb/1997/gb112/content/post_10098796.html"
+      },
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-深大",
+    "summary": "“深大”就是1983年创办的深圳大学。",
+    "etymology": "这座站邻近深圳大学粤海校区。大学建立于特区发展初期，以“深大”为简称，2006年的续建工程命名通告已将它用作地铁站名。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳大学学校概况",
+        "publisher": "深圳大学",
+        "url": "https://www.szu.edu.cn/"
+      },
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-桃园",
+    "summary": "站名沿用了南山城区的桃园路。",
+    "etymology": "桃园路是南山的一条东西向主干道。2006年发布的地铁续建命名通告已经列出“桃园站”。道路何时定名、当时如何选定“桃园”，仍待地名材料补证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市南山06-02&03号片区［大新地区］法定图则",
+        "publisher": "深圳市规划和自然资源局"
+      },
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-大新",
+    "summary": "南头的大新街与大新片区，今天仍用着同一个名字。",
+    "etymology": "深圳的规划文件将南头街道的这一带称为大新地区，公开史料也提到当地的大新街。2006年公布的续建站名延续了“大新”二字。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市南山06-02&03号片区［大新地区］法定图则",
+        "publisher": "深圳市规划和自然资源局"
+      },
+      {
+        "title": "南头古城打造红色文化品牌（大新街记载）",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_8537149.html"
+      },
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-鲤鱼门",
+    "summary": "“鲤鱼门”在2006年的1号线续建命名通告中已经出现。",
+    "etymology": "现在的鲤鱼门站位于大新与前海湾之间。早期通告和现行线路资料的区间排列有变化，采用这一名称的具体理由仍待原始命名材料查证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-前海湾",
+    "summary": "地铁枢纽沿用了深圳西部的前海湾水域名。",
+    "etymology": "前海管理局的规划将前湾、妈湾相邻公园的西界标为前海湾。同名车站连接1、5、11号线，记录了这片海湾与沿岸城市建设的关系。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "前湾公园（梦海大道—前海湾段）详细规划",
+        "publisher": "深圳市前海管理局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jchgk/content/post_12075909.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-新安",
+    "summary": "今天的街道与车站，仍使用明代新安县的名字。",
+    "etymology": "新安县设于明万历元年（1573年），县治在南头。新安县后来改称宝安县，今天宝安区的新安街道延续了旧县名，地铁1号线也保留了“新安”。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "消失在历史长河中的“新安县”",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_933640.html"
+      },
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-宝安中心",
+    "summary": "前海湾畔新中心区的建设，留下了这个站名。",
+    "etymology": "宝安的新中心区规划在1993年启动，次年开工。1号线续建通告使用“宝安中心站”，对应沿前海湾发展的宝安中心区。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "宝安：湾区滨海城英姿勃发",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12117585.html"
+      },
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-宝体",
+    "summary": "站名是“宝安体育”的简称。",
+    "etymology": "车站服务宝安体育中心，早期命名通告中曾称“宝体公园站”。附近的宝安体育馆曾承办2011年深圳大运会体操项目。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      },
+      {
+        "title": "宝安体育馆",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/tycg/content/post_11117344.html"
+      },
+      {
+        "title": "Bao'an District Sports Facilities（宝体站）",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/en_szgov/life/sports/content/post_2366570.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-坪洲",
+    "summary": "西乡的站名和坪洲新村，保留了同一个地名。",
+    "etymology": "市规划局2006年的续建通告已列出“坪洲站”。西乡海城路一带的建设用地公示也使用“坪洲新村”名称，坪洲最初的命名来历仍待查证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      },
+      {
+        "title": "坪洲新村二期建设用地规划许可公示",
+        "publisher": "深圳市规划和自然资源局宝安管理局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/glgk/jgxxgk/gtzy/content/post_9991296.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-西乡",
+    "summary": "旧县城西郊的地名，也留着一年一度的北帝庙会。",
+    "etymology": "《深圳市标准地名词典》将“西乡”解释为相对原宝安县城的西郊方位。地名沿用至今，也用作1号线车站名。",
+    "folklore": "西乡北帝三月三庙会围绕农历三月初三举办。档案馆记录的活动包括巡游、醒狮、粤剧和盆菜宴，庙会已列入广东省非遗代表性项目。",
+    "references": [
+      {
+        "title": "《深圳市标准地名词典》西乡街道（PDF 第 57 页）",
+        "publisher": "深圳市规划和自然资源局"
+      },
+      {
+        "title": "湾区西乡续写时代新传奇（西乡沿革）",
+        "publisher": "深圳新闻网",
+        "url": "https://www.sznews.com/news/content/2019-09/10/content_22457508.htm"
+      },
+      {
+        "title": "西乡北帝三月三庙会——流传近五百年的传统盛会",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/gzdt/gzdt/content/post_1570931.html"
+      },
+      {
+        "title": "关于地铁1号线续建工程部分站点命名的通告",
+        "publisher": "深圳市规划局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-固戍",
+    "summary": "“戍”记录了这一带的海防历史。",
+    "etymology": "深圳市地名保护名录把“固戍”追溯到在这里驻军守边的历史，另记宋代的固戍角寨和明初的固戍巡检司。旧村名后来沿用到社区和车站。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》固戍（PDF 第 10 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=10"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-后瑞",
+    "summary": "厚兴围、厚穗、后瑞，三个名字记录了附近村落的变迁。",
+    "etymology": "公开的社区沿革资料留有“厚兴围”“厚穗”等旧称。《深圳市标准地名词典》将后瑞的“瑞”解释为对祥瑞的期盼。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "《深圳市标准地名词典》后瑞社区居委会条（PDF 第 79 页）",
+        "publisher": "深圳市规划和自然资源局"
+      },
+      {
+        "title": "山海连城绿道秀 颜值气质双提升（后瑞社区）",
+        "publisher": "深圳特区报、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_8702686.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-机场东",
+    "summary": "站名的方位指向机场较早使用的候机楼区。",
+    "etymology": "机场东站的工程设计曾用连廊连接宝安机场的A、B候机楼。2013年11月28日T3航站楼启用后，机场主航站区随之转移。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "横贯东西 无缝接驳 一站一景（机场东站实访）",
+        "publisher": "深圳特区报",
+        "url": "https://news.sina.cn/sa/2011-06-11/detail-ikftpnny4823722.d.html"
+      },
+      {
+        "title": "深圳机场T3航站楼转场搬迁完成 新航站楼正式启用",
+        "publisher": "中国民用航空局",
+        "url": "https://www.caac.gov.cn/XWZX/HYDT/201312/t20131203_16201.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-碧头",
+    "summary": "清代水汛、渡口与古墟的旧名，落在11号线西北起点。",
+    "etymology": "清康熙《新安县志》三都村落、墟市与津渡中，已见“碧头村”“碧头墟”和“碧头渡”。清同治《广东图说》亦记茅洲河合永平河经碧头水汛入海。这一带临近东宝河，曾是往来莞宝的水陆墟集，后为松岗街道碧头社区并用作车站名，“碧头”二字原义仍待补考。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之三（都里、墟市、津）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "清同治《广东图说》卷十三（新安县）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NLG312001081019/chapter/1licmjn6pu71q"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-松岗",
+    "summary": "曾因松林山冈称“黄松冈”，1950年改名松岗。",
+    "etymology": "清康熙《新安县志》三都及墟市均载“黄松冈”“黄松冈墟”，《深圳市第一批地名保护名录》引清嘉庆《新安县志》亦作“黄松岗”。松岗街道访谈资料称，当地墟市始于1270年黄姓村旁长满松林的山冈之麓，故称黄松岗，1950年改称松岗，今为街道名及地铁换乘站名。",
+    "folklore": "松岗原住民多为文天祥后裔，东方社区存有文氏大宗祠。松岗七星狮舞2011年列入国家级非遗名录，以“七拍半”锣鼓和武狮“逗蛇”著称，每年必在文氏大宗祠前起舞。端午松岗赛龙舟为广东省级非遗，清光绪年间由文氏融入拜祭先祖与纪念文天祥的仪式。",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之三（都里、墟市）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "《深圳市第一批地名保护名录》永兴桥（PDF 第 25 页，引清嘉庆《新安县志》黄松岗）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=25"
+      },
+      {
+        "title": "“4+2”项目将提供逾460万平方米优质产业空间（松岗街道在线访谈）",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/zl/gbm/content/post_10623034.html"
+      },
+      {
+        "title": "狮舞（松岗七星狮舞）",
+        "publisher": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/12881.html"
+      },
+      {
+        "title": "赛龙舟（广东省级非遗）",
+        "publisher": "深圳市文化广电旅游体育局、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/zjsz/szfy/intangible_items/gdsj/content/post_8055659.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-后亭",
+    "summary": "清志已载的沙井旧村，站名沿用了社区称谓。",
+    "etymology": "清康熙《新安县志》三都村落紧接归德场诸村载有“后亭村”，清同治《广东图说》福永司属村亦录“后亭”。村落位于沙井北部，今为宝安区沙井街道后亭社区，11号线沿用社区名为站名；“后亭”得名的原始官志依据仍待查考。",
+    "folklore": "当地流传，后亭陈氏先祖自福建莆田迁居于此，因怀念故里莆田“后亭”，遂将新聚居的村落沿名为“后亭”。",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之三（都里）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "清同治《广东图说》卷十三（新安县）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NLG312001081019/chapter/1licmjn6pu71q"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-沙井",
+    "summary": "旧盐场后的冲积平原，掘井多沙，也留着千年蚝乡。",
+    "etymology": "《深圳市第一批地名保护名录》记载，沙井在清康熙《新安县志》中记为“归德场”，北宋至清康乾年间曾设归德盐场，盐场裁撤后，清嘉庆《新安县志》始见“沙井村”与“沙井墟”。当地原为入海河道冲积平原，掘井多沙而得名，今为街道与车站名。",
+    "folklore": "沙井养蚝可追溯至宋代，北宋梅尧臣诗中已有“归靖蚝”之咏，明万历年间当地蚝民发明以罐瓦陶片为附着器养蚝。沙井蚝民生产习俗于2022年列入广东省级非遗名录，当地自2004年起每年岁末举办沙井金蚝美食民俗文化节。村河边另存南宋龙津石塔，俗称“花塔公”。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》沙井（PDF 第 7 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=7"
+      },
+      {
+        "title": "《深圳市第一批地名保护名录》龙津石塔（PDF 第 25 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=25"
+      },
+      {
+        "title": "探寻“沙井蚝”的历史",
+        "publisher": "深圳市档案馆、深圳政府在线",
+        "url": "https://www.sz.gov.cn/szstory/202301/content/post_10394649.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-马安山",
+    "summary": "清志记作“马鞍山”，后来写成沙井的马安山。",
+    "etymology": "清康熙《新安县志》三都福永村、桥头村与归德场之间，已载有“马鞍山”村落。地方资料一般将村名释为村旁山岗形似马鞍，后在书写与行政用名中简作“马安山”，具体改字年代仍待档案查考。今沙井街道马安山社区与11号线车站均沿用此名。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之三（都里）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "宝安区沙井街道马安山社区用艺术彩绘扮靓城市环境",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12477196.html"
+      },
+      {
+        "title": "宝安［沙井中心地区南片］法定图则11-13等地块规划调整（沙井街道沙民马安山工业区城市更新项目）公开展示通告",
+        "publisher": "深圳市规划和自然资源局宝安管理局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_12930478.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-塘尾",
+    "summary": "清志记作“塘尾围”，也是福永醒狮负盛名的旧村。",
+    "etymology": "清同治《广东图说》新安县福永司属村中已载有“塘尾围”，与桥头、大步涌并列。地方资料多称其位于古沙井一带蚝塘尽头而名“塘尾”，此说尚未见清代官志直载。今为宝安区福海街道塘尾社区，11号线设塘尾站。",
+    "folklore": "深圳市文化广电旅游体育局的非遗资料记载，清嘉庆年间以来福永醒狮盛行，传统上以桥头、塘尾、福永、怀德、白石下五村狮队为佼佼者，尤以桥头、塘尾醒狮最具盛名。",
+    "references": [
+      {
+        "title": "清同治《广东图说》卷十三（新安县）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NLG312001081019/chapter/1licmjn6pu71q"
+      },
+      {
+        "title": "福永醒狮（广东省级非遗）",
+        "publisher": "深圳市文化广电旅游体育局、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/zjsz/szfy/intangible_items/gdsj/content/post_8055640.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-桥头",
+    "summary": "清志已见桥头村与桥头墟，水乡旧名留在了站牌。",
+    "etymology": "清康熙《新安县志》三都福永村附近已载“桥头村”，清同治《广东图说》福永司属村并记有“桥头”及大道上的“桥头墟”。当地旧属福永水网地带，村名一般解作依河涌桥梁成村，但原所指古桥名目未见清志明文。今为福海街道桥头社区及11号线车站名。",
+    "folklore": "广东省级非遗“福永醒狮”在当地传承甚深，深圳市文化广电旅游体育局资料记载，传统上以桥头、塘尾等五村狮队最负盛名，后来尤以桥头与塘尾醒狮口碑最著。",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之三（都里）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "清同治《广东图说》卷十三（新安县）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NLG312001081019/chapter/1licmjn6pu71q"
+      },
+      {
+        "title": "福永醒狮（广东省级非遗）",
+        "publisher": "深圳市文化广电旅游体育局、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/zjsz/szfy/intangible_items/gdsj/content/post_8055640.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-福永",
+    "summary": "明代便设福永巡检司，旧称“伏涌”的沿海重镇。",
+    "etymology": "《深圳市第一批地名保护名录》记载，“福永”见于清康熙《新安县志》，亦名“伏涌”，卷三桥梁条亦见“福涌桥”。明洪武三十年（1397年）朝廷在此设福永巡检司，司海防、治安与缉私之职。旧名沿袭为街道名，现为地铁11、12号线换乘站名。",
+    "folklore": "福永醒狮为广东省级非遗项目。市文化广电旅游体育局资料记载，清嘉庆年间起福永逢年过节便有划龙船、舞龙狮、唱大戏之俗，当地醒狮以眼睑开合、身躯颤抖刻画喜怒哀乐，并辅以柱桩、钢丝高难技艺。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》福永（PDF 第 7 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=7"
+      },
+      {
+        "title": "清康熙《新安县志》卷之三（都里、梁）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "福永醒狮（广东省级非遗）",
+        "publisher": "深圳市文化广电旅游体育局、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/zjsz/szfy/intangible_items/gdsj/content/post_8055640.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-机场北",
+    "summary": "指向深圳机场北侧航站区与城际轨道的换乘枢纽。",
+    "etymology": "站名取相对深圳宝安国际机场主航站区的方位。车站随11号线于2016年6月开通，后续衔接地铁20号线及城际铁路。按深圳市国资委与交通部门公布的规划，机场北侧正建设T2航站区及轨道换乘中心，连接穗莞深城际、深大城际与多条地铁。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "扩容升级，深圳机场多个项目齐开工，支撑远期9800万客流量",
+        "publisher": "深圳市人民政府国有资产监督管理委员会",
+        "url": "https://gzw.sz.gov.cn/gkmlpt/content/12/12880/post_12880189.html"
+      },
+      {
+        "title": "深圳宝安国际机场（机场概况）",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_11996807.html"
+      },
+      {
+        "title": "国内时速最快的地铁：深圳地铁11号线开通试运营",
+        "publisher": "新华社、中国新闻网",
+        "url": "https://www.chinanews.com.cn/m/gn/2016/06-28/7920507.shtml"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-机场（T3）",
+    "summary": "紧邻2013年启用的T3航站楼，接续深圳空港史。",
+    "etymology": "深圳机场于1991年10月12日通航，初称“深圳黄田机场”，2001年9月更名为深圳宝安国际机场。2013年11月28日T3航站楼启用，取代原A、B候机楼。2016年开通的11号线在T3地下设机场站，线网导视常加注“T3”以区别1号线机场东站。",
+    "folklore": "深圳市档案馆记载，深圳机场2001年由“黄田”改名“宝安”，除建成后红线多在下十围村外，还因“黄田”在粤语和闽南语中读音近于“黄泉”，易生忌讳，当地群众屡有反映。",
+    "references": [
+      {
+        "title": "深圳宝安国际机场的由来",
+        "publisher": "深圳市档案馆、深圳政府在线",
+        "url": "https://www.sz.gov.cn/szstory/202303/content/post_10458593.html"
+      },
+      {
+        "title": "深圳机场T3航站楼转场搬迁完成 新航站楼正式启用",
+        "publisher": "中国民用航空局",
+        "url": "https://www.caac.gov.cn/XWZX/HYDT/201312/t20131203_16201.html"
+      },
+      {
+        "title": "深圳宝安国际机场（机场概况）",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_11996807.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-碧海湾",
+    "summary": "宝安西乡滨海的一座车站，与同名公园相呼应。",
+    "etymology": "车站位于宝安区西乡街道滨海的碧海片区，随11号线于2016年6月开通。市城管局资料记载，附近的碧海湾公园南面珠江口、西接固戍村，由两座临海小山组成。不过“碧海湾”这一现代片区与公园名称最初定名的具体年代与源流，仍待地名档案查证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "碧海湾公园",
+        "publisher": "深圳市城市管理和综合执法局",
+        "url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774862.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      },
+      {
+        "title": "国内时速最快的地铁：深圳地铁11号线开通试运营",
+        "publisher": "新华社、中国新闻网",
+        "url": "https://www.chinanews.com.cn/m/gn/2016/06-28/7920507.shtml"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-宝安",
+    "summary": "东晋咸和六年设县，深圳最早的古县名落在站牌。",
+    "etymology": "《深圳市第一批地名保护名录》记载，东晋咸和六年（331年）置东官郡，辖宝安等六县，为深圳地区建县之始。清康熙、嘉庆《新安县志》载其得名二说：一为境内宝山产银，“得宝而安”；二为“山辉泽媚，珍宝之气萃焉”。1914年复名宝安县，1992年设宝安区，11号线于区政府旁设宝安站。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》宝安（PDF 第 4 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=4"
+      },
+      {
+        "title": "清康熙《新安县志》卷之一（舆图志）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/zh/book/NA03018/chapter/1kv3j9w51lnoo"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-南山",
+    "summary": "因南头城南七里的大南山得名，山下留有南山村。",
+    "etymology": "清康熙《新安县志》与清同治《广东图说》均载“南山”在南头城南七里，“秀拱如屏”，即今大南山。山北麓有历史悠久的南山村（又名陈屋村，为陈郁故居所在）。1990年国务院批准设立南山区，今地铁11、12号线交会于南山村旁，定名南山站。",
+    "folklore": "清康熙《新安县志》记南山有石“似仙人足，乡人多祈雨于此”，又载立春前一日官府于南山下迎春牛芒神、次早鞭春。当地另传市级非遗“南山醒狮舞”；南山荔枝清志有载，2006年成为全国首个获国家地理标志保护的荔枝产品。",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之一、卷之三（舆图志、山水、风俗）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "清同治《广东图说》卷十三（新安县）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NLG312001081019/chapter/1licmjn6pu71q"
+      },
+      {
+        "title": "建置沿革",
+        "publisher": "深圳市南山区人民政府",
+        "url": "https://www.szns.gov.cn/mlns/nsgk/content/post_12563286.html"
+      },
+      {
+        "title": "《深圳市第一批地名保护名录》陈郁故居（PDF 第 37 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=37"
+      },
+      {
+        "title": "非物质文化遗产一览表（南山醒狮舞）",
+        "publisher": "深圳市文化广电旅游体育局",
+        "url": "https://wtl.sz.gov.cn/ggfw/whl/whycb/index_2.html"
+      },
+      {
+        "title": "美荔南山",
+        "publisher": "深圳市南山区人民政府",
+        "url": "https://www.szns.gov.cn/mlns/whns/pphd/mlns/content/post_12590086.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-后海",
+    "summary": "新安县城后的海湾与古渔村，如今已是填海总部区。",
+    "etymology": "历史上今深圳湾原称“后海”，与前海相对，因位于新安县城（南头古城）后方而得名。清康熙《新安县志》一都已载“后海村”，山水条亦记大沙河与深圳河前身“入后海”。改革开放后，昔日浅海滩涂经填海造地发展为后海中心区，成为地铁2、11、13号线换乘站。",
+    "folklore": "深港史料记清乾隆年间，后海渔民曾与前来插桩养蚝的沙井蚝民因滩涂生计起争讼；1953年后当地转为养蚝，村内旧有天后庙。如今这片水域深圳一侧多称“深圳湾”，香港一侧仍沿称“后海湾（Deep Bay）”。",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之三（都里、山水）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "港深地名故事：深圳湾与后海湾",
+        "publisher": "深圳商报、新浪网",
+        "url": "https://finance.sina.cn/2022-09-29/detail-imqqsmrp0940096.d.html?vt=4"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-红树湾南",
+    "summary": "以深圳湾红树林湿地片区得名，居红树湾站南侧。",
+    "etymology": "深圳湾北岸留存着全国唯一地处超大城市腹地的红树林国家级自然保护区，2022年列入国际重要湿地名录，与香港米埔湿地隔湾相望，每年迎近十万只候鸟越冬。1990年代深圳曾将滨海大道规划北迁200米避让湿地。因2号线已有红树湾站，9、11号线在其南侧设红树湾南站。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "广东深圳福田红树林国际重要湿地跨境保护纪事",
+        "publisher": "国家林业和草原局",
+        "url": "https://www.forestry.gov.cn/c/www/sd/653618.jhtml"
+      },
+      {
+        "title": "央视撒贝宁带逛《城市风华录》 南山这些地方“圈粉”全国（深圳湾红树林与滨海大道北迁）",
+        "publisher": "深圳市南山区人民政府",
+        "url": "https://www.szns.gov.cn/xxgk/qzfxxgkml/jryw/content/post_12424051.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-福田",
+    "summary": "源自“得福于田”的旧村名，如今是中心地下枢纽。",
+    "etymology": "清康熙《新安县志》与清同治《广东图说》均载有“福田村”。福田区前身为上步管理区，区名即源自这座旧村。2015年12月30日，位于深南大道与益田路交会处的广深港高铁福田站开通，形成地下综合交通枢纽，并接驳地铁2、3、11号线。",
+    "folklore": "福田区图书馆收录的地名资料记录了两则由来：一说南宋绍熙三年（1192年）黄氏先民迁此开荒，田块方正初名“格田”，后因庄稼如画改“幅田”，谐音“福田”，寓意“得福于田”；另说出自宋代题词“湖山拥福，田地生辉”。",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之三（都里）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "破译深圳地名密码？福田",
+        "publisher": "福田区图书馆",
+        "url": "https://www.szftlib.org.cn/zyts/ftwx/ftys/content/post_1234456.html"
+      },
+      {
+        "title": "福田站（火车站分布）",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_11457303.html"
+      },
+      {
+        "title": "福田高铁站明日正式运营",
+        "publisher": "深圳特区报、福田政府在线",
+        "url": "https://www.szft.gov.cn/xxgk/zwgk/gzxx/zdjsxm/xmjz/content/post_3965773.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-岗厦北",
+    "summary": "岗厦旧村北侧的深南路口，建起四线交会的地下枢纽。",
+    "etymology": "岗厦原名“岗下”（清康熙《新安县志》记作“冈下村”），因村落建于北侧山岗之下而得名，后演作“岗厦”。岗厦北站位于岗厦片区北侧的深南大道与彩田路交会处，汇聚地铁2、10、11、14号线并可连通1号线岗厦站，中庭大跨采光天窗被称为“深圳之眼”。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之三（都里）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "深圳老地名故事：岗厦",
+        "publisher": "深圳市规划国土委、福田区图书馆",
+        "url": "https://www.szftlib.org.cn/zyts/ftwx/ftys/content/post_1234511.html"
+      },
+      {
+        "title": "“深圳之眼”岗厦北枢纽长这样",
+        "publisher": "人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2022/0812/c202846-40077432.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-福星",
+    "summary": "由公示名“中大八院”改定，站名取自紧邻的福星路。",
+    "etymology": "车站为11号线二期工程中途站，位于福田区福华路与福星路交会处附近。规划征求意见阶段曾拟名“中大八院站”，市民对以医院命名提出异议后，2024年10月批准发布的四期调整站名规划改定为“福星站”，同年12月28日开通。不过福星路最初定名缘由与年代仍待档案查考。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市轨道四期调整工程站名定了",
+        "publisher": "人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2024/1015/c202846-41008018.html"
+      },
+      {
+        "title": "轨道四期调整工程站点名称问题回复（互动交流）",
+        "publisher": "深圳市人民政府门户网站",
+        "url": "https://www.sz.gov.cn/hdjlpt/detail?pid=2882973&via=pc"
+      },
+      {
+        "title": "深圳地铁11号线二期正式开通运营",
+        "publisher": "科技日报",
+        "url": "https://www.stdaily.com/web/gdxw/2024-12/31/content_281362.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-华强南",
+    "summary": "深南路以南的华强南路，承接1979年的厂区路名。",
+    "etymology": "《深圳市第一批地名保护名录》华强北条记载，1979年深圳华强电子工业公司成立，“华强”寓意“中华强大”，厂区附近标志性道路取名华强路，与深南路相交，路南即华强南路。地铁7号线先期在此设华强南站，2024年12月28日11号线二期开通后成为两线换乘站。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》华强北（PDF 第 39 页，载华强南路由来）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=39"
+      },
+      {
+        "title": "深圳地铁11号线二期正式开通运营",
+        "publisher": "科技日报",
+        "url": "https://www.stdaily.com/web/gdxw/2024-12/31/content_281362.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-红岭南",
+    "summary": "车站以红岭南路得名，这条路见证了特区早期建设。",
+    "etymology": "红岭路纵贯罗湖与福田交界，邻近1982年构筑的荔枝公园，深南东路以南路段称红岭南路。地铁9号线先期设红岭南站，2025年12月28日11号线二期红岭南段通车，两线在此衔接。民间多将“红岭”联系旧时红土山岗或特区早期路名风格，但原始定名档案仍待进一步查证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "荔枝公园（载红岭路方位与1982年建园）",
+        "publisher": "深圳市城市管理和综合执法局",
+        "url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775287.html"
+      },
+      {
+        "title": "关于地铁11号线红岭南站工程施工期间调整交通组织的通告",
+        "publisher": "深圳市公安局交通警察局",
+        "url": "https://ga.sz.gov.cn/ZWGK/QT/GSGG/content/post_9503732.html"
+      },
+      {
+        "title": "深圳4条地铁新线（段）集中通车",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12575071.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-左炮台东",
+    "summary": "蛇口鹰嘴山上的清代海防炮台，成了12号线的南端起点。",
+    "etymology": "市地名保护名录记载，赤湾炮台始建于清康熙八年（1669年），坐落于赤湾村东鹰嘴山上，原分左、右两座，为清代海防要塞与南头城前哨。清嘉庆《新安县志》与1816年《广东全省舆图》均记有“左炮台”。地铁12号线一期于2022年批复在此设起点站，以方位命名为“左炮台东”。",
+    "folklore": "鸦片战争期间，林则徐布防珠江口并重修赤湾炮台，使其成为禁烟与海防前哨。左炮台于1983年列为深圳市文物保护单位，炮台旁矗立着面向伶仃洋的林则徐铜像，是当地近代海防记忆的象征地标。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》赤湾左炮台（PDF 第 21 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=21"
+      },
+      {
+        "title": "赤湾左炮台",
+        "publisher": "深圳市南山区人民政府",
+        "url": "https://www.szns.gov.cn/mlns/whns/wwbhdw/content/post_12573793.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-太子湾",
+    "summary": "蛇口西南岸的邮轮母港片区，把“海上门户”写进了站名。",
+    "etymology": "太子湾位于南头半岛南端蛇口，依托原蛇口港区转型而成。2016年国家旅游局批复在蛇口太子湾区域设立“中国邮轮旅游发展实验区”，同年10月深圳蛇口国际邮轮母港正式启用对外开放。12号线车站直接沿用太子湾片区名。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳蛇口国际邮轮母港",
+        "publisher": "深圳市人民政府口岸办公室",
+        "url": "https://ka.sz.gov.cn/bmfw/katgfw/content/post_2287719.html"
+      },
+      {
+        "title": "蛇口太子湾，这里将崛起世界级邮轮母港",
+        "publisher": "深圳商报、福田政府在线",
+        "url": "https://www.szft.gov.cn/bmxx_qt/qfzyjzx/jczx/content/post_4101229.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-海上世界",
+    "summary": "一艘退休远洋客轮与1984年的题词，留下了蛇口最著名的地标名。",
+    "etymology": "市地名保护名录将海上世界列为改革开放地名。其核心建筑明华轮原为法国建造的豪华游轮，1973年购入并改名“明华轮”，曾用以接回越南侨民。1983年8月它改造为中国第一座综合性海上旅游中心，1984年邓小平视察蛇口工业区时题词“海上世界”，片区与换乘车站由此得名。",
+    "folklore": "伴随蛇口填海造地与街区更新，当年泊海而立的明华轮逐渐被广场水景环抱，成为深圳人心中的特区记忆符号；如今船舱经过改造，继续作为沉浸式剧场与文化地标延续生命。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》海上世界（PDF 第 48 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=48"
+      },
+      {
+        "title": "《交易人生》十月一日明华轮首演",
+        "publisher": "深圳特区报、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12417087.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-花果山",
+    "summary": "蛇口20世纪80年代最早一批生活配套区，留下了这个名字。",
+    "etymology": "招商街道花果山社区党委资料记载，花果山是蛇口工业区最早规划建设的生活配套区，建于20世纪80年代，聚居着大批早期参与蛇口改革开放建设的“拓荒牛”。12号线车站沿用周边花果山社区与花果路名称，而当年为何选定“花果山”一名，仍待查阅早期园区地名档案补证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "“12345”工作法（招商街道花果山社区概况）",
+        "publisher": "深圳市南山区招商街道花果山社区党委、中共广东省委老干部局",
+        "url": "https://www.gdlgb.gov.cn/lgbgzpp/ddjs/s/content/post_80471.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-四海",
+    "summary": "站名呼应着蛇口始建于1987年的免费老公园。",
+    "etymology": "市城管局资料记载，车站附近的四海公园始建于1987年，面积约13.57万平方米，是蛇口片区最早建设的公园，也是中国第一批向市民免费开放的公园之一。园内以东西湖、成片荔枝林与“盖世金牛”雕塑著称，车站随之沿用片区及公园名“四海”。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "四海公园",
+        "publisher": "深圳市城市管理和综合执法局",
+        "url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775291.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-南油",
+    "summary": "两个字缩写了1980年代的南海石油后勤基地。",
+    "etymology": "“南油”源于“南海石油”。1983年，广东省和深圳市政府决定借为南海油田勘探开发提供后勤服务之机综合开发南头半岛，并成立南海石油深圳开发服务总公司（1994年更名南油集团），于1984年8月正式开业。随后的南油开发区演变为南山成熟商住区，9号线与12号线均沿用此名。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "庆祝深圳经济特区建立40周年·追梦人｜陈宗浩：用照片记录城市发展变迁",
+        "publisher": "蛇口消息报、纪录小康工程·广东数据库",
+        "url": "https://gdxk.southcn.com/sz/nsqk/dxrw/content/post_772442.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-南光",
+    "summary": "南山与横龙岗合称的旧名，经粤语谐音雅化作“南光”。",
+    "etymology": "车站对应南山区南山街道南光社区（原南光村，辖横龙岗村等聚落）。地方文史与民间口碑称，原正龙村与横龙岗村在人民公社时期合并归入南山大队，取“南山”“横龙岗”首尾称“南岗”，后因粤语“岗”“光”谐音且寓吉祥，改称“南光”。村内留存清嘉庆年间始建的凤孙吴公祠。",
+    "folklore": "南山区政府报道记载，横龙岗村凤孙吴公祠每年围绕太公诞辰（原为农历八月初八，多择凉季顺延）举办近三百围传统大盆菜宴，当地吴氏村民与香港元朗大井吴屋村等深港同宗及邻村代表齐聚一堂，以醒狮采青、同席盆菜延续乡情。",
+    "references": [
+      {
+        "title": "南山街道南光社区横龙岗村凤孙吴公祠盆菜宴举行 近300围宴席浓郁飘香 深港两地宗亲共叙乡情",
+        "publisher": "蛇口消息报、深圳市南山区人民政府",
+        "url": "https://www.szns.gov.cn/xxgk/qzfxxgkml/jqdt/content/post_12518879.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-南头古城",
+    "summary": "从东晋东官郡治到明清海防重镇，近一千七百年治所叠在一座站名里。",
+    "etymology": "市地名保护名录记载，南头古城旧称城子冈、新安故城或南头城。三国吴设司盐都尉垒，东晋咸和六年（331年）建东官郡城与宝安县城，唐代设屯门军镇，治所均在此一带。今城池始建于明洪武二十七年（1394年）东莞守御千户所城，嘉靖四十四年（1565年）设南头寨，万历元年（1573年）置新安县治于南头。",
+    "folklore": "古城内留存报德祠、南头关帝庙等祠庙遗存（南头关帝庙于2024年公布为南山区不可移动文物）。城中流传历代奉祀海神天后及纪念清初为民请命复界先贤的信仰记忆，如今仍常在街巷广场举办岭南民艺风物市集。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》南头古城（PDF 第 20—21 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=20"
+      },
+      {
+        "title": "南头古城：历史上的岭南盐政中心",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/szstory/202212/content/post_10354830.html"
+      },
+      {
+        "title": "南山区文化广电旅游体育局关于公布南山区第二批不可移动文物的通知",
+        "publisher": "深圳市南山区文化广电旅游体育局",
+        "url": "https://www.szns.gov.cn/nswhgdlyty/gkmlpt/content/11/11499/post_11499027.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-中山公园",
+    "summary": "建于1925年的深圳第一座公园，仍守着南头古城的明代北城墙。",
+    "etymology": "车站毗邻南山区中山公园。公开报道与市城管局资料记载，中山公园始建于1925年，由时任宝安县县长、香港绅士胡钰率当地民众筹建以纪念孙中山，是深圳历史最悠久、唯一以孙中山名字命名的公园。园内留有明代南头古城北城墙遗址、解放内伶仃岛纪念碑与大型孙中山花岗岩头像石雕。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "中山公园",
+        "publisher": "深圳市城市管理和综合执法局、深圳政府在线",
+        "url": "https://www.sz.gov.cn/szzt2010/gysz/csgy/content/mpost_10776482.html"
+      },
+      {
+        "title": "深圳加速打造全域公园城市（中山公园百年沿革）",
+        "publisher": "深圳特区报、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12136199.html"
+      },
+      {
+        "title": "深圳中山公园塑造红色文化品牌",
+        "publisher": "蛇口消息报、纪录小康工程·广东数据库",
+        "url": "https://gdxk.southcn.com/sz/nsqk/xwbd/content/post_532384.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-同乐南",
+    "summary": "1948年立村的同乐旧村与二线关口记忆，落在南头西北角。",
+    "etymology": "车站地处南头街道同乐片区南侧。《南山掌故》记载，同乐村位于南头街道西北部，始建于1948年，村民多为吴姓与刘姓，系自龙华浪口村迁来定居。民间另流传村民立村时取和睦“同乐”之意，但村名最初定名的原始档案尚待补核。这一带也曾因特区二线“同乐检查站”成为关内外分界记忆。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "同乐村（摘自周保民《南山掌故》）",
+        "publisher": "深圳百科",
+        "url": "http://www.szbaike.com/humanity/village/2023-04-19/5807.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-新安公园",
+    "summary": "宝安老城区最早的公园之一，名字远承明代新安县。",
+    "etymology": "车站毗邻宝安区新安街道的新安公园。官方动态记载，新安公园始建于20世纪90年代初，是宝安最早建成的公园之一，于2024年2月完成改造焕新开园。其所冠“新安”之名承自新安街道，据市地名保护名录，明万历元年（1573年）析东莞县南部置新安县，取“革故鼎新，去危为安”之义。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "宝安区新安公园及尖岗山宠物公园开园",
+        "publisher": "宝安区、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/mpost_11137987.html"
+      },
+      {
+        "title": "《深圳市第一批地名保护名录》新安（PDF 第 5 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=5"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-灵芝",
+    "summary": "1991年落成的老城区公园，让“灵芝”成为宝安换乘站的日常地标。",
+    "etymology": "灵芝站为5号线与12号线换乘站，毗邻宝安新安老城区中心的灵芝公园。市城管局简介记载，灵芝公园建成于1991年冬，占地约12.28公顷，是宝安区较早建成的城市公园；老宝安人习惯称其所在山岗旧称“隔岸后山”。地铁站沿用公园名称，建园时定名“灵芝”的详细档案待补。",
+    "folklore": "市城管局官方简介指出，园内专设灵芝景点，“灵芝与上合村祖先流传下来的孝德文化有着密切关系”，在当地口耳相传中常与上合黄氏先祖、东晋孝子黄舒的孝道故事相连。",
+    "references": [
+      {
+        "title": "灵芝公园",
+        "publisher": "深圳市城市管理和综合执法局、深圳政府在线",
+        "url": "https://www.sz.gov.cn/szzt2010/gysz/csgy/content/mpost_10781688.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-上川",
+    "summary": "宝安老村的旧名，连着明代黄氏宗祠与国家级非遗醒狮舞。",
+    "etymology": "车站位于宝安新安街道上川路一带，对应传统广府古村“上川村”（今属上合社区）。当地黄氏聚居数百年，村头留存始建于明代的黄氏宗祠古建群（含宗祠、云野书室、西庄祖祠、大王古庙），1998年公布为深圳市第四批市级文物保护单位，中轴石牌楼刻“孝行流芳”以纪念晋代南粤孝子黄舒。",
+    "folklore": "20世纪初，上川（上合村）人黄连胜在传统南狮基础上创编“上川黄连胜醒狮舞”，以“武术引路”与刚猛迅捷的“武狮”风格著称，并传至香港及海外。该项目于2021年入选第五批国家级非物质文化遗产代表性项目名录。",
+    "references": [
+      {
+        "title": "深圳市人民政府关于公布深圳市第四批市级文物保护单位的通知（黄氏宗祠古建群）",
+        "publisher": "深圳市人民政府公报",
+        "url": "https://www.sz.gov.cn/zfgb/1998/gb148/content/post_10126376.html"
+      },
+      {
+        "title": "狮舞（上川黄连胜醒狮舞）",
+        "publisher": "中国非物质文化遗产网",
+        "url": "https://www.ihchina.cn/project_details/23658.html"
+      },
+      {
+        "title": "上川黄连胜醒狮舞",
+        "publisher": "深圳市文化广电旅游体育局、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/zjsz/szfy/intangible_items/gjj/content/post_11129327.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-流塘",
+    "summary": "西乡腹地的老村名，村巷里还留着“南野家塾”的书香。",
+    "etymology": "车站位于宝安区西乡街道流塘社区（原流塘村），2022年轨道四期站名规划批准采用此名。流塘是西乡腹地历史较久、人口稠密的传统村落社区，辖区内保存有民国时期的不可移动文物“南野家塾”等旧迹。当地流传此地古为天然避风港、水退成陆故名“流塘”，该说及旧志原载尚待方志补证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "老地方玩出新花样！这里成了年轻人的快乐根据地（流塘社区与南野家塾）",
+        "publisher": "深圳共青团、南方+",
+        "url": "https://static.nfnews.com/content/202609/23/c12847643.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-宝安客运站",
+    "summary": "长途汽车站停运了，23年的客运记忆留在地铁站名里。",
+    "etymology": "车站位于西乡大道与前进二路交会处，取名自紧邻的宝安客运中心汽车站。媒体报道记载，该汽车站1999年建成启用，曾是深圳西部重要的国家一级公路客运枢纽。2022年4月地铁站名批复时沿用此称，而汽车站本身已于2022年7月1日正式关停；同年11月12号线通车后，旧客运站的名字仍在线网里延续。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "相伴23载！深圳宝安客运中心汽车站关停",
+        "publisher": "南方都市报",
+        "url": "https://ipaper.oeeee.com/ipaper/H/html/2022-07/05/content_15237.htm"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-宝田一路",
+    "summary": "站名直接沿用了西乡臣田片区的东西向干道。",
+    "etymology": "车站设于宝安区西乡街道前进二路与宝田一路交会处，2022年站名规划批准沿用同名道路“宝田一路”。公开政务资料显示，宝田一路贯穿西乡臣田工业区及周边片区。至于道路与“宝田”之名何时定名、是否取“宝安”与“臣田”合称，尚待查阅地名命名档案补证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "市级文化产业园区一览表（宝安区西乡街道宝田一路臣田工业区）",
+        "publisher": "深圳市文化广电旅游体育局",
+        "url": "http://wtl.sz.gov.cn/ggfw/whl/whcyyqlyb/content/post_11100343.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-平峦山",
+    "summary": "一座紧邻铁岗水库的平缓山林，把山名递给了车站。",
+    "etymology": "车站位于西乡街道前进二路与宝田三路交会处附近，毗邻平峦山公园。市城管局介绍，平峦山公园总面积219公顷，最高峰海拔238米，紧邻铁岗水库，是宝安中心城区少有的山地生态林。车站规划建设时曾用工程名“臣田北站”，正式命名时改采近旁自然山体与公园名“平峦山”。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "平峦山公园",
+        "publisher": "深圳市城市管理和综合执法局",
+        "url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775312.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-西乡桃源",
+    "summary": "冠上“西乡”二字，把宝安的桃源社区与南山的桃园站区分开来。",
+    "etymology": "车站位于宝安区西乡街道桃源社区前进二路与航城大道交会处，邻近大型居住区桃源居与桃源居中澳实验学校。早期规划曾暂称“桃源居站”，2022年轨道四期站名规划批准定名“西乡桃源站”，既指明所属西乡街道桃源片区，也避免与同线南山区“桃园站”产生混淆。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市桃源居中澳实验学校（西乡街道桃源社区）",
+        "publisher": "深圳市招生考试办公室",
+        "url": "https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/mbpg/content/post_12097495.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-钟屋南",
+    "summary": "航城钟屋老村的南侧，还留着1905年祠堂私塾延续下来的校脉。",
+    "etymology": "车站位于宝安区航城街道钟屋社区南侧（原属西乡，2016年划归航城街道）。深圳政府在线公开的学校简介记载，当地钟屋小学源于1905年设于钟屋祠堂的私塾学堂，可见钟屋聚落已逾百年。依岭南传统村名通例，“钟屋”多解作钟姓聚居村落，其确切立村年代与旧志出处仍待方志补证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市宝安区钟屋小学",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/school/ba/baqxx/content/post_9463821.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-黄田",
+    "summary": "北宋已有盐场，1988年成为深圳第一座民航机场的落脚处。",
+    "etymology": "车站对应宝安区航城街道黄田社区（古黄田村）。《深圳百科全书》记载，北宋末当地由“黄田盐栅”升格为“黄田盐场”，明嘉靖二十一年（1542年）裁革并入东莞盐场。1988年8月，国家计委正式批复将深圳机场场址定在黄田并初名“深圳黄田机场”，令这一古村名随航班传遍全国。",
+    "folklore": "黄田背靠凤凰山脉、丘陵红壤适宜果木生长，当地种植桂味、糯米糍等荔枝历史悠久，素称“宝安荔枝魁首”。“黄田荔枝”于2018年获国家农产品地理标志登记保护，2025年再获地理标志产品认定，每年盛夏的荔枝采摘与乡土节庆是当地鲜明风物。",
+    "references": [
+      {
+        "title": "黄田盐场（摘自《深圳百科全书》）",
+        "publisher": "深圳百科全书编委会、深圳百科",
+        "url": "http://szbaike.com/humanity/history/a-organ/2022-01-05/83.html"
+      },
+      {
+        "title": "深圳宝安国际机场的由来",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/szstory/202303/content/post_10458593.html"
+      },
+      {
+        "title": "宝安“黄田荔枝”获地理标志产品认定",
+        "publisher": "宝安区、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12236957.html"
+      },
+      {
+        "title": "航城“黄田荔枝”成深圳唯一国家农产品地理标志产品",
+        "publisher": "南方+、纪录小康工程·广东数据库",
+        "url": "https://gdxk.southcn.com/sz/baqk/xwbd/content/post_613158.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-兴围",
+    "summary": "珠江口滩涂筑堤而成的基围村，曾为深圳机场让出大片农田。",
+    "etymology": "车站对应宝安区福永街道兴围社区（原兴围村），村名中的“围”指珠江口沿海筑堤围垦的基围田塘。地方文献记载，1987年国务院批准兴建深圳民用机场时，兴围、福围一带的疍家人迁离祖辈耕作的滩涂农田，为机场建设贡献了近九成土地。社区内的兴围小学创办于1983年，12号线沿用老村社区名。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "机场枢纽：滩涂上起家的“最美机场”（福永街道）",
+        "publisher": "《发现另一个深圳：深圳78街“全景画像”·宝安》、深圳百科",
+        "url": "http://szbaike.com/industry/traffic/t-summary/2024-12-30/10159.html"
+      },
+      {
+        "title": "深圳市宝安区兴围小学",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/school/ba/baqxx/content/post_9458751.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-福围",
+    "summary": "昔日珠江口的“下十围”滩涂村落，如今成了机场旁的国际物流村。",
+    "etymology": "车站对应宝安区福永街道福围社区，旧称“下十围”，社区内至今保留创办于1947年的下十围小学与下十围路。1987年深圳机场选址于黄田村与下十围村交界处，福围一带疍家人迁离祖辈滩涂支援建设。城市化改制后定名“福围社区”，凭借临空区位聚集大批跨境货运企业，成为宝安闻名的“国际物流村”。",
+    "folklore": "福围一带原居民历史上多为珠江口沿岸的“基围人”（疍家人），旧时逐水而居、围海筑堤捕鱼养虾，后陆续上岸定居；粤菜中广为人知的“基围虾”，即得名于珠三角此类咸淡水基围。",
+    "references": [
+      {
+        "title": "深圳市宝安区下十围小学",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/school/ba/baqxx/content/post_9464712.html"
+      },
+      {
+        "title": "机场枢纽：滩涂上起家的“最美机场”（福永街道）",
+        "publisher": "《发现另一个深圳：深圳78街“全景画像”·宝安》、深圳百科",
+        "url": "http://szbaike.com/industry/traffic/t-summary/2024-12-30/10159.html"
+      },
+      {
+        "title": "宝安“国际物流村”2026年加速转型",
+        "publisher": "宝安区、深圳政府在线",
+        "url": "https://www.sz.gov.cn/szzt2010/yhyshj/yszx/content/post_12652127.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-怀德",
+    "summary": "宋末南迁的荥阳潘氏开村于此，依儒家“正名”之义改“龙堂”为“怀德”。",
+    "etymology": "车站对应宝安区福永街道怀德社区（怀德村）。据明代陈琏《宝安龙堂家庆集荥阳潘氏家谱序》及清康熙房谱记载，南宋末年潘英甲（字仲鉴）自广东南雄珠玑巷辗转迁至宝安福永开基立村。当地流传该地旧称“龙堂”，潘仲鉴依儒家正名观念将村名定为“怀德”，寓怀念祖德、修身怀德之意。村内至今留有潘氏宗祠与潘氏家塾。",
+    "folklore": "怀德潘氏世代传承“君子怀德”“诗礼传家”家风，同时怀德亦是广东省级非物质文化遗产“福永醒狮”的主要分布村落之一，逢年过节与宗族庆典常有锣鼓醒狮助兴。",
+    "references": [
+      {
+        "title": "宝安潘氏溯源（摘自程建《深圳风物志·第二辑·家族记忆卷》）",
+        "publisher": "深圳百科",
+        "url": "http://www.szbaike.com/humanity/village/2023-01-12/4079.html"
+      },
+      {
+        "title": "宝安“文明观察团”走进福永街道（怀德社区）",
+        "publisher": "宝安区、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_11531510.html"
+      },
+      {
+        "title": "狮舞（福永醒狮）",
+        "publisher": "广东省文化馆非遗中心",
+        "url": "http://www.gdsqyg.com/agdfyzg/mingluinfo?mlproid=2018010424830957"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-桥头西",
+    "summary": "福海桥头老村的西侧，也是宝安高桩醒狮的声名所系。",
+    "etymology": "车站位于宝安区福海街道桥头社区西侧（原属福永，2016年析设福海街道），以方位“西”与既有11号线“桥头站”相区分。清康熙《新安县志》三都已载“桥头村”，清同治《广东图说》亦记“桥头”及“桥头墟”；村名一般解作依河涌古桥成村，但所指具体桥梁名目未见清志明文。",
+    "folklore": "广东省文化馆非遗名录记载，省级非遗“福永醒狮”以桥头、塘尾为主要代表，相传起于清嘉庆年间，由沿海渔民扎狮起舞以庆丰收、祈出海平安，以高桩、钢线技艺及传神的狮头眼口神态著称。福海桥头醒狮团近年屡次登上国家级与省级大型舞台。",
+    "references": [
+      {
+        "title": "清康熙《新安县志》卷之三（都里）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NA03018/chapter/1kv3ja1brzoyw"
+      },
+      {
+        "title": "清同治《广东图说》卷十三（新安县）",
+        "publisher": "识典古籍",
+        "url": "https://www.shidianguji.com/book/NLG312001081019/chapter/1licmjn6pu71q"
+      },
+      {
+        "title": "狮舞（福永醒狮）",
+        "publisher": "广东省文化馆非遗中心",
+        "url": "http://www.gdsqyg.com/agdfyzg/mingluinfo?mlproid=2018010424830957"
+      },
+      {
+        "title": "宝安桥头醒狮舞上《2024中国·AI盛典》",
+        "publisher": "深圳市文化广电旅游体育局",
+        "url": "https://wtl.sz.gov.cn/whfw/gbdyds/content/post_11402353.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-福海西",
+    "summary": "接驳穗深城际的同名站，名字来自2016年新设的珠江口滨海街道。",
+    "etymology": "车站位于宝安区福海街道西部，接驳2019年12月15日开通运营的穗深城际铁路高架站“福海西站”。“福海”之名源自2016年自原福永街道析置新设的福海街道，官方记述称其地临珠江口、由昔日疍民渔火与基围水泽转型为会展与先进制造片区，寄寓“福泽四海”之愿景。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "福海西站",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/hccx/hczfb/content/post_9979845.html"
+      },
+      {
+        "title": "宝安区福海街道：从疍民渔火到湾区智核 绘就宜居宜业新图景",
+        "publisher": "宝安区、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12347892.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-国展",
+    "summary": "站名两字缩写，指向宝安大空港片区的深圳国际会展中心。",
+    "etymology": "国展站为12号线与20号线换乘站，服务深圳国际会展中心南登录大厅一带。深圳市发改委与宝安区公开资料记载，深圳国际会展中心（一期）位于宝安区大空港片区，建筑面积160万平方米，于2019年9月建成、同年11月正式投入运营，地铁站遂以“国展”为其简称。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳国际会展中心（一期）项目",
+        "publisher": "深圳市发展和改革委员会、纪录小康工程·广东数据库",
+        "url": "https://gdxk.southcn.com/sz/zdgcxmzl/content/post_505884.html"
+      },
+      {
+        "title": "全球会展业精英将云集宝安共探发展之路（深圳国际会展中心）",
+        "publisher": "宝安区、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/mpost_10724956.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-国展北",
+    "summary": "大空港巨型展馆的北翼门户，12号线与20号线再次在此交会。",
+    "etymology": "站名同样取自“深圳国际会展中心”简称，冠以方位字“北”，对应展馆北登录大厅及会展新城北侧片区。车站于2021年底随20号线先行启用，2022年11月12号线一期通车后成为双线换乘站。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳国际会展中心（一期）项目",
+        "publisher": "深圳市发展和改革委员会、纪录小康工程·广东数据库",
+        "url": "https://gdxk.southcn.com/sz/zdgcxmzl/content/post_505884.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-海上田园南",
+    "summary": "站名指向沙井珠江口岸保留基塘与红树林的生态景区南侧。",
+    "etymology": "车站位于宝安区沙井街道海上田园旅游区南侧，因方位得名。海上田园地处珠江入海口东岸民主大道，为国家4A级旅游景区，以保护与展示珠三角西部传统的“基塘”渔农生态及滨海红树林湿地为特色，故有“海上田园”之称。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "A级旅游景区一览表（海上田园）",
+        "publisher": "深圳市文化广电旅游体育局",
+        "url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-海上田园东",
+    "summary": "海上田园景区东侧的车站，曾是12号线一期的北端终点。",
+    "etymology": "站名以方位指向海上田园旅游区东侧。2022年11月28日12号线一期开通初期运营时，本站为线路北端终点站；2024年12月28日12号线二期由本站向北延伸，将线网进一步接通沙井腹地与松岗。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳地铁12号线开通初期运营 中国电建承建",
+        "publisher": "国务院国有资产监督管理委员会",
+        "url": "http://www.sasac.gov.cn/n2588025/n2588124/c26605625/content.html"
+      },
+      {
+        "title": "地铁12号线二期年底开通",
+        "publisher": "深圳特区报、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_11912671.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-蚝乡",
+    "summary": "两字点出沙井千年养蚝的地域美称，也是12号线二期的开篇站。",
+    "etymology": "蚝乡站是12号线二期首座新增车站，沿沙井蚝乡路敷设，于2024年10月正式批复命名、12月28日开通。市地名保护名录沙井条与广东省文化馆非遗资料记载，沙井人工养殖近江牡蛎的历史可追溯至宋代，北宋诗人梅尧臣《食蚝》已有“并海施竹牢，掇石种其间”的诗句。",
+    "folklore": "“沙井蚝生产习俗”已列入广东省级非物质文化遗产名录。沙井蚝民在长期劳作中摸索出采苗区、生长区、育肥区“三区养蚝”法，衍生出打山口、流水定作息、蚝壳砌墙、打蚝歌与以蚝祭祀妈祖和祖先等习俗；自2004年起每年冬至前后举办的“沙井金蚝节”，已成为深圳标志性的岁末民俗盛会。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》沙井（PDF 第 7 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=7"
+      },
+      {
+        "title": "沙井蚝生产习俗",
+        "publisher": "广东省文化馆非遗中心",
+        "url": "http://www.gdsqyg.com/agdfyzg/mingluinfo?mlproid=2023062797568357"
+      },
+      {
+        "title": "陪伴深圳人20年的沙井金蚝节开幕",
+        "publisher": "深圳特区报、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_11068304.html"
+      },
+      {
+        "title": "12号线6座车站被正式命名 计划今年年底开通试运营",
+        "publisher": "宝安日报、深圳市前海管理局",
+        "url": "https://qh.sz.gov.cn/sygnan/qhzx/dtzx/content/post_11638151.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-沙蚝",
+    "summary": "合“沙井”与“蚝乡”为一词，定格在12号线二期的新站名里。",
+    "etymology": "沙蚝站位于宝安区沙井街道蚝乡路与沙井西环路交口，毗邻沙二、沙三等片区。12号线二期前期工程建设曾用“西环路站”为本站工程名（相邻沙井古墟站工程名则曾称“沙三站”），2024年站点命名规划公示及10月14日批准方案定名为“沙蚝站”。“沙蚝”合称显系承接沙井与养蚝文脉，官方选字的具体释名材料待进一步查档。",
+    "folklore": "沙井一带世代耕海养蚝，民间素有“冬至至清明，蚝肉肥晶晶”之说；冬季开蚝、晒蚝豉与烹制蚝菜的风俗，连同沙井大街片区的百年蚝壳老墙，共同构成了珠江口东岸独特的海洋风物。",
+    "references": [
+      {
+        "title": "12号线6座车站被正式命名 计划今年年底开通试运营",
+        "publisher": "宝安日报、深圳市前海管理局",
+        "url": "https://qh.sz.gov.cn/sygnan/qhzx/dtzx/content/post_11638151.html"
+      },
+      {
+        "title": "地铁12号线车站亮点多",
+        "publisher": "深圳特区报、深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/gkmlpt/content/11/11776/post_11776989.html"
+      },
+      {
+        "title": "宝安记忆：沙井蚝乡的前世今生",
+        "publisher": "南方都市报",
+        "url": "https://ipaper.oeeee.com/ipaper/H/html/2020-12/11/content_36050.htm"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-沙井古墟",
+    "summary": "归德盐场旧址与南宋龙津石塔，在千年古墟的站名里重聚。",
+    "etymology": "车站位于沙井大街与帝堂路交口，工程期曾称“沙三站”，2024年公示阶段拟名“龙津站”，同年10月批准定名“沙井古墟站”。市地名保护名录与市水务局记载，沙井古称龙津、归德场，清嘉庆《新安县志》载有“沙井村”“沙井墟”，因冲积平原掘井多沙得名；古墟以龙津涌为轴，留存归德盐场衙署旧址与明代围头井。",
+    "folklore": "古墟龙津涌畔矗立着建于南宋嘉定十三年（1220年）的龙津石塔，俗称“花塔公”，为深圳现存最古老的地面石塔。清嘉庆《新安县志》记载，归德盐场盐官周穆建石桥成日波涛汹涌，“若有蛟龙奋跃之状，故立塔于上以镇之”，留下了岭南水乡镇水安澜的古老信仰。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》沙井、龙津石塔（PDF 第 7、25 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=25"
+      },
+      {
+        "title": "龙津涌",
+        "publisher": "深圳市水务局",
+        "url": "https://swj.sz.gov.cn/ztzl/swhjs/swhgs/content/post_11755254.html"
+      },
+      {
+        "title": "深圳第一塔——龙津石塔",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/szstory/202302/content/post_10401544.html"
+      },
+      {
+        "title": "12号线6座车站被正式命名 计划今年年底开通试运营",
+        "publisher": "宝安日报、深圳市前海管理局",
+        "url": "https://qh.sz.gov.cn/sygnan/qhzx/dtzx/content/post_11638151.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-步涌",
+    "summary": "粤语里“步”通“埠”，记录着古沙洲北头的渔盐避风码头。",
+    "etymology": "车站对应宝安区沙井街道北部古村步涌。深圳市水务局与《深圳风物志》记载，步涌位于古沙井沙洲北头，“步”在粤语中与“埠”义通，意为码头，古代是渔船与盐船的避风港。明初归德盐场在此设“大步涌社”，清康熙《新安县志》亦载为“大步涌”；清康熙迁海后盐田荒废，村民转以耕种、养蚝打渔为生。",
+    "folklore": "古代沙井盛行以蚝壳砌墙的风尚。步涌村内的江氏大宗祠外墙从墙基至墙顶全部由蚝壳垒砌而成，既见证了沙井由盐业转向渔蚝业的经济变迁，又保留了岭南古建中罕见的唐宋风格构件，于2013年获评“深圳十大海洋文化历史地标”。",
+    "references": [
+      {
+        "title": "江氏大宗祠蚝壳墙",
+        "publisher": "深圳市水务局",
+        "url": "https://swj.sz.gov.cn/ztzl/swhjs/swhgs/content/post_11752921.html"
+      },
+      {
+        "title": "步涌江氏溯源（摘自程建《深圳风物志·第二辑·家族记忆卷》）",
+        "publisher": "深圳百科",
+        "url": "http://szbaike.com/humanity/village/2023-01-12/4068.html"
+      },
+      {
+        "title": "12号线6座车站被正式命名 计划今年年底开通试运营",
+        "publisher": "宝安日报、深圳市前海管理局",
+        "url": "https://qh.sz.gov.cn/sygnan/qhzx/dtzx/content/post_11638151.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-朗下",
+    "summary": "松岗与沙井交界处的老村名，建起了全国首座全装配式地铁站。",
+    "etymology": "朗下站是12号线二期车站，位于沙井与松岗交界一带，服务松岗街道朗下社区（原朗下村）。工程建设初期曾用工程名“沙浦站”，2024年10月批准方案定名“朗下站”，并因采用全国首个“内支撑+大分块+全装配式”施工方式见载官媒。地方常以岭南地形词解“朗下”，但其古志出处与确切词源仍待地方志补核。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "地铁12号线二期年底开通",
+        "publisher": "深圳特区报、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_11912671.html"
+      },
+      {
+        "title": "12号线6座车站被正式命名 计划今年年底开通试运营",
+        "publisher": "宝安日报、深圳市前海管理局",
+        "url": "https://qh.sz.gov.cn/sygnan/qhzx/dtzx/content/post_11638151.html"
+      },
+      {
+        "title": "深圳市宝安区松岗街道2023年上半年工作总结和下半年工作计划（朗下社区）",
+        "publisher": "深圳市宝安区松岗街道办事处、深圳政府在线",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jggk/lsqkgk/content/post_10718019.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-李松蓢",
+    "summary": "山后青松、山脚李树、山前低蓢，合成这座明代古村的名字。",
+    "etymology": "清康熙《新安县志》已载“李松蓢”。地名保护名录记载，该村始建于明正统元年（1436）前后，建村时村后小山多青松、山脚种李树，山前是一片长满荒草的低洼蓢地，最初称“松李蓢”，后改作今名。2024年10月获批为13号线二期北延终点站，2026年6月28日开通运营。",
+    "folklore": "站名中的“蓢”读作lǎng，在粤方言与岭南地名中多指水边低洼荒草地。当地梁氏宗祠已纳入光明区不可移动文物活化空间，常依托宗祠开展“非遗+文物”联动体验。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》李松蓢（PDF 第 14 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=14"
+      },
+      {
+        "title": "深圳市光明区人民政府关于光明区文化遗产保护传承工作情况的报告",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzgg/content/post_12428184.html"
+      },
+      {
+        "title": "地铁13号线二期北延段6月28日开通运营",
+        "publisher": "深圳特区报、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_12867348.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-下村",
+    "summary": "一条永北水渠分出公明上、下两村，抗战时这里曾办起东宝中学。",
+    "etymology": "下村与相邻的上村原同属公明水贝村。据地方报道与清代《新安县志》记载，水贝村始建于南宋宝祐三年（1255），1951年土改时以永北水渠为界一分为二，水渠以西称下村。1944年冬，东江纵队借用下村三座清代陈氏祠堂创办东宝中学，旧址入选市第一批地名保护名录，2024年10月13号线北延依村名定站。",
+    "folklore": "下村老街巷留存着陈氏下村烧猪、1988年创立的新光饼家月饼等本土手作风味，其中新光月饼为光明区非遗代表性项目，下村烧猪也常走进校园开展非遗传习。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》东宝中学旧址（PDF 第 36–37 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=36"
+      },
+      {
+        "title": "一条水渠分出两个村子，一条地铁又把它们连了回来",
+        "publisher": "南方+",
+        "url": "https://static.nfnews.com/content/202607/09/c12608991.html"
+      },
+      {
+        "title": "深圳市光明区东宝纪念小学简介",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/school/gmxq/xx/content/post_9467714.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-上村",
+    "summary": "水渠以东的公明老村，祠堂香火里留着陈仙姑济世的传说。",
+    "etymology": "上村原为公明水贝村东头。南宋宝祐三年（1255）陈氏迁来大陂河畔开基立围，清康熙、嘉庆《新安县志》皆载有水贝村；1951年土改以永北水渠分村后，水渠以东定名上村。站名直接承袭古村与社区旧称，2026年6月28日随13号线二期北延开通启用。",
+    "folklore": "上村社区的陈仙姑祠供奉清咸丰年间采药救疫的女子陈端和，民间传说她逝后成仙惩治河神，《陈仙姑的故事》列入深圳市第一批市级非遗，每年农历正月二十三“仙姑诞”舞狮大祭；当地也延续上村醒狮与公明烧鹅传统手艺。",
+    "references": [
+      {
+        "title": "陈仙姑的故事（深圳市级非遗代表性项目）",
+        "publisher": "深圳市文化广电旅游体育局、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/zjsz/szfy/intangible_items/szsj/content/post_8055664.html"
+      },
+      {
+        "title": "市级项目：《陈仙姑的故事》（民间文学）",
+        "publisher": "光明区文化馆",
+        "url": "https://www.szgmwhg.org.cn/news_2.html"
+      },
+      {
+        "title": "一条水渠分出两个村子，一条地铁又把它们连了回来",
+        "publisher": "南方+",
+        "url": "https://static.nfnews.com/content/202607/09/c12608991.html"
+      },
+      {
+        "title": "公明烧鹅",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/zjgm/lsgm_118488/cygm_118492/ctwc/content/post_8760470.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-公明广场",
+    "summary": "从“公平墟”到“公明墟”，百年前的市集商声落在了广场站名里。",
+    "etymology": "站名对应公明老城中心的公明广场，是6号线与13号线的换乘站。“公明”二字源于附近的公明老墟：地名保护名录记载，1929年当地建“公平墟”取意买卖公平，1931年经乡绅商议改名“公明墟”，取意公道光明。公明老墟现已列入深圳市首批历史风貌区。",
+    "folklore": "旧日公明墟每逢“二五八”趁墟，两排广式骑楼商铺绵延约300米。出自公明墟一带的公明烧鹅（1939年创制）与公明腊肠（1955年周山创始于宝安县公明食品站），成为几代深圳人熟知的地方传统味道。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》公明（PDF 第 9 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=9"
+      },
+      {
+        "title": "公明腊肠",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/zjgm/lsgm_118488/cygm_118492/ctwc/content/post_8760484.html"
+      },
+      {
+        "title": "寻访光明新区公明腊肠制作老工艺",
+        "publisher": "广东省人民政府侨务办公室",
+        "url": "http://www.qb.gd.gov.cn/jrqx/content/post_64919.html"
+      },
+      {
+        "title": "挖掘保护传统文化，提升城市文化实力，光明书写文化建设新篇章",
+        "publisher": "羊城晚报·羊城派",
+        "url": "https://ycpai.ycwb.com/ycppad/content/2019-08/01/content_465680.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-新庄",
+    "summary": "车站沿用光明区马田街道的新庄社区名。",
+    "etymology": "车站位于光明区马田街道新庄社区，该社区辖有南庄等城中村与产业片区。2024年10月《深圳市轨道四期调整工程的站点命名规划》批复定名“新庄站”，2026年6月28日随13号线二期北延开通。社区地名与车站定位可核，但“新庄”最初建村年代与定名缘由，仍待地方志及地名档案补证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市轨道四期调整工程站名定了",
+        "publisher": "人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2024/1015/c202846-41008018.html"
+      },
+      {
+        "title": "光明区马田街道新庄社区南庄土地整备利益统筹项目占补平衡方案公示",
+        "publisher": "深圳市光明区城市更新和土地整备局",
+        "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzgg/content/post_11549378.html"
+      },
+      {
+        "title": "13号线二期（北延）开通进入倒计时，各个地铁站亮相",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzdt/content/post_12862106.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-将围",
+    "summary": "明代麦氏开基的围村片区，清代家塾仍守在老村口。",
+    "etymology": "车站位于光明区马田街道将石片区，对应将围旧村与将围社区，2024年10月获批定名。地方史料记载，明洪武十四年（1381）麦氏迁入周家村（今将石片区）立村，将围旧村保留有列入深圳市第一批历史建筑的清代“将围麦氏家塾”，邻近石围老村尚存明代“耕隐麦公祠”。民间亦传村名与麦氏武功及围村格局有关，最早见载文献尚待续考。",
+    "folklore": "马田将石一带是深圳麦氏的重要发源地，当地多座明清祠堂与家塾保留“宿国流芳”“珠玑衍派”题额，维系着广府围村的宗族记忆。",
+    "references": [
+      {
+        "title": "《深圳市人民政府关于公布深圳市历史建筑名录（第一批）的通知》（深府〔2018〕14号，将围麦氏家塾、耕隐麦公祠）",
+        "publisher": "深圳市人民政府"
+      },
+      {
+        "title": "人文兴旺的深圳麦氏发源地（马田街道）",
+        "publisher": "深圳百科、《发现另一个深圳》编委会",
+        "url": "http://szbaike.com/travel/t-summary/2024-12-31/10294.html"
+      },
+      {
+        "title": "13号线二期（北延）开通进入倒计时，各个地铁站亮相",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzdt/content/post_12862106.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-月亮路",
+    "summary": "站名取自光明区月亮路，站外连着两片城市湿地。",
+    "etymology": "车站为13号线二期北延标准站，2024年10月随四期调整站点命名规划获批定名，2026年6月28日开通，周边分布华星湿地公园与鹅颈水湿地公园。车站以邻近的月亮路命名，但这条市政道路何时定名、缘何选用“月亮”二字，仍待地名档案查证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市轨道四期调整工程站名定了",
+        "publisher": "人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2024/1015/c202846-41008018.html"
+      },
+      {
+        "title": "13号线二期（北延）开通进入倒计时，各个地铁站亮相",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzdt/content/post_12862106.html"
+      },
+      {
+        "title": "地铁13号线二期北延段6月28日开通运营",
+        "publisher": "深圳特区报、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_12867348.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-凤凰城",
+    "summary": "光明凤凰街道的新城核心，6号线与13号线在此交会。",
+    "etymology": "车站位于光明区凤凰街道凤凰城片区，为6号线与13号线的换乘站。13号线北延前期设计中该站曾标作“观光站”，2024年10月正式获批定名“凤凰城站”以与既有线网统一，2026年6月28日开通。站名对应光明重点打造的凤凰城产业转化与综合服务片区，13号线站厅也以凤凰羽翼、凤尾意向装点。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市光明区凤凰街道概况",
+        "publisher": "深圳市光明区凤凰街道办事处",
+        "url": "https://www.szgm.gov.cn/gmfhbsc/gkmlpt/content/12/12892/post_12892610.html"
+      },
+      {
+        "title": "13号线二期（北延）开通进入倒计时，各个地铁站亮相",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzdt/content/post_12862106.html"
+      },
+      {
+        "title": "地铁13号线二期北延段6月28日开通运营",
+        "publisher": "深圳特区报、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_12867348.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-德雅路",
+    "summary": "工程期曾叫同观路站，正式命名落在了临近的德雅路。",
+    "etymology": "该站为13号线二期北延标准站，紧邻光明区城市规划展览馆与明心园。深圳市规划和自然资源局公开的工程设计图纸注明其原工程名为“同观路站”，2024年10月正式批准定名“德雅路站”，2026年6月28日开通。站名取自周边市政道路德雅路，道路最初选字缘由尚待地名资料补证。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "轨道13号线德雅路站（原同观路站）规划设计方案图",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "http://pnr.sz.gov.cn/attachment/1/1628/1628834/12423904.pdf"
+      },
+      {
+        "title": "深圳市轨道四期调整工程站名定了",
+        "publisher": "人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2024/1015/c202846-41008018.html"
+      },
+      {
+        "title": "13号线二期（北延）开通进入倒计时，各个地铁站亮相",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzdt/content/post_12862106.html"
+      }
+    ],
+    "namingEvidence": "partial"
+  },
+  {
+    "stationId": "sz-光明城",
+    "summary": "从供港农副产品的光明农场，走向广深港高铁入深第一站。",
+    "etymology": "地铁站接驳2011年12月26日开通的广深港高铁光明城站，2026年6月28日随13号线二期北延启用。“光明”之名源于1957年筹建、1958年1月1日正式成立的广东省光明农场：地名保护名录记载，因场址位于公明，且寓意完成国家赋予的供港农副产品光荣任务，故定名“光明”，后来延展为新区、行政区与高铁枢纽之名。",
+    "folklore": "光明农场在20世纪六七十年代曾接收下乡知青及印尼、越南等地归侨，创办全国第一家中外合资畜牧场，留下了深圳少见的华侨农场记忆。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》光明农场（PDF 第 41 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=41"
+      },
+      {
+        "title": "光明城站概况",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/hccx/hczfb/content/post_9979922.html"
+      },
+      {
+        "title": "13号线二期（北延）开通进入倒计时，各个地铁站亮相",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzdt/content/post_12862106.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-红坳公园",
+    "summary": "站址紧邻中医院与百草园，站名把原红坳片区的公园写进线网。",
+    "etymology": "该站位于光明区凤凰街道龙大高速与长圳路交会处西南侧，紧靠深圳市中医院光明院区及百草园公园，2024年10月获批定名“红坳公园站”，2026年6月28日开通运营。车站规划初期曾拟以中医院命名，后改以周边绿地公园定名，延续了原红坳村片区经整村搬迁与生态绿化后的“红坳”地名，站内亦融入本草与中式木纹美学。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "13号线二期（北延）开通进入倒计时，各个地铁站亮相",
+        "publisher": "深圳市光明区人民政府",
+        "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzdt/content/post_12862106.html"
+      },
+      {
+        "title": "深圳市规划和自然资源局光明管理局关于红坳村整村搬迁安置房工程周边绿化工程项目园路拟永久使用林地的公示",
+        "publisher": "深圳市规划和自然资源局光明管理局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_12984558.html"
+      },
+      {
+        "title": "深圳市轨道四期调整工程站名定了",
+        "publisher": "人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2024/1015/c202846-41008018.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-上屋",
+    "summary": "深圳第一家“三来一补”工厂从这座石岩老村起步。",
+    "etymology": "上屋站位于宝安区石岩街道上屋社区，是6号线与13号线一期北段的换乘站（13号线于2025年12月28日通车至此）。地名保护名录记载，1978年12月18日，宝安石岩上屋大队签订协议创办深圳第一家“三来一补”企业——香港怡高发热线圈厂；其1984年所建厂房于2008年改建为全国首座劳务工专题博物馆，让“上屋”成为特区工业化的起点注脚。",
+    "folklore": "客家地区流传“上屋来到下屋客”的待客老话，后来成为深圳城市观念语“来了就是深圳人”的创意来源；上屋老厂房则保存着特区早期外来务工者的生产线与宿舍记忆。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》深圳（宝安）劳务工博物馆（石岩上屋热线圈厂旧址）（PDF 第 47–48 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=47"
+      },
+      {
+        "title": "世界为什么共情“来了就是深圳人”",
+        "publisher": "人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2026/1123/c202846-41758346.html"
+      },
+      {
+        "title": "深圳地铁13号线一期北段开通初期运营",
+        "publisher": "中国新闻网",
+        "url": "https://www.chinanews.com.cn/dwq/2025/12-28/10541816.shtml"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-石岩",
+    "summary": "古称“乌石岩”，因石洞古寺成墟，山歌在阳台山下唱了数百年。",
+    "etymology": "车站位于宝安区石岩街道，2022年4月获批定名，2025年12月28日开通。地名保护名录记载，石岩原名“乌石岩”，清康熙《新安县志》载有乌石岩自然实体，嘉庆《新安县志》载有“乌石岩墟”——旧墟内有石洞供奉观音并建乌石岩古寺，集市因寺得名，后来省称“石岩”沿用为街道与车站名。",
+    "folklore": "石岩是深圳客家民系的重要聚居区，起源于阳台山下的《石岩客家山歌》列入广东省级非遗，现已发掘演唱曲谱25种。康熙《新安县志》与民间还流传着神移巨石补洞及乌石岩石缝流米的传说。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》石岩（PDF 第 7 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=7"
+      },
+      {
+        "title": "深圳市客家山歌专业委员会落户石岩",
+        "publisher": "宝安日报、深圳市文化广电旅游体育局",
+        "url": "https://wtl.sz.gov.cn/ztzl_78228/tszl/sz_intangible/intangible_news/content/post_10545442.html"
+      },
+      {
+        "title": "走进石岩慢下来（2024年2月25日 A8 版 PDF）",
+        "publisher": "香港商报",
+        "url": "https://www.hkcd.com.hk/pdf/202402/0225/ha08225c.pdf"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/ghjh/csgh/zxgh/content/post_9725840.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-罗租",
+    "summary": "客家人早年租地纳谷的“箩租”，后来成了阳台山下的村与站。",
+    "etymology": "车站位于宝安区石岩街道罗租社区、阳台山脚下，2025年12月28日随13号线一期北段开通。地方报道记述，清代中晚期粤东客家人迁居于此租耕田地，交租以房屋栋梁计、每栋纳一箩稻谷，旧称“箩租”，后简写为“罗租”。村内百年廖氏宗祠抗战时期曾作广东人民抗日游击总队第二大队驻地，2019年被认定为宝安区红色革命遗址。",
+    "folklore": "当地流传“春借一斗种，秋还一箩租”的农耕民谚；抗日战争期间，罗租“世彩堂”麒麟队不少队员担任游击队地下交通员，常借舞麒麟表演暗中传递情报。",
+    "references": [
+      {
+        "title": "这里是罗租！（原载宝安日报、石岩街道、深圳宝安网）",
+        "publisher": "宝安日报、石岩街道（搜狐网转载）",
+        "url": "https://www.sohu.com/a/657377004_121106875"
+      },
+      {
+        "title": "《深圳市第一批地名保护名录》阳台山（PDF 第 33–34 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=33"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/ghjh/csgh/zxgh/content/post_9725840.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-应人石",
+    "summary": "一块传闻会应声的山石，把客家望夫传说留在了清代村名里。",
+    "etymology": "车站位于宝安区石岩街道应人石社区，2025年12月28日开通。地名保护名录记载，“应人石”已见载于清嘉庆《新安县志》，村名直接取自阳台山下会回应人声的同名巨石与本地传说；明末清初刘氏先民自梅州兴宁迁此开村，旧村名沿用为社区和地铁站名。",
+    "folklore": "在石岩客家社区以客家话口耳相传的《应人石的传说》于2013年列入广东省级非遗。民间传说丈夫被迫入山采药未归，妻子日日呼唤皆听得巨石回应，寻至山顶悲恸遭雷击化作另一尊石像，与应人石遥相对望。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》应人石（PDF 第 12–13 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=12"
+      },
+      {
+        "title": "应人石的传说（广东省级非遗代表性项目）",
+        "publisher": "深圳市文化广电旅游体育局、深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/zjsz/szfy/intangible_items/gdsj/content/post_8055636.html"
+      },
+      {
+        "title": "走进石岩慢下来（2024年2月25日 A8 版 PDF）",
+        "publisher": "香港商报",
+        "url": "https://www.hkcd.com.hk/pdf/202402/0225/ha08225c.pdf"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-百旺",
+    "summary": "秋日白芒草映出的古村“白芒”，后来谐音雅化为百旺。",
+    "etymology": "车站位于南山区西丽街道百旺社区与百旺信工业园旁，原获批称“百旺港大站”，2026年1月8日经市政府批准正式更名为“百旺站”。“百旺”脱胎于邻近的古村白芒村：地方史料记载，白芒村始建于明末清初，因村前小河两岸遍生茅草、秋日花开白茫茫一片，初名“白茅村”，后改“白芒”，现代园区与社区建设中又谐音作“百旺”。",
+    "folklore": "白芒村以兴宁迁入的张氏为主，民间流传晚清村中钟表匠张禄如巧装英国赠钟的掌故。自20世纪60年代起，打篮球便是村里最热闹的集体活动，如今百旺篮球公园仍延续着“村BA”传统。",
+    "references": [
+      {
+        "title": "深圳市规划和自然资源局关于深圳市轨道13号线“百旺港大站”站名调整的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/szzt2010/wgkzl/glgk/jgxxgk/gtzy/content/post_12595603.html"
+      },
+      {
+        "title": "百旺信工业园",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/szzt2010/yhyshj/zdyq/nsq/content/post_10909682.html"
+      },
+      {
+        "title": "推窗见绿 移步见景 解锁南山人的“家门口好生活”",
+        "publisher": "深圳市南山区人民政府",
+        "url": "https://www.szns.gov.cn/xxgk/qzfxxgkml/bmdt/content/post_13060564.html"
+      },
+      {
+        "title": "白芒村",
+        "publisher": "深圳百科",
+        "url": "http://szbaike.com/humanity/village/2023-05-23/6231.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-留仙洞",
+    "summary": "群山环抱的清代客家村落，如今生长出深圳科创总部基地。",
+    "etymology": "车站是5号线与13号线的换乘站，坐落于南山区西丽街道留仙洞片区。地方史料记载，留仙洞村始建于清代，世居居民以从宝安石岩郑屋围迁来的客家郑氏为主；南方地名中的“洞”多指山间盆地或谷地。如今这片昔日山村已建成留仙洞战略性新兴产业总部基地，成为沿留仙大道铺展的科创长廊核心。",
+    "folklore": "当地流传着“仙女买油”的民间传说：清代建村不久，常有年轻女子傍晚以两枚铜钱买灯油后隐入村外竹林，村民遍寻无果，以为神仙下凡，遂在竹林建庙留仙，“留仙洞”之名由此传开。",
+    "references": [
+      {
+        "title": "留仙洞村",
+        "publisher": "深圳百科",
+        "url": "http://szbaike.com/humanity/village/2023-05-23/6230.html"
+      },
+      {
+        "title": "万亿南山，何以“炼”成？中国首个万亿GDP地市辖区诞生",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12626957.html"
+      },
+      {
+        "title": "深圳地铁13号线一期北段开通初期运营",
+        "publisher": "中国新闻网",
+        "url": "https://www.chinanews.com.cn/dwq/2025/12-28/10541816.shtml"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-石鼓",
+    "summary": "西丽旧湾中有一块形如大鼓的大青石，山、路与站都由此得名。",
+    "etymology": "车站位于南山区西丽街道石鼓路沿线，紧邻石鼓山公园，2025年12月28日随13号线一期北段开通。深圳政府在线的公园资料记载，西丽清古湾（又名石鼓湾）正中隆起一座高76米的小山，相传山北曾有一块酷似大鼓的大青石，故称“石鼓山”，周边主干道石鼓路与地铁石鼓站皆承此名。",
+    "folklore": "当地口传山北青石形似巨鼓的典故；石鼓山顶至今留存一座位置隐蔽、视野开阔的旧日碉堡，2008年底这里建成开放石鼓山公园。",
+    "references": [
+      {
+        "title": "石鼓山公园",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/szzt2010/gysz/csgy/content/mpost_10788122.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/ghjh/csgh/zxgh/content/post_9725840.html"
+      },
+      {
+        "title": "深圳地铁13号线一期北段开通初期运营",
+        "publisher": "中国新闻网",
+        "url": "https://www.chinanews.com.cn/dwq/2025/12-28/10541816.shtml"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-西丽高铁站",
+    "summary": "暂未开通的未来深圳最大高铁枢纽，“西丽”源自清代西沥村。",
+    "etymology": "车站配合规划中的西丽综合交通枢纽建设，2025年12月28日13号线一期北段开通初期暂不停靠、列车越站通过。西丽枢纽规划总规模13台25线，将汇聚4条高铁、2条城际与4条地铁。“西丽”一名源自清嘉庆《新安县志》记载的西沥村，“沥”指细小水沟；1960年建成西沥水库，1983年改为“西丽湖”并成立西丽办事处。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》西丽（PDF 第 40 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=40"
+      },
+      {
+        "title": "西丽交通枢纽全面进入主体结构建设",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12440646.html"
+      },
+      {
+        "title": "深圳地铁13号线一期北段暂不停靠西丽高铁站",
+        "publisher": "深圳特区报、人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2025/0520/c202846-41233047.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-高新北",
+    "summary": "北环大道以北的高新区北片，科苑北路上的通勤起点。",
+    "etymology": "车站为13号线一期北段南端车站，2025年12月28日开通，2022年4月站名规划批复正式定名“高新北站”。站名对应深圳国家高新区（南山园区）位于北环大道以北的高新北区；高新区发端于1985年创办的内地首个高科技园区——深圳科技工业园，1996年底整合为深圳市高新技术产业园区。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "内地第一个高科技园区——深圳科技工业园",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_946619.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/ghjh/csgh/zxgh/content/post_9725840.html"
+      },
+      {
+        "title": "深圳地铁13号线一期北段开通初期运营",
+        "publisher": "中国新闻网",
+        "url": "https://www.chinanews.com.cn/dwq/2025/12-28/10541816.shtml"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-高新中",
+    "summary": "深南大道与北环大道之间，高新区腹地的方位站名。",
+    "etymology": "车站位于南山区科苑北路与高新中二道交会处，是2024年12月28日率先通车的13号线一期南段北端站点，2022年4月站名规划正式定名“高新中站”。站名直接取自深圳高新区按深南大道、北环大道划分的中区方位，服务周边密集的科技产业园区。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "直达深圳湾口岸！今日起，深圳地铁13号线开启空载试运行",
+        "publisher": "深圳市人民政府口岸办公室",
+        "url": "https://ka.sz.gov.cn/ztzl/zxxd/xgzx/content/post_11510860.html"
+      },
+      {
+        "title": "内地第一个高科技园区——深圳科技工业园",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_946619.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/ghjh/csgh/zxgh/content/post_9725840.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-粤海门",
+    "summary": "一座渐隐于高楼间的滨海旧村，留名给如今的粤海街道。",
+    "etymology": "车站是9号线与13号线的换乘站，2024年12月28日13号线一期南段开通至此。站名延续了旧日深圳湾畔的粤海门村名：深圳市档案馆记载，1985年深圳科技工业园即创办于粤海门、深大一带；1991年2月南山区设立粤海街道时，正因辖内有粤海门村而定名“粤海”。旧村本身更早的得名原档尚待续考。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "内地第一个高科技园区——深圳科技工业园",
+        "publisher": "深圳市档案馆",
+        "url": "https://www.szdag.gov.cn/dawh/tqssn/content/post_946619.html"
+      },
+      {
+        "title": "粤海街道办简介",
+        "publisher": "深圳市南山区人民政府",
+        "url": "https://www.szns.gov.cn/main/mssspt/2020mswss/yhjdb/index.html"
+      },
+      {
+        "title": "“最牛街道”粤海成长史",
+        "publisher": "新民周刊",
+        "url": "https://www.xinminweekly.com.cn/shizheng/2019/10/23/13126.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  },
+  {
+    "stationId": "sz-科苑",
+    "summary": "以纵贯高新区的科苑路定名，2号线与13号线在这里换乘。",
+    "etymology": "车站位于南山区科苑南路与高新南十道交会处，原为2号线车站，2024年12月28日13号线一期南段开通后成为换乘站。站名取自纵贯深圳高新区南、中、北三区的主干道科苑路，浓缩了科技工业园向现代化高新片区生长的城市坐标。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "直达深圳湾口岸！今日起，深圳地铁13号线开启空载试运行",
+        "publisher": "深圳市人民政府口岸办公室",
+        "url": "https://ka.sz.gov.cn/ztzl/zxxd/xgzx/content/post_11510860.html"
+      },
+      {
+        "title": "深圳地铁线路信息",
+        "publisher": "深圳市交通运输局",
+        "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-人才公园",
+    "summary": "车站紧贴全国首个以“人才”命名的滨海市政公园。",
+    "etymology": "车站为13号线一期南段站点，2022年4月站名规划正式定名，2024年12月28日开通运营。站名直指紧邻的深圳人才公园——地处南山区后海片区、占地约77万平方米（其中水体约30万平方米），于2017年11月1日建成开放，是全国首个以“人才”为主题的市政公园。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳人才公园",
+        "publisher": "深圳市城市管理和综合执法局",
+        "url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774672.html"
+      },
+      {
+        "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/ghjh/csgh/zxgh/content/post_9725840.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-深圳湾口岸",
+    "summary": "内地首个实行“一地两检”的陆路口岸，13号线一期从此北上。",
+    "etymology": "车站位于南山区蛇口东角头的深圳湾口岸外，2024年12月28日随13号线一期南段开通启用。深圳湾口岸经深圳湾大桥连接香港鳌勘石，2007年7月1日正式开通，是我国内地首个按“一地两检”查验模式运作的综合性陆路口岸，占地117.9公顷。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳湾口岸概况",
+        "publisher": "深圳市人民政府口岸办公室",
+        "url": "https://ka.sz.gov.cn/bmfw/katgfw/szwkazt/index.html"
+      },
+      {
+        "title": "直达深圳湾口岸！今日起，深圳地铁13号线开启空载试运行",
+        "publisher": "深圳市人民政府口岸办公室",
+        "url": "https://ka.sz.gov.cn/ztzl/zxxd/xgzx/content/post_11510860.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-潮汐公园",
+    "summary": "13号线南延暂未开通站，以深圳湾畔观潮的湿地主题园定名。",
+    "etymology": "车站属13号线二期南延段，目前尚在建设暂未开通，工程前期曾用名“日出剧场站”。2024年10月14日，经市政府批准的《深圳市轨道四期调整工程的站点命名规划》将其正式定名为“潮汐公园站”。站名对应深圳湾公园14个主题园中唯一的湿地类型主题园——约2公顷的潮汐湿地公园，可览红树林潮涨潮落与黑脸琵鹭等生境。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市轨道四期调整工程站名定了",
+        "publisher": "人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2024/1015/c202846-41008018.html"
+      },
+      {
+        "title": "深圳湾潮汐湿地公园开启“焕新行动”",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12312618.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-歌剧院",
+    "summary": "13号线南延暂未开通站，指向蛇口东角头海畔建设中的深圳歌剧院。",
+    "etymology": "车站为13号线二期南延段暂未开通车站，2024年10月14日随《深圳市轨道四期调整工程的站点命名规划》正式获批定名。站名对应落址蛇口东角头片区的深圳歌剧院——深圳市“新时代重大文化设施”之一，2024年1月5日正式开工，采用让·努维尔团队“海之光”方案，计划2028年底竣工验收。",
+    "folklore": "",
+    "references": [
+      {
+        "title": "深圳市轨道四期调整工程站名定了",
+        "publisher": "人民网深圳",
+        "url": "http://sz.people.com.cn/n2/2024/1015/c202846-41008018.html"
+      },
+      {
+        "title": "深圳重大文化设施建设捷报频传",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_11090580.html"
+      }
+    ],
+    "namingEvidence": "landmark"
+  },
+  {
+    "stationId": "sz-东角头",
+    "summary": "蛇口半岛伸入深圳湾的东侧岬角，藏着渔港潮声与渔村年俗。",
+    "etymology": "东角头站现为2号线已开通车站，2024年10月亦获批作为13号线二期南延终点站（南延暂未开通）。站名源自蛇口街道东南端的传统地名东角头，因其地处南头半岛向东突入深圳湾的岬角而得名；地方风物记载，东角头至赤湾山一带海岸酷似张开的蛇口，邻近国家一级渔港蛇口渔港与传统滨海渔村。",
+    "folklore": "东角头毗邻蛇口老街与渔一、渔二等传统渔村。每年农历正月十三，渔二村举办的“开丁节”是深圳市首批非遗中唯一的岁时节令项目，节日期间祭祖醒狮、派添丁酒，家家敞门邀客共品“开丁茶”，寄寓丁财两旺。",
+    "references": [
+      {
+        "title": "《深圳市第一批地名保护名录》蛇口（PDF 第 40 页）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=40"
+      },
+      {
+        "title": "蛇口街道办事处简介",
+        "publisher": "深圳市南山区人民政府",
+        "url": "https://www.szns.gov.cn/main/mssspt/2023mswss/skjdb/content/post_11119256.html"
+      },
+      {
+        "title": "南山区渔二村“开丁节”举行 张灯结彩舞醒狮 共品香浓“开丁茶”",
+        "publisher": "深圳政府在线",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_11156109.html"
+      },
+      {
+        "title": "蛇口（地名沿革与东角头记载）",
+        "publisher": "深圳百科",
+        "url": "http://szbaike.com/humanity/place-name/2022-12-14/3237.html"
+      }
+    ],
+    "namingEvidence": "place-history"
+  }
+]
