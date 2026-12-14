@@ -41,13 +41,32 @@ describe('Shenzhen map layers', () => {
   })
 
   it('places each road name on the indicated segment and cites a source', () => {
+    expect(new Set(context.roads.map((r) => r.name)).size).toBe(context.roads.length)
     for (const road of context.roads) {
       expect(road.extent).toBeTruthy()
+      expect(['motorway', 'express', 'arterial']).toContain(road.kind)
+      if (road.code) expect(road.code).toMatch(/^[GS]\d{1,4}$/)
       expect(road.reference.title).toBeTruthy()
       expect(new URL(road.reference.url).protocol).toBe('https:')
       const paths = flattenPath(road.path)
       expect(paths.some((path) => new Polyline(path).project(road.label).dist < 1), road.name).toBe(true)
     }
+  })
+
+  it('keeps all Hong Kong stories out of Shenzhen station counts and the western road crossing off the East Rail Line', () => {
+    const { ports, via, roadAccess } = context.crossing
+    const stops = [...ports, via]
+    expect(new Set(stops.map((s) => s.id)).size).toBe(3)
+    for (const stop of stops) {
+      expect(network.stations.some((s) => s.id === stop.id)).toBe(false)
+      expect(stop.localName && stop.nameEn && stop.summary && stop.history).toBeTruthy()
+      expect(stop.references.length).toBeGreaterThan(0)
+      for (const r of stop.references) expect(new URL(r.url).protocol).toBe('https:')
+    }
+    expect(ports.flatMap((p) => p.stationIds)).not.toContain(roadAccess.stationId)
+    expect(network.stations.find((s) => s.id === roadAccess.stationId)?.name).toBe('深圳湾口岸')
+    expect(roadAccess.references.length).toBeGreaterThan(0)
+    expect(context.roads.some((r) => r.name === '深圳湾公路大桥')).toBe(true)
   })
 
   it('matches both Shenzhen checkpoints to the correct MTR branch, including both Futian stops', () => {

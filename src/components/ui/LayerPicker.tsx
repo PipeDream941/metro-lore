@@ -18,8 +18,8 @@ export function LayerPicker({ city, layers, onToggle, onLocate }: Props) {
   const { roads, crossing } = city.context ?? {}
   const options: { id: keyof MapLayers; title: string; detail: string }[] = []
   if (city.districtOverlay) options.push({ id: 'districts', title: '区域边界', detail: city.districtOverlay.scope.split('。')[0]! })
-  if (roads?.length) options.push({ id: 'roads', title: '主要道路', detail: roads.map((road) => road.name).join('、') })
-  if (crossing) options.push({ id: 'hk', title: crossing.name, detail: `${crossing.ports.map((p) => p.name).join('、')}两支线，经${crossing.via.name}往${crossing.towards}` })
+  if (roads?.length) options.push({ id: 'roads', title: '主要道路', detail: `${roads.length} 段高速、快速路和主干道，放大看路名与编号` })
+  if (crossing) options.push({ id: 'hk', title: crossing.name, detail: `点${crossing.ports.map((p) => p.name).join('、')}或${crossing.via.name}读车站沿革` })
   const enabled = options.some(({ id }) => layers[id])
 
   useEffect(() => {

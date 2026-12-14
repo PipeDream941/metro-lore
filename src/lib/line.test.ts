@@ -73,6 +73,7 @@ describe('line facts', () => {
 
   it('marks stops not in service, and only the track beyond the last one that is', () => {
     const facts = lineFacts(model, 'line-13')
+    expect(facts.last?.name).toBe('深圳湾口岸')
     expect(facts.planned).toBe(4)
     expect(stopOf(facts, '西丽高铁站')).toMatchObject({ planned: true, plannedTrack: false })
     expect(facts.runs[0]!.stops.filter((s) => s.plannedTrack).map((s) => s.station.name)).toEqual(['潮汐公园', '歌剧院', '东角头'])

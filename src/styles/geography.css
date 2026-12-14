@@ -152,13 +152,13 @@
 }
 
 :root {
-  --road-ink: #967042;
-  --road-fill: #efe1c7;
+  --road-ink: #8c6533;
+  --road-fill: #f1dbb5;
   --crossing-ink: #3c758f;
 }
 :root[data-theme='dark'] {
   --road-ink: #d3ae77;
-  --road-fill: #403728;
+  --road-fill: #493f32;
   --crossing-ink: #79b4cd;
 }
 .road-layer, .crossing-layer { animation: fade-in 0.28s ease both; }
@@ -170,15 +170,43 @@
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+.road-layer [data-kind='motorway'] {
+  --road-width: calc(1.7px + 2.2px * var(--ks));
+  --road-opacity: 56%;
+}
+.road-layer [data-kind='express'] {
+  --road-width: calc(1.3px + 1.5px * var(--ks));
+  --road-opacity: 37%;
+}
+.road-layer [data-kind='arterial'] {
+  --road-width: calc(0.9px + 0.65px * var(--ks));
+  --road-opacity: 32%;
+}
 .road-edge {
-  stroke: var(--road-ink);
-  stroke-width: calc(2px + 3.2px * var(--ks));
-  stroke-opacity: 0.65;
+  stroke: color-mix(in srgb, var(--road-ink) var(--road-opacity), var(--paper));
+  stroke-width: calc(var(--road-width) + 1.35px * var(--ks));
 }
 .road-surface {
-  stroke: var(--road-fill);
-  stroke-width: calc(2px + 1.4px * var(--ks));
+  stroke: color-mix(in srgb, var(--road-fill) var(--road-opacity), var(--paper));
+  stroke-width: var(--road-width);
 }
+.road-layer [data-kind='arterial'] .road-surface {
+  stroke: color-mix(in srgb, var(--road-fill) 20%, var(--paper));
+}
+.road-shield rect { fill: #357360; stroke: var(--paper); stroke-width: 1.5px; }
+:root[data-theme='dark'] .road-shield rect { fill: #265f51; stroke: #90bca9; stroke-width: 1px; }
+.road-shield text {
+  font: 650 10.5px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  fill: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.road-index {
+  color: var(--ink-soft);
+  margin-top: 8px;
+  font-size: 12px;
+}
+.road-index summary { cursor: pointer; line-height: 1.9; }
+.road-index summary:hover { color: var(--accent); }
 .road-label, .crossing-layer text {
   font-weight: 600;
   font-size: 11px;
@@ -189,6 +217,9 @@
   paint-order: stroke;
 }
 .road-label { fill: var(--road-ink); }
+.road-layer [data-kind='arterial'] .road-label { font-weight: 500; }
+[data-detail='small'] .road-layer path { stroke-width: calc(1px + 1px * var(--ks)); }
+[data-detail='small'] .road-layer .road-surface { display: none; }
 .crossing-track, .crossing-stop, .crossing-arrow {
   fill: none;
   stroke: var(--crossing-ink);
@@ -227,3 +258,47 @@
 }
 .port-link:hover { background: color-mix(in srgb, var(--crossing-ink) 13%, transparent); }
 .port-link svg { flex: none; }
+
+/* A crossing has a set of places to read, never a train across the checkpoint. */
+.crossing-layer [data-active='true'] .crossing-stop {
+  fill: var(--crossing-ink);
+  stroke: var(--paper);
+  stroke-width: 2px;
+  r: 6px;
+  filter: drop-shadow(0 0 3px var(--crossing-ink));
+}
+.crossing-layer [data-active='true'] .crossing-stop-name { fill: var(--crossing-ink); font-weight: 750; }
+.pi-crossing, .border-kicker { color: var(--crossing-ink); font-size: 12px; font-weight: 600; }
+.border-kicker { margin-bottom: 17px; letter-spacing: 0.12em; }
+.crossing-nav {
+  display: flex;
+  gap: 6px;
+  border-top: 1px solid var(--hairline);
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+}
+.crossing-nav button {
+  flex: 1;
+  padding: 11px 4px;
+  font-size: 13px;
+  border-radius: 9px;
+  color: var(--ink-soft);
+}
+.crossing-nav button:hover { background: var(--sunken); }
+.crossing-nav [aria-current] {
+  background: color-mix(in srgb, var(--crossing-ink) 10%, transparent);
+  color: var(--crossing-ink);
+  font-weight: 600;
+}
+.port-access {
+  background: color-mix(in srgb, var(--crossing-ink) 7%, transparent);
+  margin-top: 16px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.port-access p { margin: 4px 0 6px; }
+.port-access strong, .port-access a { color: var(--crossing-ink); }
+.port-access a { display: block; font-size: 12px; padding: 2px 0; }
+.port-access a:hover { text-decoration: underline; }

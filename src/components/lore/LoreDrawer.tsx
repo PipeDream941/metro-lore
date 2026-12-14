@@ -1,9 +1,14 @@
+/**
+ * The reading panel: a drawer on the right, or a sheet from below on a phone. It holds a
+ * station's page (here) or a line's (LineArticle), over a footer to travel along the line.
+ */
 import { animate, AnimatePresence, motion, useDragControls, useMotionValue, type Variants } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
-import { serves, stationLines } from '../../lib/line'
+import { serves, serviceEnds, stationLines } from '../../lib/line'
 import { nearestLore, sequenceOf, stepFrom, type NetworkModel, type Sequence } from '../../lib/model'
-import type { CityEras } from '../../types/era'
-import type { LoreEntry, Station } from '../../types/network'
+import { dotDate, stationOpenings, type EraModel } from '../../lib/era'
+import type { CrossingStop, LoreEntry, RailCrossing, Station } from '../../types/network'
+import { crossingStops } from '../../lib/crossing'
 import { ArrowIcon, ChevronIcon, CloseIcon, ExternalIcon, WalkIcon } from '../ui/icons'
 import { LineChip, LineMark } from '../ui/LineChip'
 import { LineArticle } from './LineArticle'
@@ -29,9 +34,10 @@ interface Props {
   model: NetworkModel
   /** The open station; without one the drawer shows the page of the line itself. */
   station?: Station
+  borderStop?: CrossingStop
   lineId: string
   seqKey?: string
-  eras: CityEras | null
+  archive: EraModel | null
   /** The stop the reader came back from to the line's page. */
   place: string | null
   direction: number
@@ -43,7 +49,7 @@ interface Props {
   /** Start reading at one stop of the open line; `dir` when setting off from an end. */
   onBoard(stationId: string, seqKey?: string, dir?: 1 | -1): void
   onPeek(stationId: string | null): void
-  onEra(year: number): void
+  onEra(year: number, platformLine?: string): void
   onStep(dir: 1 | -1): void
   onAlong(stationId: string): void
   onJump(stationId: string): void
@@ -58,36 +64,56 @@ type StationProps = Props & { station: Station }
 export function LoreDrawer(props: Props) {
   const { model, station, lineId, place, direction, compact, viewportHeight, onClose } = props
   const scrollRef = useRef<HTMLDivElement>(null)
+  const scrolled = useRef(0)
   const line = model.lineById.get(lineId)
-  const page = station ? station.id : `line:${lineId}`
-  const label = station ? `${station.name} · 站点风物` : `${line?.name ?? ''} · 线路`
+  const { borderStop } = props
+  const crossing = model.city.context?.crossing
+  const page = borderStop?.id ?? station?.id ?? `line:${lineId}`
+  const label = borderStop ? `${borderStop.name} · ${crossing?.name}` : station ? `${station.name} · 站点风物` : `${line?.name ?? ''} · 线路`
 
-  // A new page starts at its top; a line's page the reader returns to finds its own place.
+  // A new page starts at its top; a line's page the reader comes back to, at the stop they left.
   useLayoutEffect(() => {
-    if (station || !place) scrollRef.current?.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-  }, [page]) // eslint-disable-line react-hooks/exhaustive-deps
+    const el = scrollRef.current
+    if (!el) return
+    const pages = [...el.querySelectorAll<HTMLElement>('.drawer-article')]
+    const entering = pages.find((a) => a.dataset.page === page)
+    if (entering) entering.style.translate = ''
+    const here = entering?.querySelector('.is-here')
+    const top = here ? el.scrollTop + here.getBoundingClientRect().top - el.getBoundingClientRect().top : 0
+    el.scrollTop = top - el.clientHeight * 0.3
+    const moved = el.scrollTop - scrolled.current
+    scrolled.current = el.scrollTop
+    // The page on its way out holds still while the scroll moves under it. Motion pins it
+    // in place in a microtask of its own, so this has to come after.
+    queueMicrotask(() => {
+      for (const a of pages) if (a !== entering) a.style.translate = `0 ${(parseFloat(a.style.translate.split(' ')[1] ?? '') || 0) + moved}px`
+    })
+  }, [page])
 
   const body = (
     <>
-      <div ref={scrollRef} className="drawer-scroll">
+      <div ref={scrollRef} className="drawer-scroll" onScroll={(e) => void (scrolled.current = e.currentTarget.scrollTop)}>
         <AnimatePresence mode="popLayout" initial={false} custom={direction}>
           <motion.article
             key={page}
+            data-page={page}
             className="drawer-article"
             custom={direction}
             variants={article}
             initial="enter"
             animate="center"
             exit="exit"
-            aria-live={station ? 'polite' : undefined}
+            aria-live={station || borderStop ? 'polite' : undefined}
           >
-            {station ? (
+            {borderStop && crossing ? (
+              <CrossingArticle stop={borderStop} crossing={crossing} onJump={props.onJump} />
+            ) : station ? (
               <StationArticle {...props} station={station} />
             ) : (
               <LineArticle
                 model={model}
                 lineId={lineId}
-                eras={props.eras}
+                eras={props.archive}
                 place={place}
                 onLine={props.onLine}
                 onBoard={props.onBoard}
@@ -98,7 +124,13 @@ export function LoreDrawer(props: Props) {
           </motion.article>
         </AnimatePresence>
       </div>
-      {station ? <TourBar {...props} station={station} /> : <BoardBar model={model} lineId={lineId} onBoard={props.onBoard} />}
+      {borderStop && crossing ? (
+        <nav className="crossing-nav" aria-label={crossing.name}>
+          {crossingStops(crossing).map((s) => (
+            <button key={s.id} type="button" aria-current={s === borderStop ? 'page' : undefined} onClick={() => props.onJump(s.id)}>{s.name}</button>
+          ))}
+        </nav>
+      ) : station ? <TourBar {...props} station={station} /> : <BoardBar model={model} lineId={lineId} onBoard={props.onBoard} />}
     </>
   )
 
@@ -165,12 +197,84 @@ function Sheet({ children, viewportHeight, onClose, onFull, label }: { children:
   )
 }
 
-function StationArticle({ model, station, lineId, seqKey, onLineChange, onLine, onJump, onAlong, onShowPorts }: StationProps) {
+/** Read a cross-border station in the regular drawer without offering a through train. */
+function CrossingArticle({ stop, crossing, onJump }: { stop: CrossingStop; crossing: RailCrossing; onJump(id: string): void }) {
+  const port = crossing.ports.find((p) => p.id === stop.id)
+  const lore = { stationId: stop.id, summary: stop.summary, etymology: stop.history, folklore: stop.note, references: stop.references }
+  return (
+    <>
+      <motion.div variants={item} className="border-kicker">香港 · {crossing.name}</motion.div>
+      <motion.h2 variants={item} className="st-name">{stop.name}</motion.h2>
+      <motion.p variants={item} className="st-en">
+        {stop.localName !== stop.name && <span lang="zh-Hant">{stop.localName} · </span>}
+        <span lang="en">{stop.nameEn}</span>
+      </motion.p>
+      {port?.stationIds[0] && (
+        <motion.button variants={item} className="port-link" type="button" onClick={() => onJump(port.stationIds[0]!)}>
+          <span>步行过关 · 查看深圳{port.checkpoint}</span><ArrowIcon width={14} height={14} />
+        </motion.button>
+      )}
+      <LoreBody lore={lore} railway />
+    </>
+  )
+}
+
+/** Interleave documented place names with service dates without turning a draft into an operating name. */
+function StationHistory({ model, station, paired, archive, onEra }: Pick<StationProps, 'model' | 'station' | 'archive' | 'onEra'> & { paired?: string }) {
+  const openings = archive ? stationOpenings(archive, station.id, paired) : []
+  const refs = model.lore.get(station.id)?.references ?? []
+  const records = refs.flatMap((ref) => (ref.records ?? []).map((event) => ({ ...event, ref })))
+  const events = [...records, ...openings.map((stretch) => ({ date: stretch.opened, stretch }))]
+  if (!events.length) return null
+  events.sort((a, b) => a.date.localeCompare(b.date))
+  return (
+    <motion.section variants={item} className="sec station-history">
+      {records.length ? <SectionHead cn="本站沿革" en="Timeline" /> : <SectionHead cn="本站通车" en="Openings" />}
+      <div className="conn">
+        {events.map((event) => {
+          const when = <time className="lp-date" dateTime={event.date}>{dotDate(event.date)}</time>
+          if ('ref' in event) {
+            const { date, ref, text, kind } = event
+            return (
+              <a key={date + text} className="conn-row is-link" href={ref.url} target="_blank" rel="noreferrer"
+                title={ref.title} aria-label={date + ' ' + kind + ' ' + text + '，查看' + ref.title}>
+                {when}
+                <span className="history-kind">{kind}</span>
+                <span className="conn-text">{text}</span>
+                <ExternalIcon width={13} height={13} />
+              </a>
+            )
+          }
+          const s = event.stretch
+          const line = model.lineById.get(s.lineId)!
+          const action = s.serviceLabel || '通车'
+          return (
+            <button type="button" key={s.id} className="conn-row is-link" data-line={line.id}
+              onClick={() => onEra(s.year, line.id)} title={`查看${line.name}${s.year}年档案与出处`}>
+              {when}
+              <LineMark line={line} size="sm" />
+              <span className="conn-text">
+                {line.name}{records.length > 0 && ' · ' + action}
+                {!station.lines.includes(line.id) && <small>出站换乘</small>}
+              </span>
+              <ChevronIcon width={14} height={14} />
+            </button>
+          )
+        })}
+      </div>
+    </motion.section>
+  )
+}
+
+/** Follow a station across its platforms, port connections, article and dated sources. */
+function StationArticle({ model, station, lineId, seqKey, onLineChange, onLine, onJump, onAlong, onShowPorts, archive, onEra }: StationProps) {
   const lore = model.lore.get(station.id)
   const crossing = model.city.context?.crossing
+  const access = crossing?.roadAccess
   const port = crossing?.ports.find((p) => p.stationIds.includes(station.id))
   const lines = stationLines(model, station, lineId).map((id) => model.lineById.get(id)!)
   const paired = model.outOfGate.find((pair) => pair.includes(station.id))?.find((id) => id !== station.id)
+  const history = <StationHistory model={model} station={station} paired={paired} archive={archive} onEra={onEra} />
   const isTerminal = model.terminals.some((t) => t.stationId === station.id)
   const pills: { text: string; tone?: 'accent' | 'quiet' }[] = []
   if (lines.length > 1) pills.push({ text: paired ? '出站换乘' : `换乘站 · ${lines.length} 线` })
@@ -218,7 +322,21 @@ function StationArticle({ model, station, lineId, seqKey, onLineChange, onLine, 
           <ArrowIcon width={14} height={14} />
         </motion.button>
       )}
-      {lore ? <LoreBody lore={lore} /> : <Pending model={model} station={station} lineId={lineId} seqKey={seqKey} onAlong={onAlong} />}
+      {access?.stationId === station.id && (
+        <motion.section variants={item} className="port-access">
+          <strong>过关后 · 巴士接驳</strong>
+          <p>{access.text}</p>
+          {access.references.map((ref) => <a key={ref.url} href={ref.url} target="_blank" rel="noreferrer">{ref.title} ↗</a>)}
+        </motion.section>
+      )}
+      {lore ? (
+        <LoreBody lore={lore}>{history}</LoreBody>
+      ) : (
+        <>
+          <Pending model={model} station={station} lineId={lineId} seqKey={seqKey} onAlong={onAlong} />
+          {history}
+        </>
+      )}
       <Connections model={model} station={station} onJump={onJump} />
     </>
   )
@@ -231,7 +349,7 @@ function paragraphs(text: string) {
     .filter(Boolean)
 }
 
-function LoreBody({ lore }: { lore: LoreEntry }) {
+function LoreBody({ lore, railway, children }: { lore: LoreEntry; railway?: boolean; children?: ReactNode }) {
   const refs = (lore.references ?? []).filter((r) => r?.title)
   return (
     <>
@@ -242,7 +360,8 @@ function LoreBody({ lore }: { lore: LoreEntry }) {
       )}
       {lore.etymology?.trim() && (
         <motion.section variants={item} className="sec">
-          {lore.namingEvidence === 'partial' ? <SectionHead cn="线索" en="Clues" />
+          {railway ? <SectionHead cn="沿革" en="History" />
+            : lore.namingEvidence === 'partial' ? <SectionHead cn="线索" en="Clues" />
             : lore.namingEvidence === 'landmark' ? <SectionHead cn="地标" en="Landmark" />
               : <SectionHead cn="地名" en="Place name" />}
           {paragraphs(lore.etymology).map((p, i) => (
@@ -258,6 +377,7 @@ function LoreBody({ lore }: { lore: LoreEntry }) {
           ))}
         </motion.section>
       )}
+      {children}
       {refs.length > 0 && (
         <motion.section variants={item} className="sec">
           <SectionHead cn="出处" en="Sources" />
@@ -418,8 +538,10 @@ function BoardBar({ model, lineId, onBoard }: Pick<Props, 'model' | 'lineId' | '
   const line = model.lineById.get(lineId)
   const seq = model.sequencesByLine.get(lineId)?.[0]
   if (!line || !seq) return null
-  const first = seq.stationIds[0]!
-  const last = seq.stationIds[seq.stationIds.length - 1]!
+  const ends = serviceEnds(model, lineId)
+  if (!ends.first || !ends.last) return null
+  const first = ends.first.id
+  const last = ends.last.id
   const name = (id: string) => model.stationById.get(id)?.name ?? ''
   return (
     <footer className="tour lc" style={{ '--c': line.color } as CSSProperties}>

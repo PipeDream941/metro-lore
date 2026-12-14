@@ -71,7 +71,9 @@ export class Camera {
   private raf = 0
   private last = 0
   private mode: 'idle' | 'flight' | 'zoom' | 'inertia' | 'chase' = 'idle'
-  private flight?: { t0: number; dur: number; at: (t: number) => [number, number, number]; ease: Ease; done?: () => void }
+  /** Told of a flight before its first frame, with the view still where it was. */
+  onFlight?: () => void
+  private flight?: { t0: number; begun: boolean; dur: number; to: View; at: (t: number) => [number, number, number]; ease: Ease; done?: () => void }
   private zoomTarget?: { k: number; px: number; py: number; mx: number; my: number }
   private velocity: Pt = { x: 0, y: 0 }
   private chaseTarget?: { x: number; y: number; k: number }
@@ -161,6 +163,26 @@ export class Camera {
     return this.mode !== 'idle'
   }
 
+  /** Where a flight under way will land, unless something cuts it short. */
+  get destination(): View | undefined {
+    return this.flight?.to
+  }
+
+  /** The view a flight passes through, `t` of the way along its course. */
+  private along(at: (t: number) => [number, number, number], t: number): View {
+    const [cx, cy, w] = at(t)
+    const vis = this.visible()
+    const k = (vis.x1 - vis.x0) / w
+    const c = this.visibleCenter()
+    return { k, x: c.x - cx * k, y: c.y - cy * k }
+  }
+
+  /** The whole course of the flight under way, in `steps` views from its start to its end. */
+  course(steps = 24): View[] {
+    const f = this.flight
+    return f ? Array.from({ length: steps + 1 }, (_, i) => this.along(f.at, i / steps)) : []
+  }
+
   panBy(dx: number, dy: number) {
     this.stop()
     this.set({ ...this.view, x: this.view.x + dx, y: this.view.y + dy })
@@ -207,8 +229,9 @@ export class Camera {
         ? (p) => [c0.x + (c1.x - c0.x) * p, c0.y + (c1.y - c0.y) * p, w0 * (w1 / w0) ** p]
         : zoom.at
     this.stop()
-    this.flight = { t0: performance.now(), dur, at, ease: opts.ease ?? easeInOutCubic, done: opts.done }
+    this.flight = { t0: performance.now(), begun: false, dur, to: t, at, ease: opts.ease ?? easeInOutCubic, done: opts.done }
     this.mode = 'flight'
+    this.onFlight?.()
     this.kick()
   }
 
@@ -235,12 +258,15 @@ export class Camera {
     switch (this.mode) {
       case 'flight': {
         const f = this.flight!
+        // The first frame stays put. What onFlight got ready is then drawn at the zoom everything
+        // else already is, and a frame timestamped before the click can't move the map backwards.
+        if (!f.begun || now < f.t0) {
+          f.begun = true
+          this.raf = requestAnimationFrame(this.loop)
+          return
+        }
         const t = Math.min(1, (now - f.t0) / f.dur)
-        const [cx, cy, w] = f.at(f.ease(t))
-        const vis = this.visible()
-        const k = (vis.x1 - vis.x0) / w
-        const c = this.visibleCenter()
-        this.view = { k, x: c.x - cx * k, y: c.y - cy * k }
+        this.view = this.along(f.at, f.ease(t))
         if (t >= 1) {
           this.view = this.clamp(this.view)
           this.mode = 'idle'

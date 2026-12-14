@@ -11,6 +11,14 @@ const model = buildModel(network as unknown as CityNetwork, lore as LoreEntry[])
 const items = buildSearchIndex(model)
 
 describe('reading by name or story', () => {
+  it('distinguishes the two Lo Wu stations and finds traditional names and English', () => {
+    const index = buildSearchIndex(buildModel({ ...network, context } as unknown as CityNetwork, lore as LoreEntry[]))
+    expect(searchStations(index, '罗湖').slice(0, 2).map((s) => s.id)).toEqual(['sz-罗湖', 'hk-lo-wu'])
+    for (const word of ['香港羅湖', 'Lo Wu', '羅湖']) expect(searchStations(index, word)[0]?.id).toBe('hk-lo-wu')
+    expect(searchStations(index, '落馬洲')[0]?.id).toBe('hk-lok-ma-chau')
+    expect(searchStations(index, 'Sheung Shui')[0]?.id).toBe('hk-sheung-shui')
+  })
+
   it.each([['水背', '水贝'], ['望天湖', '民治'], ['鱼灯舞', '沙头角']])('finds %s in the article for %s', (term, name) => {
     const [hit] = searchStations(items, ` ${term} `)
     expect(hit?.name).toBe(name)
@@ -21,6 +29,14 @@ describe('reading by name or story', () => {
   it('keeps the search suggestions grounded in the texts', () => {
     for (const term of context.searchExamples) {
       expect(searchStations(items, term).some((hit) => hit.excerpt?.includes(term)), term).toBe(true)
+    }
+  })
+
+  it('includes proposed names and the wording of dated records in full text', () => {
+    for (const [query, name] of [['牛角龙', '锦龙'], ['牛角龙站', '锦龙'], ['臣田站', '宝田一路'], ['皇岗站正式开通', '福田口岸']] as const) {
+      const match = searchStations(items, query)[0]
+      expect(match?.name).toBe(name)
+      expect(match?.excerpt).toContain(query)
     }
   })
 

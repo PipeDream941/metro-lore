@@ -1,3 +1,4 @@
+/** What the app adapts to: media queries, the size of the window, the reader's theme. */
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 

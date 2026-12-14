@@ -1,3 +1,4 @@
+/** How a line is named in a page: its number tile, and the chip that leads along it. */
 import type { CSSProperties } from 'react'
 import { inkOn } from '../../lib/color'
 import type { Line } from '../../types/network'

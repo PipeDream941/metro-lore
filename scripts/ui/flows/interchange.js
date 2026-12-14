@@ -33,3 +33,15 @@ await expect('travel from the other platform', { spot: 'line-10/read' })
 await expect('both are still visible', { tracks: 'line-4 line-10' }, await routes())
 await open('/?station=sz-清湖', { still: true })
 await expect('a nearby tram is a walk, not a metro interchange', { tracks: 'line-4' }, await routes())
+
+// A platform change after manually moving a station out of view keeps the scale but restores its position.
+await open('/?line=line-11&station=sz-车公庙', { still: true, phone: true })
+const stationFrame = () => page.evaluate(() => {
+  const r = document.querySelector('.st.is-selected .st-ring').getBoundingClientRect()
+  return { visible: !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('.map'), size: Math.round(r.width * 10) }
+})
+const before = await stationFrame()
+for (let i = 0; i < 2; i++) await drag({ x: 270, y: 200 }, -180, 0, { slow: true })
+await expect('the interchange has moved off screen', { visible: false }, await stationFrame())
+await press(await el('.st-lines .chip[aria-label="1号线"]'))
+await expect('restore the station at the chosen scale', { visible: true, size: before.size }, await stationFrame())

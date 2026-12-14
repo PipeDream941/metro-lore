@@ -1,4 +1,5 @@
 /** Search names first, then the sourced text so a historic name can lead to a modern stop. */
+import { crossingStops } from './crossing'
 import type { NetworkModel } from './model'
 
 export interface SearchItem {
@@ -12,6 +13,8 @@ export interface SearchItem {
   en: string
   py: string
   initials: string
+  railway?: string
+  aliases?: string[]
 }
 
 const norm = (s: string) =>
@@ -37,13 +40,27 @@ export function buildSearchIndex(m: NetworkModel): SearchItem[] {
       lines: [...s.lines],
       hasLore: !!entry,
       hasNote: !!entry?.folklore?.trim(),
-      story: entry ? [entry.summary, entry.etymology, entry.folklore].filter(Boolean).join('\n') : '',
+      story: entry ? [
+        entry.summary, entry.etymology, entry.folklore,
+        ...(entry.references ?? []).flatMap((ref) => ref.records?.map((r) => r.text) ?? []),
+      ].filter(Boolean).join('\n') : '',
       en: norm(s.nameEn ?? ''),
       py: '',
       initials: '',
     })
   }
-  return [...byName.values()]
+  const crossing = m.city.context?.crossing
+  const items = [...byName.values()]
+  if (crossing) for (const stop of crossingStops(crossing)) {
+    items.push({
+      id: stop.id, name: stop.name, nameEn: stop.nameEn, railway: crossing.name,
+      aliases: [stop.name, stop.localName].flatMap((n) => [n, '香港' + n, '港铁' + n, '港鐵' + n]),
+      lines: [], hasLore: true, hasNote: !!stop.note,
+      story: [stop.summary, stop.history, stop.note].join('\n'),
+      en: norm(stop.nameEn), py: '', initials: '',
+    })
+  }
+  return items
 }
 
 let pinyinLib: Promise<typeof import('pinyin-pro')> | null = null
@@ -80,7 +97,8 @@ export function searchStations(items: SearchItem[], query: string, limit = 8): S
   const scored: { it: SearchHit; s: number }[] = []
   for (const it of items) {
     let s = 0
-    if (it.name === q) s = 100
+    if (it.name === q || it.aliases?.includes(q)) s = 100
+    else if (it.aliases?.some((n) => n.startsWith(q))) s = 89
     else if (it.name.startsWith(q)) s = 90
     else if (it.name.includes(q)) s = 70
     if (ql && !hasHan) {

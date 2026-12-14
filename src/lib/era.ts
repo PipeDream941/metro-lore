@@ -35,6 +35,7 @@ export interface EraStretch {
   toName: string
   /** Count the sources state; tests hold it against the network's station order. */
   stated: number
+  serviceLabel?: string
   sources: string[]
   note?: string
 }
@@ -43,8 +44,9 @@ export interface EraLineModel {
   line: Line
   data: EraLine
   stretches: EraStretch[]
-  /** Stations along the line's trunk, in network order. */
+  /** Passenger stops, trunk first. Branch junctions count once. */
   stationIds: string[]
+  routes: string[][]
 }
 
 export interface EraModel {
@@ -57,8 +59,8 @@ export interface EraModel {
   stretches: EraStretch[]
   /** The stretch that first opened each covered station. */
   openedBy: Map<string, EraStretch>
-  /** Today's name of every covered station. */
-  names: Map<string, string>
+  /** Station names in use on the given date, or today's when the date is omitted. */
+  nameAt(id: string, date?: string): string
   sources: Map<string, EraSource>
   eventYears: Map<number, EraStretch[]>
   /** Lines of the city with no sourced stretches. */
@@ -71,9 +73,12 @@ export interface EraModel {
 
 export interface EraYearState {
   year: number
+  nameOf(id: string): string
   open: EraStretch[]
   fresh: EraStretch[]
   stations: Set<string>
+  /** Interchanges can open on several lines in different years. */
+  byLine: Map<string, Set<string>>
   freshStations: Set<string>
   /** Stations at the ends of each covered line's open track. */
   ends: Set<string>
@@ -104,14 +109,22 @@ export function slicePolyline(poly: Polyline, from: number, to: number): Pt[] {
 
 const pathOf = (pts: Pt[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${Math.round(p.x * 10) / 10} ${Math.round(p.y * 10) / 10}`).join(' ')
 
-export function buildEra(model: NetworkModel, data: CityEras): EraModel {
+/** Compile the whole history, or isolate one line while preserving its source numbers. */
+export function buildEra(model: NetworkModel, data: CityEras, focus?: string | null): EraModel {
   const [start, end] = data.range
   const sources = new Map(data.sources.map((s) => [s.id, s]))
   const lines: EraLineModel[] = []
   const stretches: EraStretch[] = []
   const openedBy = new Map<string, EraStretch>()
+  // The first change after a given day tells us which name passengers saw on that day.
+  const renames = data.lines.flatMap((l) => l.phases.flatMap((p) => p.milestones))
+    .flatMap((m) => m.formerName && m.date ? [{ ...m.formerName, date: m.date }] : [])
+    .sort((a, b) => a.date.localeCompare(b.date))
+  const nameAt = (id: string, date = data.asOf) =>
+    renames.find((r) => r.stationId === id && r.date > date)?.name ?? model.stationById.get(id)?.name ?? id
 
   for (const entry of data.lines) {
+    if (focus && entry.lineId !== focus) continue
     const line = model.lineById.get(entry.lineId)
     if (!line) {
       warn(`unknown line ${entry.lineId}`)
@@ -123,18 +136,22 @@ export function buildEra(model: NetworkModel, data: CityEras): EraModel {
     const opened = new Set<string>()
     const ordered = [...entry.sections].sort((a, b) => a.opened.localeCompare(b.opened))
     for (const sec of ordered) {
-      const seq = seqs.find((s) => s.stationIds.includes(sec.from) && s.stationIds.includes(sec.to))
+      // A through line can begin at the preceding line's platform. Draw the
+      // connecting track, but let the preceding line count the boundary stop.
+      const boundary = model.through.find((t) => t.a === sec.from && t.lineB === line.id && t.b === line.stationIds[0])
+      const first = boundary?.b ?? sec.from
+      const seq = seqs.find((s) => s.stationIds.includes(first) && s.stationIds.includes(sec.to))
       if (!seq) {
         warn(`${sec.id}: ${sec.from} and ${sec.to} are not on one route of ${line.id}`)
         continue
       }
       for (const id of sec.sources) if (!sources.has(id)) warn(`${sec.id} cites unknown source ${id}`)
-      const i = seq.stationIds.indexOf(sec.from)
+      const i = seq.stationIds.indexOf(first)
       const j = seq.stationIds.indexOf(sec.to)
       // Grow out of the end that already has track; a first stretch draws from `from`.
       const reverse = opened.has(sec.to) && !opened.has(sec.from)
       const [i0, i1] = reverse ? [j, i] : [i, j]
-      const a0 = seq.at[i0]!
+      const a0 = boundary ? 0 : seq.at[i0]!
       const a1 = seq.at[i1]!
       const poly = new Polyline(slicePolyline(seq.poly, a0, a1))
       const span = Math.max(1e-6, Math.abs(a1 - a0))
@@ -143,8 +160,10 @@ export function buildEra(model: NetworkModel, data: CityEras): EraModel {
       const stops: EraStop[] = []
       for (let k = i0; ; k += step) {
         const id = seq.stationIds[k]!
-        stationIds.push(id)
-        if (!opened.has(id)) stops.push({ id, at: clamp(Math.abs(seq.at[k]! - a0) / span, 0, 1) })
+        if (!sec.deferredStationIds?.includes(id)) {
+          stationIds.push(id)
+          if (!opened.has(id)) stops.push({ id, at: i === j ? 0.5 : clamp(Math.abs(seq.at[k]! - a0) / span, 0, 1) })
+        }
         if (k === i1) break
       }
       const stretch: EraStretch = {
@@ -155,25 +174,27 @@ export function buildEra(model: NetworkModel, data: CityEras): EraModel {
         year: yearOf(sec.opened),
         opened: sec.opened,
         poly,
-        d: pathOf(poly.pts),
+        d: i === j ? '' : pathOf(poly.pts),
         dur: Math.round(clamp(700 + poly.length * 1.2, 1000, 2600)),
         stationIds,
         stops,
-        fromName: model.stationById.get(sec.from)?.name ?? sec.from,
-        toName: model.stationById.get(sec.to)?.name ?? sec.to,
+        fromName: nameAt(sec.from, sec.opened),
+        toName: nameAt(sec.to, sec.opened),
         stated: sec.newStations,
+        serviceLabel: sec.serviceLabel,
         sources: sec.sources,
         note: sec.note,
       }
       for (const s of stops) {
         opened.add(s.id)
-        if (!openedBy.has(s.id)) openedBy.set(s.id, stretch)
+        const earlier = openedBy.get(s.id)
+        if (!earlier || earlier.opened > stretch.opened) openedBy.set(s.id, stretch)
       }
       own.push(stretch)
     }
     stretches.push(...own)
-    const trunk = seqs.find((s) => s.key === line.id) ?? seqs[0]
-    lines.push({ line, data: entry, stretches: own, stationIds: trunk?.stationIds ?? line.stationIds })
+    const routes = seqs.map((s) => s.stationIds.filter((id) => opened.has(id)))
+    lines.push({ line, data: entry, stretches: own, stationIds: [...new Set(routes.flat())], routes })
   }
   stretches.sort((a, b) => a.opened.localeCompare(b.opened))
 
@@ -190,9 +211,6 @@ export function buildEra(model: NetworkModel, data: CityEras): EraModel {
   for (const s of stretches) for (const p of s.poly.pts) growBox(bounds, p.x, p.y)
   if (!isFinite(bounds.x0)) bounds = { ...model.bounds }
 
-  const names = new Map<string, string>()
-  for (const l of lines) for (const id of l.stationIds) names.set(id, model.stationById.get(id)?.name ?? id)
-
   return {
     data,
     start,
@@ -201,12 +219,12 @@ export function buildEra(model: NetworkModel, data: CityEras): EraModel {
     lines,
     stretches,
     openedBy,
-    names,
+    nameAt,
     sources,
     eventYears,
     missing,
-    network,
-    scopeLabel,
+    network: network && !focus,
+    scopeLabel: focus ? lines[0]?.line.name ?? scopeLabel : scopeLabel,
     bounds,
   }
 }
@@ -229,26 +247,42 @@ export function scopeOf(model: NetworkModel, data: CityEras) {
 export function eraAt(era: EraModel, year: number): EraYearState {
   const open = era.stretches.filter((s) => s.year <= year)
   const fresh = open.filter((s) => s.year === year)
+  const byLine = new Map<string, Set<string>>()
+  for (const s of open) {
+    const served = byLine.get(s.lineId) ?? new Set<string>()
+    for (const id of s.stationIds) served.add(id)
+    byLine.set(s.lineId, served)
+  }
   const stations = new Set(open.flatMap((s) => s.stationIds))
-  const freshStations = new Set(fresh.flatMap((s) => s.stops.map((p) => p.id)))
+  const freshStations = new Set([...stations].filter((id) => era.openedBy.get(id)?.year === year))
   const ends = new Set<string>()
   for (const l of era.lines) {
-    const on = l.stationIds.filter((id) => stations.has(id))
-    if (on.length) {
-      ends.add(on[0]!)
+    const served = byLine.get(l.line.id)
+    if (!served) continue
+    for (const [i, route] of l.routes.entries()) {
+      const on = route.filter((id) => served.has(id))
+      if (!on.length) continue
+      if (i === 0) ends.add(on[0]!)
       ends.add(on[on.length - 1]!)
     }
   }
   let bounds = emptyBox()
   for (const s of open) for (const p of s.poly.pts) growBox(bounds, p.x, p.y)
   if (!isFinite(bounds.x0)) bounds = { ...era.bounds }
-  return { year, open, fresh, stations, freshStations, ends, bounds }
+  const date = year >= era.asOfYear ? era.data.asOf : `${year}-12-31`
+  return { year, nameOf: (id) => era.nameAt(id, date), open, fresh, stations, freshStations, byLine, ends, bounds }
 }
 
 /** Open stretch of one line at a year, as its two end names and station count. */
 export function lineExtentAt(l: EraLineModel, state: EraYearState) {
-  const on = l.stationIds.filter((id) => state.stations.has(id))
-  return { count: on.length, first: on[0], last: on[on.length - 1] }
+  const served = state.byLine.get(l.line.id)
+  const on = l.routes[0]?.filter((id) => served?.has(id)) ?? []
+  return { count: served?.size ?? 0, first: on[0], last: on[on.length - 1] }
+}
+
+/** A delayed station opening has only one name. */
+export function stretchName(s: Pick<EraStretch, 'fromName' | 'toName'>) {
+  return s.fromName === s.toName ? s.fromName + '站' : [s.fromName, s.toName].join(' — ')
 }
 
 export type MilestoneTime = 'past' | 'now' | 'future' | 'pending'
@@ -257,6 +291,11 @@ export function milestoneTime(m: EraMilestone, year: number): MilestoneTime {
   if (!m.date) return 'pending'
   const y = yearOf(m.date)
   return y < year ? 'past' : y === year ? 'now' : 'future'
+}
+
+/** Only the opening stretch lists a platform in stops. Later extensions can share the same end. */
+export function stationOpenings(archive: EraModel, id: string, paired?: string) {
+  return archive.stretches.filter((s) => s.stops.some((stop) => stop.id === id || stop.id === paired))
 }
 
 /** 2004.12.28 · 1998.05 · 2005 */

@@ -1,9 +1,9 @@
+/** A line's page: its ends and figures, when it opened, and every stop along it. */
 import { motion } from 'motion/react'
-import { useLayoutEffect, useMemo, useRef, type CSSProperties, type Ref } from 'react'
-import { dotDate, yearOf } from '../../lib/era'
+import { useMemo, type CSSProperties } from 'react'
+import { dotDate, stretchName, yearOf, type EraModel, type EraStretch } from '../../lib/era'
 import { lineFacts, type LineStop, type StopLink } from '../../lib/line'
 import type { NetworkModel } from '../../lib/model'
-import type { CityEras, EraSection } from '../../types/era'
 import { ArrowIcon, ChevronIcon } from '../ui/icons'
 import { LineMark } from '../ui/LineChip'
 import { item, SectionHead } from './parts'
@@ -13,8 +13,8 @@ const cls = (...parts: (string | false | null | undefined)[]) => parts.filter(Bo
 interface Props {
   model: NetworkModel
   lineId: string
-  eras: CityEras | null
-  /** The stop the reader came back from: the list reopens there. */
+  eras: EraModel | null
+  /** The stop the reader came back from, marked in the list. */
   place: string | null
   onLine(lineId: string): void
   onBoard(stationId: string, seqKey?: string): void
@@ -24,26 +24,18 @@ interface Props {
 }
 
 export function LineArticle({ model, lineId, eras, place, onLine, onBoard, onPeek, onEra }: Props) {
-  const placeRef = useRef<HTMLLIElement>(null)
   const facts = useMemo(() => lineFacts(model, lineId), [model, lineId])
-  const openings = useMemo(
-    () => [...(eras?.lines.find((l) => l.lineId === lineId)?.sections ?? [])].sort((a, b) => a.opened.localeCompare(b.opened)),
-    [eras, lineId],
-  )
-
-  useLayoutEffect(() => {
-    const row = placeRef.current
-    const scroller = row?.closest('.drawer-scroll')
-    if (!row || !scroller) return
-    const offset = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top
-    scroller.scrollTop += offset - scroller.clientHeight * 0.3
-  }, [])
+  const history = eras?.lines.find((l) => l.line.id === lineId)
+  const archive = history?.data
+  const openings = history?.stretches ?? []
+  const build = archive?.phases.flatMap((p) => p.milestones)
+    .find((m) => m.date && ['先行工程', '开工', '开工仪式', '施工进度'].includes(m.kind))
 
   const line = model.lineById.get(lineId)
   if (!line) return null
   const { first, last } = facts
   const figures = [
-    { label: '车站', value: facts.stations },
+    { label: '车站', value: facts.stations - facts.planned },
     { label: '换乘', value: facts.transfers },
     { label: '小记', value: facts.notes },
     { label: '首通', value: openings[0] ? yearOf(openings[0].opened) : 0 },
@@ -74,7 +66,7 @@ export function LineArticle({ model, lineId, eras, place, onLine, onBoard, onPee
         <motion.div variants={item} className="lp-ends">
           <p className="lp-route">
             {first.name}
-            <i className="lp-dash" />
+            <i className="lp-dash">—</i>
             {last.name}
           </p>
           {first.nameEn && last.nameEn && (
@@ -94,16 +86,33 @@ export function LineArticle({ model, lineId, eras, place, onLine, onBoard, onPee
       </motion.dl>
       {facts.planned > 0 && (
         <motion.p variants={item} className="lp-note">
-          其中 {facts.planned} 站暂未开通，图上以虚线标示。
+          另有 {facts.planned} 站尚未办理本线客运，沿线站表中单独标出。
         </motion.p>
       )}
 
-      {openings.length > 0 && (
+      {archive && openings[0] && (
         <motion.section variants={item} className="sec">
-          <SectionHead cn="年代" en="Openings" />
+          <SectionHead cn="线路档案" en="History" />
+          <dl className="lp-facts">
+            <dt>运营</dt>
+            <dd>{archive.operator.name}{archive.operator.note && <small>{archive.operator.note}</small>}</dd>
+            {build?.date && (
+              <>
+                <dt>{build.kind}</dt>
+                <dd>
+                  <time dateTime={build.date}>{dotDate(build.date)}</time>
+                  <small>{build.text}</small>
+                </dd>
+              </>
+            )}
+          </dl>
+          <div className="lp-history">
+            <span>分段通车</span>
+            <button type="button" onClick={() => onEra(yearOf(openings[0]!.opened))}>年代与出处 <ChevronIcon /></button>
+          </div>
           <div className="conn">
             {openings.map((s, i) => (
-              <Opening key={s.id} model={model} section={s} first={i === 0} onOpen={() => onEra(yearOf(s.opened))} />
+              <Opening key={s.id} section={s} first={i === 0} onOpen={() => onEra(s.year)} />
             ))}
           </div>
         </motion.section>
@@ -117,14 +126,12 @@ export function LineArticle({ model, lineId, eras, place, onLine, onBoard, onPee
             <ol className="lp-stops">
               {run.stops.map((stop, i) => {
                 const next = run.stops[i + 1]
-                const here = stop.station.id === place
                 return (
                   <Stop
                     key={stop.station.id}
-                    ref={here ? placeRef : undefined}
                     model={model}
                     stop={stop}
-                    here={here}
+                    here={stop.station.id === place}
                     before={i === 0 ? undefined : stop.plannedTrack ? 'planned' : 'open'}
                     after={!next ? undefined : next.plannedTrack ? 'planned' : 'open'}
                     onOpen={() => onBoard(stop.station.id, run.key)}
@@ -142,17 +149,17 @@ export function LineArticle({ model, lineId, eras, place, onLine, onBoard, onPee
 }
 
 /** One stretch of the line and the day it opened; the 年代 view has the sources. */
-function Opening({ model, section, first, onOpen }: { model: NetworkModel; section: EraSection; first: boolean; onOpen(): void }) {
-  const name = (id: string) => model.stationById.get(id)?.name ?? id
+function Opening({ section, first, onOpen }: { section: EraStretch; first: boolean; onOpen(): void }) {
   return (
     <button type="button" className="conn-row is-link" onClick={onOpen} title={`在年代里看 ${yearOf(section.opened)} 年`}>
       <time className="lp-date" dateTime={section.opened}>
         {dotDate(section.opened)}
       </time>
       <span className="conn-text">
-        {name(section.from)} — {name(section.to)}
+        {stretchName(section)}
+        {section.serviceLabel && <small className="block">{section.serviceLabel}</small>}
       </span>
-      <span className="lp-added">{first ? `${section.newStations} 站` : `+${section.newStations} 站`}</span>
+      <span className="lp-added">{first ? '' : '+'}{section.stated} 站</span>
       <ArrowIcon className="conn-go" width={14} height={14} />
     </button>
   )
@@ -172,7 +179,6 @@ function linkTitle(link: StopLink, name: string) {
 }
 
 function Stop({
-  ref,
   model,
   stop,
   here,
@@ -182,7 +188,6 @@ function Stop({
   onLine,
   onPeek,
 }: {
-  ref?: Ref<HTMLLIElement>
   model: NetworkModel
   stop: LineStop
   here: boolean
@@ -198,7 +203,6 @@ function Stop({
   const summary = entry?.summary
   return (
     <li
-      ref={ref}
       className={cls('lp-stop', here && 'is-here', planned && 'is-planned', links.some((l) => l.kind === 'transfer' || l.kind === 'out-of-gate') && 'is-xfer', !!entry?.folklore?.trim() && 'has-note')}
       data-before={before}
       data-after={after}

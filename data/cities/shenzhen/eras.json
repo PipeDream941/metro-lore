@@ -1,12 +1,15 @@
 {
   "cityId": "shenzhen",
-  "asOf": "2026-12-07",
-  "range": [2004, 2026],
-  "convention": "年份代表当年年底（12 月 31 日）的运营状态。拖到某一年，只有当年新开通的区段描线；往年开通的区段直接显示。",
+  "asOf": "2026-12-14",
+  "range": [
+    2004,
+    2026
+  ],
+  "convention": "按首次载客日期还原年末线网，最近一年截至资料核对日。站位和走向沿用现图，有更名记录的车站按当时的站名显示。运营单位列现行分工。",
   "coverage": {
-    "kind": "lines",
-    "label": "1 号线预览",
-    "note": "彩色实线呈现已核实区段的通车进度。灰色细线提供今日线网的方位参照，站名采用现名。"
+    "kind": "network",
+    "label": "深圳 19 条线路",
+    "note": "灰线供定位。区段通车日不一定是沿途每座车站的启用日，已查明的越站和后期开站单独处理。"
   },
   "sources": [
     {
@@ -58,6 +61,343 @@
       "publisher": "深圳特区报 A01 版（互联网档案馆存档）",
       "date": "2011-06-15",
       "url": "https://web.archive.org/web/20110618170619/http://sztqb.sznews.com/html/2011-06/15/content_1617096.htm"
+    },
+    {
+      "id": "szmc-2026",
+      "title": "深圳市地铁集团有限公司 2026 年度跟踪评级报告 · 运营分工及表 5",
+      "publisher": "中诚信国际",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-05-29/1225338521.PDF#page=13",
+      "locator": "PDF 第 13 页"
+    },
+    {
+      "id": "szmc-2026-2",
+      "title": "2026 年度跟踪评级报告 · 表 5 续及 12 号线运营主体",
+      "publisher": "中诚信国际",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-05-29/1225338521.PDF#page=14",
+      "locator": "PDF 第 14 页"
+    },
+    {
+      "id": "szmc-2025",
+      "title": "2025 年公司债券募集说明书（第三期）· 分段通车记录",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-03-14/1222804170.PDF#page=91",
+      "locator": "PDF 第 91 页"
+    },
+    {
+      "id": "phase1-full",
+      "title": "深圳地铁开通了 · 一期工程施工回顾",
+      "publisher": "深圳商报（新浪转载）",
+      "url": "https://news.sina.com.cn/c/2004-12-29/04514655037s.shtml"
+    },
+    {
+      "id": "l2-east",
+      "title": "深圳轨道工程缩短工期措施与管理实践",
+      "publisher": "城市轨道交通网",
+      "url": "https://www.chinametro.net/index.php?aid=34967&id=539&m=newscon"
+    },
+    {
+      "id": "l3-ceremony",
+      "title": "地铁沿深惠路高架铺设 21 公里（2005 年 12 月 27 日）",
+      "publisher": "南方日报（新浪转载）",
+      "url": "https://news.sina.cn/sa/2005-12-27/detail-ikkntiam6234062.d.html?wm=3049_0015"
+    },
+    {
+      "id": "l4-sign",
+      "title": "2009 年报 · 行政总裁回顾及展望",
+      "publisher": "香港铁路有限公司",
+      "url": "https://www.mtr.com.hk/archive/corporate/ch/investor/2009srpt_c/C206.pdf#page=1",
+      "locator": "PDF 第 1 页"
+    },
+    {
+      "id": "l5-west",
+      "title": "两条地铁新线昨日同步开工（2019 年 8 月 14 日）",
+      "publisher": "深圳特区报（深圳新闻网）",
+      "url": "https://www.sznews.com/news/content/2019-08/14/content_22385363.htm"
+    },
+    {
+      "id": "l9-start",
+      "title": "这 9 个城轨项目为何荣获“国家优质工程奖”？",
+      "publisher": "兰州市轨道交通有限公司",
+      "url": "https://www.lzgdjt.com/lzgd/detail.jsp?contentId=43530"
+    },
+    {
+      "id": "l9-west",
+      "title": "9 号线二期工程竣工环境保护验收调查报告 · 项目建设历程",
+      "publisher": "华测检测认证集团股份有限公司",
+      "url": "https://www.cti-cert.com/upload/files/202109091022278255.pdf#page=51",
+      "locator": "PDF 第 51 页"
+    },
+    {
+      "id": "first-approval",
+      "title": "1992—2000 年公司大事记 · 首期工程",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/szmc_m/jituangaikuang/touzizheguanxi/gongsidashijian/200006/83826.html"
+    },
+    {
+      "id": "first-works",
+      "title": "关于深圳市 1999 年国民经济和社会发展计划执行情况与 2000 年计划（草案）的报告",
+      "publisher": "深圳市计划局",
+      "url": "https://www.sz.gov.cn/zfgb/2000/gb193/content/post_10095954.html"
+    },
+    {
+      "id": "works-2018",
+      "title": "最全！深圳在建的这些地铁线路进展咋样？啥时开通？",
+      "publisher": "深圳新闻网",
+      "url": "https://www.sznews.com/news/content/2018-11/07/content_21198787_0.htm"
+    },
+    {
+      "id": "l7-build",
+      "title": "7 号线二期工程环境影响报告书（公示稿）· 一期建设回顾",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/SMARTC/upload/file/20211019/1634610185650020357.pdf#page=72",
+      "locator": "PDF 第 72 页"
+    },
+    {
+      "id": "l4-test",
+      "title": "地铁 4 号线二期试验段动工（2005 年 11 月 5 日）",
+      "publisher": "深圳商报（新浪转载）",
+      "url": "https://news.sina.cn/sa/2005-11-05/detail-ikknscsi8192640.d.html?vt=4"
+    },
+    {
+      "id": "l4-north",
+      "title": "深圳地铁 4 号线北延线通过单位工程验收，正式进入全线开通倒计时",
+      "publisher": "深圳新闻网",
+      "url": "https://www.sznews.com/news/content/2020-06/22/content_23276840.htm"
+    },
+    {
+      "id": "sky-2019",
+      "title": "重点片区规划发展中心 2019 年工作总结及 2020 年工作计划",
+      "publisher": "坪山区重点片区规划发展中心",
+      "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jggk/lsqkgk/content/mpost_7818296.html"
+    },
+    {
+      "id": "l2-start",
+      "title": "2006 年公司大事记 · 2 号线试验段",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/szmc_m/jituangaikuang/touzizheguanxi/gongsidashijian/200606/83823.html"
+    },
+    {
+      "id": "l4-concession",
+      "title": "轨道交通 4 号线特许经营项目",
+      "publisher": "深圳市发展和改革委员会",
+      "url": "https://gdxk.southcn.com/sz/zdgcxmzl/content/post_505981.html"
+    },
+    {
+      "id": "l4-trial",
+      "title": "地铁皇岗站昨日起试运行（2007 年 6 月 21 日）",
+      "publisher": "深圳特区报（新浪转载）",
+      "url": "https://news.sina.com.cn/o/2007-06-21/062012061803s.shtml"
+    },
+    {
+      "id": "l4-formal",
+      "title": "地铁 4 号线皇岗站正式开通（2007 年 6 月 29 日）",
+      "publisher": "深圳晚报（新浪转载）",
+      "url": "https://news.sina.com.cn/c/2007-06-29/165312116680s.shtml"
+    },
+    {
+      "id": "l4-renamed",
+      "title": "明起更名福田口岸站（2008 年 8 月 14 日）",
+      "publisher": "深圳晚报（新浪转载）",
+      "url": "https://news.sina.com.cn/c/2008-08-14/135114310855s.shtml"
+    },
+    {
+      "id": "l4-review",
+      "title": "2021 年报 · 中国内地及国际铁路业务概览",
+      "publisher": "香港铁路有限公司",
+      "url": "https://www.mtr.com.hk/archive/corporate/ch/investor/annual2021/CMTRAR21.pdf#page=75",
+      "locator": "PDF 第 75 页"
+    },
+    {
+      "id": "l4-mtr",
+      "title": "港铁轨道交通（深圳）有限公司",
+      "publisher": "深圳市交通运输局",
+      "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_8749257.html"
+    },
+    {
+      "id": "anniversary",
+      "title": "深圳地铁运营 15 周年成绩单",
+      "publisher": "南方+",
+      "url": "https://pc.nfnews.com/39/2936117.html"
+    },
+    {
+      "id": "l5-start",
+      "title": "深圳地铁 5 号线开工建设",
+      "publisher": "深圳特区报（新浪转载）",
+      "url": "https://news.sina.com.cn/c/2007-12-22/051014577827.shtml"
+    },
+    {
+      "id": "l5-first",
+      "title": "环中线开通试运营",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/home/xinwenzhongxin/gongsixinwen/201106/787.html"
+    },
+    {
+      "id": "l6-10",
+      "title": "轨道交通网络运营控制中心主体结构封顶 · 轨道三期建设进展",
+      "publisher": "深圳商报（深圳地铁刊载）",
+      "url": "https://www.szmc.net/home/xinwenzhongxin/gongsixinwen/201501/1017.html"
+    },
+    {
+      "id": "l6-piles",
+      "title": "6 号线主体工程正式开工",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/szmc_m/home/xinweenzhongxin/gonggaoxinwen/201508/36242.html"
+    },
+    {
+      "id": "l7-9",
+      "title": "深圳地铁 7、9 号线同日实现三权移交",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/szmc_m/home/xinweenzhongxin/gonggaoxinwen/201607/36308.html"
+    },
+    {
+      "id": "l8-start",
+      "title": "深圳地铁 8 号线二期达到试运行条件 · 历史沿革",
+      "publisher": "城市轨道交通网",
+      "url": "https://www.chinametro.net/index.php?aid=58001&id=539&m=mobilenewscon"
+    },
+    {
+      "id": "l9-machine",
+      "title": "深圳地铁 9 号线首台盾构顺利始发",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/szmc_m/home/xinweenzhongxin/gonggaoxinwen/201310/35916.html"
+    },
+    {
+      "id": "l10-later",
+      "title": "深圳市城市轨道交通四期线网票价表（2022 年版）公告",
+      "publisher": "深圳市发展和改革委员会",
+      "url": "https://www.szgm.gov.cn/132100/152326/152558/152566/152570/content/post_10112409.html"
+    },
+    {
+      "id": "l10-hub",
+      "title": "交通焕新打开环中心公园活力圈新格局",
+      "publisher": "深圳商报（深圳新闻网）",
+      "url": "https://www.sznews.com/news/content/mb/2022-10/28/content_25423911.htm"
+    },
+    {
+      "id": "l11-start",
+      "title": "地铁 11 号线正式开工",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/szmc_m/home/xinweenzhongxin/gonggaoxinwen/201204/35842.html"
+    },
+    {
+      "id": "l13-ops",
+      "title": "深圳市地铁集团有限公司 2025 年度跟踪评级报告 · 13 号线建设与运营",
+      "publisher": "中诚信国际",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-05-30/1223736561.PDF#page=12",
+      "locator": "PDF 第 12 页"
+    },
+    {
+      "id": "l13-north",
+      "title": "13 号线一期全线通车 · 上屋站至深圳湾口岸站",
+      "publisher": "深圳新闻网",
+      "url": "https://www.sznews.com/news/content/mb/2025-12/28/content_31879778.htm"
+    },
+    {
+      "id": "l13-through",
+      "title": "地铁 13 号线二期北延段开通运营",
+      "publisher": "深圳特区报（深圳政府在线）",
+      "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12866204.html"
+    },
+    {
+      "id": "l20-start",
+      "title": "深圳首列全自动运行无人驾驶地铁列车来了",
+      "publisher": "深圳特区报（深圳新闻网）",
+      "url": "https://www.sznews.com/news/content/2021-04/29/content_24177930_0.htm"
+    },
+    {
+      "id": "phase4",
+      "title": "2017 年社会责任报告 · 深圳轨道交通四期工程正式开工",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/public/cms/public/upload/infor/attach/2018-08-24/1535073016329.pdf#page=9",
+      "locator": "PDF 第 9 页"
+    },
+    {
+      "id": "phase4-adjust",
+      "title": "2020 年公司大事记 · 四期调整线路开工和项目签约",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/szmc_m/jituangaikuang/touzizheguanxi/gongsidashijian/202102/104176.html"
+    },
+    {
+      "id": "open-aug-2020",
+      "title": "深圳地铁 6 号和 10 号线今天开门迎客",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/szmc_m/home/xinweenzhongxin/gonggaoxinwen/202008/83256.html"
+    },
+    {
+      "id": "open-oct-2020",
+      "title": "四线齐发，串联起多个口岸",
+      "publisher": "深圳市人民政府口岸办公室",
+      "url": "https://ka.sz.gov.cn/xxgk/ghjh/zxgh/content/post_8239232.html"
+    },
+    {
+      "id": "open-2022",
+      "title": "2022 年社会责任报告 · 三大综合交通枢纽投用",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/SMARTC/upload/file/20231008/1696757491901063830.pdf#page=12",
+      "locator": "PDF 第 12 页"
+    },
+    {
+      "id": "open-2024",
+      "title": "深圳 5 条地铁新线集中通车",
+      "publisher": "宝安区（深圳政府在线）",
+      "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_11930882.html"
+    },
+    {
+      "id": "open-sep-2025",
+      "title": "深圳地铁两条新线今日开通",
+      "publisher": "深圳市交通运输局",
+      "url": "https://jtys.sz.gov.cn/gkmlpt/content/12/12415/post_12415873.html?jump=true"
+    },
+    {
+      "id": "open-dec-2025",
+      "title": "深圳实现区区通地铁",
+      "publisher": "深圳市交通运输局",
+      "url": "https://jtys.sz.gov.cn/gkmlpt/content/12/12576/post_12576017.html"
+    },
+    {
+      "id": "through-2025",
+      "title": "深圳 4 条地铁新线（段）集中通车",
+      "publisher": "深圳特区报（深圳政府在线）",
+      "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12575071.html"
+    },
+    {
+      "id": "tram-company",
+      "title": "有轨电车 · 深圳市现代有轨电车有限公司简介",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/szmc_m/shentieyunying/youguidianche/gongsigaikuang1/"
+    },
+    {
+      "id": "tram-start",
+      "title": "关于《深圳市有轨电车车辆备案管理暂行规定》的政策解读",
+      "publisher": "深圳市公安局交通警察局",
+      "url": "https://www.sz.gov.cn/zfgb/zcjd/content/post_4976786.html"
+    },
+    {
+      "id": "tram-open",
+      "title": "2017 年社会责任报告 · 龙华现代有轨电车项目",
+      "publisher": "深圳市地铁集团有限公司",
+      "url": "https://www.szmc.net/public/cms/public/upload/infor/attach/2018-08-24/1535073016329.pdf#page=19",
+      "locator": "PDF 第 19 页"
+    },
+    {
+      "id": "sky-company",
+      "title": "深圳市东部城市轨道交通投资建设有限公司",
+      "publisher": "深圳市坪山区人民政府",
+      "url": "https://www.szpsq.gov.cn/zwgk/zdlyxxgk/ggqsydw/gyqyxxgk/content/post_12597389.html"
+    },
+    {
+      "id": "sky-progress",
+      "title": "轨道交通专项债券存续期信息公开 · 云巴 1 号线项目建设进度",
+      "publisher": "深圳东部云轨投资建设有限公司",
+      "url": "https://www.szpsq.gov.cn/attachment/0/998/998152/8909977.pdf#page=2",
+      "locator": "PDF 第 2 页"
+    },
+    {
+      "id": "sky-open",
+      "title": "投资者关系活动记录表 2023-10 · 坪山云巴 1 号线一期工程",
+      "publisher": "比亚迪股份有限公司",
+      "url": "https://static.cninfo.com.cn/finalpage/2023-04-12/1216393461.PDF#page=2",
+      "locator": "PDF 第 2 页"
     }
   ],
   "lines": [
@@ -70,7 +410,11 @@
           "to": "sz-世界之窗",
           "opened": "2004-12-28",
           "newStations": 15,
-          "sources": ["szgov-story-2022", "szmc-bond-2023"]
+          "sources": [
+            "szgov-story-2022",
+            "szmc-bond-2023",
+            "anniversary"
+          ]
         },
         {
           "id": "line-1@2009",
@@ -78,7 +422,10 @@
           "to": "sz-深大",
           "opened": "2009-09-28",
           "newStations": 3,
-          "sources": ["nddaily-2009-09-29", "szmc-bond-2023"]
+          "sources": [
+            "nddaily-2009-09-29",
+            "szmc-bond-2023"
+          ]
         },
         {
           "id": "line-1@2011",
@@ -86,8 +433,12 @@
           "to": "sz-机场东",
           "opened": "2011-06-15",
           "newStations": 12,
-          "sources": ["tqb-2011-06-15", "sznews-2011-06-14"],
-          "note": "债券募集说明书记为 6 月 28 日，此处从开通当日报道。"
+          "sources": [
+            "tqb-2011-06-15",
+            "sznews-2011-06-14",
+            "szmc-bond-2023"
+          ],
+          "note": "2023 年募集说明书记为 6 月 28 日，首次载客日采用开通当日的报道。"
         }
       ],
       "phases": [
@@ -99,36 +450,59 @@
               "kind": "筹建",
               "date": "1992-07",
               "text": "深圳市开始筹建地铁。",
-              "sources": ["szgov-story-2022"]
+              "sources": [
+                "szgov-story-2022"
+              ]
             },
             {
               "kind": "立项",
               "date": "1998-05",
               "text": "国务院、国家计委批复一期工程项目建议书。1 号线原定罗湖至香蜜湖，长 10.682 公里。",
-              "sources": ["szgov-story-2022"]
+              "sources": [
+                "szgov-story-2022"
+              ]
+            },
+            {
+              "date": "1999",
+              "kind": "开工",
+              "text": "深圳地铁一期工程于 4 月获批，当年开工。",
+              "sources": [
+                "first-approval",
+                "first-works"
+              ]
             },
             {
               "kind": "调整",
               "date": "2000-05",
               "text": "市政府同意西延至会展中心站（今侨城东），增设车公庙、竹子林、会展中心 3 站。",
-              "sources": ["szgov-story-2022"]
+              "sources": [
+                "szgov-story-2022"
+              ]
+            },
+            {
+              "date": "2001-03",
+              "kind": "全线开工",
+              "text": "包括 1 号线东段和 4 号线南段在内的一期工程全线开工。",
+              "sources": [
+                "phase1-full"
+              ]
             },
             {
               "kind": "调整",
               "date": "2002-05",
               "text": "国家计委同意自侨城东西延至世界之窗，增设 2 站。",
-              "sources": ["szgov-story-2022"]
-            },
-            {
-              "kind": "开工",
-              "date": null,
-              "text": "一期工程各标段的开工日期待考。"
+              "sources": [
+                "szgov-story-2022"
+              ]
             },
             {
               "kind": "通车",
               "date": "2004-12-28",
               "text": "罗湖—世界之窗 15 站开通试运营。4 号线首段同日通车。",
-              "sources": ["szgov-story-2022", "szmc-bond-2023"]
+              "sources": [
+                "szgov-story-2022",
+                "szmc-bond-2023"
+              ]
             }
           ]
         },
@@ -137,52 +511,1851 @@
           "extent": "世界之窗—机场东",
           "milestones": [
             {
-              "kind": "立项",
-              "date": null,
-              "text": "属深圳轨道交通二期工程的 5 条线路之一，批复时间未查到。",
-              "sources": ["tqb-2011-05-08"]
-            },
-            {
               "kind": "开工",
               "date": "2005-03",
               "text": "试验段（世界之窗—深大）土建开工。",
-              "sources": ["szmc-plan-2008"]
+              "sources": [
+                "szmc-plan-2008"
+              ]
             },
             {
               "kind": "开工",
               "date": "2007-03-30",
               "text": "西乡以东段土建开工。",
-              "sources": ["szmc-plan-2008"]
-            },
-            {
-              "kind": "开工",
-              "date": null,
-              "text": "机场段（西乡—机场东）的实际开工日未查到，2008 年 4 月的进度计划把它排在当年 8 月。",
-              "sources": ["szmc-plan-2008"]
+              "sources": [
+                "szmc-plan-2008"
+              ]
             },
             {
               "kind": "通车",
               "date": "2009-09-28",
               "text": "白石洲、高新园、深大 3 站开通，正线 3.39 公里。",
-              "sources": ["nddaily-2009-09-29", "szmc-bond-2023"]
+              "sources": [
+                "nddaily-2009-09-29",
+                "szmc-bond-2023"
+              ]
+            },
+            {
+              "date": "2011-05-07",
+              "kind": "试乘",
+              "text": "300 多名市民从深大站试乘开往机场东方向的列车。",
+              "sources": [
+                "tqb-2011-05-08"
+              ]
             },
             {
               "kind": "通车",
               "date": "2011-06-15",
               "text": "深大—机场东 12 站开通试运营，30 站全线贯通，全长 40.979 公里。",
-              "sources": ["tqb-2011-06-15", "sznews-2011-06-14"],
-              "note": "债券募集说明书记为 2011 年 6 月 28 日。"
+              "sources": [
+                "tqb-2011-06-15",
+                "sznews-2011-06-14",
+                "szmc-bond-2023"
+              ],
+              "note": "2023 年募集说明书记为 6 月 28 日，首次载客日采用开通当日的报道。"
+            }
+          ]
+        }
+      ],
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "l13-ops"
+        ]
+      }
+    },
+    {
+      "lineId": "line-2",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-2@2010",
+          "opened": "2010-12-28",
+          "from": "sz-赤湾",
+          "to": "sz-世界之窗",
+          "newStations": 12,
+          "sources": [
+            "szmc-2025"
+          ]
+        },
+        {
+          "id": "line-2@2011",
+          "opened": "2011-06-28",
+          "from": "sz-世界之窗",
+          "to": "sz-新秀",
+          "newStations": 17,
+          "sources": [
+            "szmc-2025"
+          ]
+        },
+        {
+          "id": "line-2@2020",
+          "opened": "2020-10-28",
+          "from": "sz-新秀",
+          "to": "sz-莲塘",
+          "newStations": 3,
+          "sources": [
+            "open-oct-2020",
+            "szmc-2026",
+            "through-2025"
+          ],
+          "note": "从莲塘继续向东，列车与 8 号线贯通运行。"
+        }
+      ],
+      "phases": [
+        {
+          "name": "首期",
+          "extent": "赤湾—世界之窗",
+          "milestones": [
+            {
+              "date": "2006-12-23",
+              "kind": "开工",
+              "text": "试验段开工典礼在世界之窗站工地举行。",
+              "sources": [
+                "l2-start"
+              ]
+            },
+            {
+              "date": "2010-12-28",
+              "kind": "通车",
+              "text": "赤湾至世界之窗段开通。",
+              "sources": [
+                "szmc-2025"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "东延",
+          "extent": "世界之窗—新秀",
+          "milestones": [
+            {
+              "date": "2008-03",
+              "kind": "开工",
+              "text": "世界之窗至新秀的东延段开工。",
+              "sources": [
+                "l2-east"
+              ]
+            },
+            {
+              "date": "2011-06-28",
+              "kind": "通车",
+              "text": "世界之窗至新秀段开通，本线新增 17 站。",
+              "sources": [
+                "szmc-2025"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "三期",
+          "extent": "新秀—莲塘",
+          "milestones": [
+            {
+              "date": "2015-12-28",
+              "kind": "开工",
+              "text": "新秀至莲塘的东延工程开工。",
+              "sources": [
+                "works-2018"
+              ]
+            },
+            {
+              "date": "2020-10-28",
+              "kind": "通车",
+              "text": "新秀至莲塘段开通，本线新增 3 站。",
+              "sources": [
+                "open-oct-2020",
+                "szmc-2026",
+                "through-2025"
+              ],
+              "note": "从莲塘继续向东，列车与 8 号线贯通运行。"
             }
           ]
         }
       ]
-    }
-  ],
-  "yearNotes": [
+    },
     {
-      "year": 2004,
-      "text": "4 号线首段也在这一天开通，资料待补。",
-      "sources": ["szgov-story-2022"]
+      "lineId": "line-3",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026"
+        ],
+        "note": "深圳市地铁三号线投资有限公司的运营业务由深铁运营代管。"
+      },
+      "sections": [
+        {
+          "id": "line-3@2010",
+          "opened": "2010-12-28",
+          "from": "sz-双龙",
+          "to": "sz-草埔",
+          "newStations": 16,
+          "sources": [
+            "szmc-2025"
+          ]
+        },
+        {
+          "id": "line-3@2011",
+          "opened": "2011-06-28",
+          "from": "sz-草埔",
+          "to": "sz-益田",
+          "newStations": 14,
+          "sources": [
+            "szmc-2025"
+          ]
+        },
+        {
+          "id": "line-3@2020",
+          "opened": "2020-10-28",
+          "from": "sz-益田",
+          "to": "sz-福保",
+          "newStations": 1,
+          "sources": [
+            "open-oct-2020",
+            "szmc-2026"
+          ]
+        },
+        {
+          "id": "line-3@2024",
+          "opened": "2024-12-28",
+          "from": "sz-双龙",
+          "to": "sz-坪地六联",
+          "newStations": 7,
+          "sources": [
+            "open-2024",
+            "szmc-2026"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "首通段",
+          "extent": "双龙—草埔",
+          "milestones": [
+            {
+              "date": "2005-12-26",
+              "kind": "开工仪式",
+              "text": "3 号线与深惠路改扩建工程在横岗车辆段举行开工仪式。",
+              "sources": [
+                "l3-ceremony"
+              ]
+            },
+            {
+              "date": "2010-12-28",
+              "kind": "通车",
+              "text": "双龙至草埔段开通。",
+              "sources": [
+                "szmc-2025"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "西延",
+          "extent": "草埔—益田",
+          "milestones": [
+            {
+              "date": "2011-06-28",
+              "kind": "通车",
+              "text": "草埔至益田段开通，本线新增 14 站。",
+              "sources": [
+                "szmc-2025"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "南延",
+          "extent": "益田—福保",
+          "milestones": [
+            {
+              "date": "2015-12-28",
+              "kind": "开工",
+              "text": "益田至福保的南延工程开工。",
+              "sources": [
+                "works-2018"
+              ]
+            },
+            {
+              "date": "2020-10-28",
+              "kind": "通车",
+              "text": "益田至福保段开通，本线新增 1 站。",
+              "sources": [
+                "open-oct-2020",
+                "szmc-2026"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "四期",
+          "extent": "双龙—坪地六联",
+          "milestones": [
+            {
+              "date": "2020-08-18",
+              "kind": "开工",
+              "text": "双龙至坪地六联的东延工程开工。",
+              "sources": [
+                "open-aug-2020"
+              ]
+            },
+            {
+              "date": "2024-12-28",
+              "kind": "通车",
+              "text": "双龙至坪地六联段开通，本线新增 7 站。",
+              "sources": [
+                "open-2024",
+                "szmc-2026"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-4",
+      "operator": {
+        "name": "港铁轨道交通（深圳）有限公司",
+        "sources": [
+          "l4-mtr",
+          "l4-review"
+        ],
+        "note": "一期由市政府持有，港铁（深圳）于 2010 年 7 月接管运营。"
+      },
+      "sections": [
+        {
+          "id": "line-4@2004",
+          "opened": "2004-12-28",
+          "from": "sz-福民",
+          "to": "sz-少年宫",
+          "newStations": 4,
+          "sources": [
+            "anniversary",
+            "l4-concession"
+          ]
+        },
+        {
+          "id": "line-4@2007",
+          "opened": "2007-06-20",
+          "from": "sz-福民",
+          "to": "sz-福田口岸-4",
+          "newStations": 1,
+          "sources": [
+            "l4-concession",
+            "l4-trial",
+            "l4-renamed"
+          ],
+          "note": "皇岗站（今福田口岸站）开始载客试运行。",
+          "serviceLabel": "载客试运行"
+        },
+        {
+          "id": "line-4@2011",
+          "opened": "2011-06-16",
+          "from": "sz-少年宫",
+          "to": "sz-清湖",
+          "newStations": 10,
+          "sources": [
+            "anniversary",
+            "l4-concession"
+          ]
+        },
+        {
+          "id": "line-4@2020",
+          "opened": "2020-10-28",
+          "from": "sz-清湖",
+          "to": "sz-牛湖",
+          "newStations": 8,
+          "sources": [
+            "open-oct-2020",
+            "l4-mtr",
+            "l4-review"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "福民—少年宫、福民—福田口岸",
+          "milestones": [
+            {
+              "date": "1998-12",
+              "kind": "先行工程",
+              "text": "市民中心站围护结构工程先行动工。",
+              "sources": [
+                "first-approval"
+              ]
+            },
+            {
+              "date": "1999-04",
+              "kind": "获批",
+              "text": "首期工程获批开工，范围从皇岗至少年宫。",
+              "sources": [
+                "first-approval",
+                "l4-concession"
+              ]
+            },
+            {
+              "date": "2001-03",
+              "kind": "全线开工",
+              "text": "包括 1 号线东段和 4 号线南段在内的一期工程全线开工。",
+              "sources": [
+                "phase1-full"
+              ]
+            },
+            {
+              "date": "2004-12-28",
+              "kind": "通车",
+              "text": "福民至少年宫段开通。",
+              "sources": [
+                "anniversary",
+                "l4-concession"
+              ]
+            },
+            {
+              "date": "2007-06-20",
+              "kind": "通车",
+              "text": "福民至皇岗段开始载客试运行，本线新增 1 站。",
+              "sources": [
+                "l4-concession",
+                "l4-trial",
+                "l4-renamed"
+              ]
+            },
+            {
+              "date": "2007-06-28",
+              "kind": "正式开通",
+              "text": "皇岗站结束试运行，正式开通。",
+              "sources": [
+                "l4-formal"
+              ]
+            },
+            {
+              "date": "2008-08-15",
+              "kind": "更名",
+              "text": "皇岗站更名为福田口岸站。",
+              "formerName": {
+                "stationId": "sz-福田口岸-4",
+                "name": "皇岗"
+              },
+              "sources": [
+                "l4-renamed"
+              ]
+            },
+            {
+              "date": "2010-07",
+              "kind": "交接",
+              "text": "港铁（深圳）接管一期运营。",
+              "sources": [
+                "l4-review"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "二期",
+          "extent": "少年宫—清湖",
+          "milestones": [
+            {
+              "date": "2005",
+              "kind": "获批",
+              "text": "少年宫至清湖段建设规划获批。",
+              "sources": [
+                "l4-concession"
+              ]
+            },
+            {
+              "date": "2005-11-04",
+              "kind": "开工",
+              "text": "二期试验段在上梅林开工。",
+              "sources": [
+                "l4-test"
+              ]
+            },
+            {
+              "date": "2009-03",
+              "kind": "签约",
+              "text": "4 号线特许经营协议签署。",
+              "sources": [
+                "l4-concession",
+                "l4-sign"
+              ]
+            },
+            {
+              "date": "2011-06-16",
+              "kind": "通车",
+              "text": "少年宫至清湖段开通，本线新增 10 站。",
+              "sources": [
+                "anniversary",
+                "l4-concession"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "三期",
+          "extent": "清湖—牛湖",
+          "milestones": [
+            {
+              "date": "2016-09-07",
+              "kind": "开工",
+              "text": "清湖至牛湖的北延段主体工程开工。",
+              "sources": [
+                "l4-north"
+              ]
+            },
+            {
+              "date": "2017-10-16",
+              "kind": "掘进",
+              "text": "首台盾构机从观澜停车场出入线始发。",
+              "sources": [
+                "l4-north"
+              ]
+            },
+            {
+              "date": "2019-07-10",
+              "kind": "贯通",
+              "text": "北延段隧道全部贯通。",
+              "sources": [
+                "l4-north"
+              ]
+            },
+            {
+              "date": "2020-10-28",
+              "kind": "通车",
+              "text": "清湖至牛湖段开通，本线新增 8 站。",
+              "sources": [
+                "open-oct-2020",
+                "l4-mtr",
+                "l4-review"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-5",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-5@2011",
+          "opened": "2011-06-22",
+          "from": "sz-前海湾",
+          "to": "sz-黄贝岭",
+          "newStations": 27,
+          "sources": [
+            "l5-first",
+            "szmc-2026",
+            "szmc-bond-2023"
+          ],
+          "note": "2023 年募集说明书记为 6 月 28 日，首次载客日采用深铁的试运营公告。"
+        },
+        {
+          "id": "line-5@2019",
+          "opened": "2019-09-28",
+          "from": "sz-前海湾",
+          "to": "sz-赤湾",
+          "newStations": 7,
+          "sources": [
+            "szmc-2025"
+          ]
+        },
+        {
+          "id": "line-5@2025",
+          "opened": "2025-12-28",
+          "from": "sz-黄贝岭",
+          "to": "sz-大剧院",
+          "newStations": 3,
+          "sources": [
+            "open-dec-2025",
+            "szmc-2026"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "首期",
+          "extent": "前海湾—黄贝岭",
+          "milestones": [
+            {
+              "date": "2007-12-21",
+              "kind": "开工",
+              "text": "宝安区宝华路施工现场举行开工仪式。",
+              "sources": [
+                "l5-start"
+              ]
+            },
+            {
+              "date": "2011-06-22",
+              "kind": "通车",
+              "text": "前海湾至黄贝岭段开通。",
+              "sources": [
+                "l5-first",
+                "szmc-2026",
+                "szmc-bond-2023"
+              ],
+              "note": "2023 年募集说明书记为 6 月 28 日，首次载客日采用深铁的试运营公告。"
+            }
+          ]
+        },
+        {
+          "name": "南延",
+          "extent": "前海湾—赤湾",
+          "milestones": [
+            {
+              "date": "2018-09-28",
+              "kind": "铺轨",
+              "text": "前海湾至赤湾的南延段开始铺轨。",
+              "sources": [
+                "works-2018"
+              ]
+            },
+            {
+              "date": "2019-09-28",
+              "kind": "通车",
+              "text": "前海湾至赤湾段开通，本线新增 7 站。",
+              "sources": [
+                "szmc-2025"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "西延",
+          "extent": "黄贝岭—大剧院",
+          "milestones": [
+            {
+              "date": "2019-08-13",
+              "kind": "开工",
+              "text": "5 号线西延段和 8 号线二期同时开工。",
+              "sources": [
+                "l5-west"
+              ]
+            },
+            {
+              "date": "2025-12-28",
+              "kind": "通车",
+              "text": "黄贝岭至大剧院段开通，本线新增 3 站。",
+              "sources": [
+                "open-dec-2025",
+                "szmc-2026"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-6",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-6@2020",
+          "opened": "2020-08-18",
+          "from": "sz-科学馆",
+          "to": "sz-松岗",
+          "newStations": 27,
+          "sources": [
+            "open-aug-2020",
+            "szmc-2025"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一、二期",
+          "extent": "科学馆—松岗",
+          "milestones": [
+            {
+              "date": "2014-12-30",
+              "kind": "开工",
+              "text": "6 号线、10 号线同日开工。",
+              "sources": [
+                "l6-10"
+              ]
+            },
+            {
+              "date": "2015-08-25",
+              "kind": "主体工程",
+              "text": "大浪至石岩区间的桥梁桩基础动工。",
+              "sources": [
+                "l6-piles"
+              ]
+            },
+            {
+              "date": "2016-12-22",
+              "kind": "主体工程",
+              "text": "二期南延段主体工程进场开工。",
+              "sources": [
+                "works-2018"
+              ]
+            },
+            {
+              "date": "2020-08-18",
+              "kind": "通车",
+              "text": "科学馆至松岗段开通。",
+              "sources": [
+                "open-aug-2020",
+                "szmc-2025"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-6-branch",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-6-branch@2022",
+          "opened": "2022-11-28",
+          "from": "sz-光明",
+          "to": "sz-深理工",
+          "newStations": 4,
+          "sources": [
+            "szmc-2026"
+          ]
+        },
+        {
+          "id": "line-6-branch@2025",
+          "opened": "2025-09-28",
+          "from": "sz-光明",
+          "to": "sz-光明城",
+          "newStations": 3,
+          "sources": [
+            "open-sep-2025",
+            "szmc-2026"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "光明—深理工",
+          "milestones": [
+            {
+              "date": "2018-01-10",
+              "kind": "开工",
+              "text": "四期工程在四联站举行开工典礼，本线是同批开工的五条线路之一。",
+              "sources": [
+                "phase4"
+              ]
+            },
+            {
+              "date": "2022-11-28",
+              "kind": "通车",
+              "text": "光明至深理工段开通。",
+              "sources": [
+                "szmc-2026"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "二期",
+          "extent": "光明—光明城",
+          "milestones": [
+            {
+              "date": "2020-12-29",
+              "kind": "开工",
+              "text": "二期列入轨道四期调整第二批开工线路。",
+              "sources": [
+                "phase4-adjust"
+              ]
+            },
+            {
+              "date": "2025-09-28",
+              "kind": "通车",
+              "text": "光明至光明城段开通，本线新增 3 站。",
+              "sources": [
+                "open-sep-2025",
+                "szmc-2026"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-7",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-7@2016",
+          "opened": "2016-10-28",
+          "from": "sz-西丽湖",
+          "to": "sz-太安",
+          "newStations": 27,
+          "sources": [
+            "szmc-2025"
+          ]
+        },
+        {
+          "id": "line-7@2024",
+          "opened": "2024-12-28",
+          "from": "sz-西丽湖",
+          "to": "sz-深大丽湖",
+          "newStations": 2,
+          "sources": [
+            "open-2024"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "西丽湖—太安",
+          "milestones": [
+            {
+              "date": "2012-06",
+              "kind": "开工",
+              "text": "7 号线一期工程开工。",
+              "sources": [
+                "l7-build"
+              ]
+            },
+            {
+              "date": "2016-10-28",
+              "kind": "通车",
+              "text": "西丽湖至太安段开通。",
+              "sources": [
+                "szmc-2025"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "二期",
+          "extent": "西丽湖—深大丽湖",
+          "milestones": [
+            {
+              "date": "2020-12-29",
+              "kind": "开工",
+              "text": "二期列入轨道四期调整第二批开工线路。",
+              "sources": [
+                "phase4-adjust"
+              ]
+            },
+            {
+              "date": "2024-12-28",
+              "kind": "通车",
+              "text": "西丽湖至深大丽湖段开通，本线新增 2 站。",
+              "sources": [
+                "open-2024"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-8",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-8@2020",
+          "opened": "2020-10-28",
+          "from": "sz-莲塘",
+          "to": "sz-盐田路",
+          "newStations": 6,
+          "sources": [
+            "szmc-2026",
+            "open-oct-2020",
+            "through-2025"
+          ],
+          "note": "与 2 号线贯通运营。莲塘计入 2 号线，8 号线从梧桐山南起计站。"
+        },
+        {
+          "id": "line-8@2023",
+          "opened": "2023-12-27",
+          "from": "sz-盐田路",
+          "to": "sz-小梅沙",
+          "newStations": 4,
+          "sources": [
+            "szmc-2026"
+          ]
+        },
+        {
+          "id": "line-8@2025",
+          "opened": "2025-12-28",
+          "from": "sz-小梅沙",
+          "to": "sz-溪涌",
+          "newStations": 1,
+          "sources": [
+            "open-dec-2025",
+            "through-2025"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "莲塘—盐田路",
+          "milestones": [
+            {
+              "date": "2015-12-28",
+              "kind": "开工",
+              "text": "8 号线开工建设。",
+              "sources": [
+                "l8-start",
+                "works-2018"
+              ]
+            },
+            {
+              "date": "2016-06-16",
+              "kind": "主体工程",
+              "text": "一期主体结构工程开工。",
+              "sources": [
+                "l8-start"
+              ]
+            },
+            {
+              "date": "2019-08-12",
+              "kind": "贯通",
+              "text": "一期隧道全部贯通。",
+              "sources": [
+                "l8-start"
+              ]
+            },
+            {
+              "date": "2020-10-28",
+              "kind": "通车",
+              "text": "莲塘至盐田路段开通。",
+              "sources": [
+                "szmc-2026",
+                "open-oct-2020",
+                "through-2025"
+              ],
+              "note": "与 2 号线贯通运营。莲塘计入 2 号线，8 号线从梧桐山南起计站。"
+            }
+          ]
+        },
+        {
+          "name": "二期",
+          "extent": "盐田路—小梅沙",
+          "milestones": [
+            {
+              "date": "2019-08-13",
+              "kind": "开工",
+              "text": "盐田路以东的二期工程开工。",
+              "sources": [
+                "l8-start",
+                "l5-west"
+              ]
+            },
+            {
+              "date": "2023-12-27",
+              "kind": "通车",
+              "text": "盐田路至小梅沙段开通，本线新增 4 站。",
+              "sources": [
+                "szmc-2026"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "三期",
+          "extent": "小梅沙—溪涌",
+          "milestones": [
+            {
+              "date": "2025-12-28",
+              "kind": "通车",
+              "text": "小梅沙至溪涌段开通，本线新增 1 站。",
+              "sources": [
+                "open-dec-2025",
+                "through-2025"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-9",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-9@2016",
+          "opened": "2016-10-28",
+          "from": "sz-红树湾南",
+          "to": "sz-文锦",
+          "newStations": 22,
+          "sources": [
+            "szmc-2025"
+          ]
+        },
+        {
+          "id": "line-9@2019",
+          "opened": "2019-12-08",
+          "from": "sz-红树湾南",
+          "to": "sz-前湾",
+          "newStations": 10,
+          "sources": [
+            "szmc-2025"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "红树湾南—文锦",
+          "milestones": [
+            {
+              "date": "2012-07",
+              "kind": "开工",
+              "text": "9 号线一期工程开工。",
+              "sources": [
+                "l9-start",
+                "l7-9"
+              ]
+            },
+            {
+              "date": "2013-10-12",
+              "kind": "掘进",
+              "text": "9 号线首台盾构机“八局三号”始发。",
+              "sources": [
+                "l9-machine"
+              ]
+            },
+            {
+              "date": "2016-10-28",
+              "kind": "通车",
+              "text": "红树湾南至文锦段开通。",
+              "sources": [
+                "szmc-2025"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "二期",
+          "extent": "红树湾南—前湾",
+          "milestones": [
+            {
+              "date": "2015-04-30",
+              "kind": "开工",
+              "text": "西延段的振海路站、临海路站两个工点开工，站名沿用当时的工程名。",
+              "sources": [
+                "works-2018"
+              ]
+            },
+            {
+              "date": "2015-12-08",
+              "kind": "施工",
+              "text": "西延段其余车站进场围挡施工。验收报告将 2015 年 12 月记为项目开工时间。",
+              "sources": [
+                "works-2018",
+                "l9-west"
+              ]
+            },
+            {
+              "date": "2019-12-08",
+              "kind": "通车",
+              "text": "红树湾南至前湾段开通，本线新增 10 站。",
+              "sources": [
+                "szmc-2025"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-10",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-10@2020",
+          "opened": "2020-08-18",
+          "from": "sz-福田口岸-10",
+          "to": "sz-双拥街",
+          "newStations": 23,
+          "sources": [
+            "open-aug-2020"
+          ],
+          "note": "开通时，岗厦北站暂不办理 10 号线客运。",
+          "deferredStationIds": [
+            "sz-岗厦北"
+          ]
+        },
+        {
+          "id": "line-10@2022",
+          "opened": "2022-10-28",
+          "from": "sz-岗厦北",
+          "to": "sz-岗厦北",
+          "newStations": 1,
+          "sources": [
+            "l10-later",
+            "open-2022",
+            "l10-hub"
+          ],
+          "note": "岗厦北枢纽启用后，2、10、11、14 号线可在此换乘。"
+        }
+      ],
+      "phases": [
+        {
+          "name": "首通段",
+          "extent": "福田口岸—双拥街",
+          "milestones": [
+            {
+              "date": "2014-12-30",
+              "kind": "开工",
+              "text": "6 号线、10 号线同日开工。",
+              "sources": [
+                "l6-10"
+              ]
+            },
+            {
+              "date": "2020-08-18",
+              "kind": "通车",
+              "text": "福田口岸至双拥街段开通。",
+              "sources": [
+                "open-aug-2020"
+              ],
+              "note": "开通时，岗厦北站暂不办理 10 号线客运。"
+            }
+          ]
+        },
+        {
+          "name": "枢纽启用",
+          "extent": "岗厦北",
+          "milestones": [
+            {
+              "date": "2022-10-28",
+              "kind": "通车",
+              "text": "岗厦北站开始办理本线客运。",
+              "sources": [
+                "l10-later",
+                "open-2022",
+                "l10-hub"
+              ],
+              "note": "岗厦北枢纽启用后，2、10、11、14 号线可在此换乘。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-11",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "szmc-2026-2",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-11@2016",
+          "opened": "2016-06-28",
+          "from": "sz-福田",
+          "to": "sz-碧头",
+          "newStations": 18,
+          "sources": [
+            "szmc-2025"
+          ]
+        },
+        {
+          "id": "line-11@2022",
+          "opened": "2022-10-28",
+          "from": "sz-福田",
+          "to": "sz-岗厦北",
+          "newStations": 1,
+          "sources": [
+            "szmc-2026",
+            "open-2022"
+          ]
+        },
+        {
+          "id": "line-11@2024",
+          "opened": "2024-12-28",
+          "from": "sz-岗厦北",
+          "to": "sz-华强南",
+          "newStations": 2,
+          "sources": [
+            "open-2024",
+            "szmc-2026"
+          ]
+        },
+        {
+          "id": "line-11@2025",
+          "opened": "2025-12-28",
+          "from": "sz-华强南",
+          "to": "sz-红岭南-11",
+          "newStations": 1,
+          "sources": [
+            "open-dec-2025",
+            "szmc-2026-2"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "福田—碧头",
+          "milestones": [
+            {
+              "date": "2012-04-19",
+              "kind": "开工",
+              "text": "11 号线开工仪式在前海举行。",
+              "sources": [
+                "l11-start"
+              ]
+            },
+            {
+              "date": "2016-06-28",
+              "kind": "通车",
+              "text": "福田至碧头段开通。",
+              "sources": [
+                "szmc-2025"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "二期首段",
+          "extent": "福田—岗厦北",
+          "milestones": [
+            {
+              "date": "2022-10-28",
+              "kind": "通车",
+              "text": "福田至岗厦北段开通，本线新增 1 站。",
+              "sources": [
+                "szmc-2026",
+                "open-2022"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "二期东延",
+          "extent": "岗厦北—华强南、华强南—红岭南",
+          "milestones": [
+            {
+              "date": "2020-08-18",
+              "kind": "开工",
+              "text": "岗厦北至红岭南的 11 号线二期工程开工。",
+              "sources": [
+                "open-aug-2020"
+              ]
+            },
+            {
+              "date": "2024-12-28",
+              "kind": "通车",
+              "text": "岗厦北至华强南段开通，本线新增 2 站。",
+              "sources": [
+                "open-2024",
+                "szmc-2026"
+              ]
+            },
+            {
+              "date": "2025-12-28",
+              "kind": "通车",
+              "text": "华强南至红岭南段开通，本线新增 1 站。",
+              "sources": [
+                "open-dec-2025",
+                "szmc-2026-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-12",
+      "operator": {
+        "name": "深圳市十二号线轨道交通有限公司",
+        "sources": [
+          "szmc-2026-2"
+        ],
+        "note": "一期采用政府和社会资本合作模式，二期采用委托运营模式。"
+      },
+      "sections": [
+        {
+          "id": "line-12@2022",
+          "opened": "2022-11-28",
+          "from": "sz-左炮台东",
+          "to": "sz-海上田园东",
+          "newStations": 33,
+          "sources": [
+            "szmc-2026-2"
+          ]
+        },
+        {
+          "id": "line-12@2024",
+          "opened": "2024-12-28",
+          "from": "sz-海上田园东",
+          "to": "sz-松岗",
+          "newStations": 6,
+          "sources": [
+            "szmc-2026-2",
+            "open-2024"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "左炮台东—海上田园东",
+          "milestones": [
+            {
+              "date": "2018-01-10",
+              "kind": "开工",
+              "text": "四期工程在四联站举行开工典礼，本线是同批开工的五条线路之一。",
+              "sources": [
+                "phase4"
+              ]
+            },
+            {
+              "date": "2020-10-30",
+              "kind": "签约",
+              "text": "12 号线和 13 号线项目同日签约。",
+              "sources": [
+                "phase4-adjust"
+              ]
+            },
+            {
+              "date": "2022-11-28",
+              "kind": "通车",
+              "text": "左炮台东至海上田园东段开通。",
+              "sources": [
+                "szmc-2026-2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "二期",
+          "extent": "海上田园东—松岗",
+          "milestones": [
+            {
+              "date": "2020-12-29",
+              "kind": "开工",
+              "text": "二期列入轨道四期调整第二批开工线路。",
+              "sources": [
+                "phase4-adjust"
+              ]
+            },
+            {
+              "date": "2024-12-28",
+              "kind": "通车",
+              "text": "海上田园东至松岗段开通，本线新增 6 站。",
+              "sources": [
+                "szmc-2026-2",
+                "open-2024"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-13",
+      "operator": {
+        "name": "港铁中铁电化轨道交通（深圳）有限公司",
+        "sources": [
+          "l13-ops",
+          "l13-through"
+        ],
+        "note": "一期由该公司运营。上屋至李松蓢的二期北延段由该公司与深圳市地铁集团有限公司合作运营。"
+      },
+      "sections": [
+        {
+          "id": "line-13@2024",
+          "opened": "2024-12-28",
+          "from": "sz-深圳湾口岸",
+          "to": "sz-高新中",
+          "newStations": 7,
+          "sources": [
+            "open-2024",
+            "l13-north"
+          ]
+        },
+        {
+          "id": "line-13@2025",
+          "opened": "2025-12-28",
+          "from": "sz-高新中",
+          "to": "sz-上屋",
+          "newStations": 8,
+          "sources": [
+            "open-dec-2025",
+            "l13-north"
+          ],
+          "note": "西丽高铁站配合枢纽建设，列车越站通过。",
+          "deferredStationIds": [
+            "sz-西丽高铁站"
+          ]
+        },
+        {
+          "id": "line-13@2026",
+          "opened": "2026-06-28",
+          "from": "sz-上屋",
+          "to": "sz-李松蓢",
+          "newStations": 11,
+          "sources": [
+            "l13-through"
+          ],
+          "note": "北延段与一期贯通运行。"
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期南段",
+          "extent": "深圳湾口岸—高新中",
+          "milestones": [
+            {
+              "date": "2018-01-10",
+              "kind": "开工",
+              "text": "四期工程在四联站举行开工典礼，本线是同批开工的五条线路之一。",
+              "sources": [
+                "phase4"
+              ]
+            },
+            {
+              "date": "2020-10-30",
+              "kind": "签约",
+              "text": "12 号线和 13 号线项目同日签约。",
+              "sources": [
+                "phase4-adjust"
+              ]
+            },
+            {
+              "date": "2024-12-28",
+              "kind": "通车",
+              "text": "深圳湾口岸至高新中段开通。",
+              "sources": [
+                "open-2024",
+                "l13-north"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "一期北段",
+          "extent": "高新中—上屋",
+          "milestones": [
+            {
+              "date": "2025-12-28",
+              "kind": "通车",
+              "text": "高新中至上屋段开通，本线新增 8 站。",
+              "sources": [
+                "open-dec-2025",
+                "l13-north"
+              ],
+              "note": "西丽高铁站配合枢纽建设，列车越站通过。"
+            }
+          ]
+        },
+        {
+          "name": "二期北延",
+          "extent": "上屋—李松蓢",
+          "milestones": [
+            {
+              "date": "2020-08-18",
+              "kind": "开工",
+              "text": "二期北延工程开工。",
+              "sources": [
+                "open-aug-2020"
+              ]
+            },
+            {
+              "date": "2026-06-28",
+              "kind": "通车",
+              "text": "上屋至李松蓢段开通，本线新增 11 站。",
+              "sources": [
+                "l13-through"
+              ],
+              "note": "北延段与一期贯通运行。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-14",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "szmc-2026-2",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-14@2022",
+          "opened": "2022-10-28",
+          "from": "sz-岗厦北",
+          "to": "sz-沙田",
+          "newStations": 18,
+          "sources": [
+            "szmc-2026-2",
+            "open-2022"
+          ],
+          "note": "岗厦北、黄木岗、大运三个综合交通枢纽同日启用。"
+        }
+      ],
+      "phases": [
+        {
+          "name": "首通段",
+          "extent": "岗厦北—沙田",
+          "milestones": [
+            {
+              "date": "2018-01-10",
+              "kind": "开工",
+              "text": "四期工程在四联站举行开工典礼，本线是同批开工的五条线路之一。",
+              "sources": [
+                "phase4"
+              ]
+            },
+            {
+              "date": "2022-10-28",
+              "kind": "通车",
+              "text": "岗厦北至沙田段开通。",
+              "sources": [
+                "szmc-2026-2",
+                "open-2022"
+              ],
+              "note": "岗厦北、黄木岗、大运三个综合交通枢纽同日启用。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-16",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "szmc-2026-2",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-16@2022",
+          "opened": "2022-12-28",
+          "from": "sz-大运",
+          "to": "sz-田心",
+          "newStations": 24,
+          "sources": [
+            "szmc-2026-2"
+          ]
+        },
+        {
+          "id": "line-16@2025",
+          "opened": "2025-09-28",
+          "from": "sz-大运",
+          "to": "sz-园山西坑",
+          "newStations": 8,
+          "sources": [
+            "open-sep-2025",
+            "szmc-2026-2"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "大运—田心",
+          "milestones": [
+            {
+              "date": "2018-01-10",
+              "kind": "开工",
+              "text": "四期工程在四联站举行开工典礼，本线是同批开工的五条线路之一。",
+              "sources": [
+                "phase4"
+              ]
+            },
+            {
+              "date": "2022-12-28",
+              "kind": "通车",
+              "text": "大运至田心段开通。",
+              "sources": [
+                "szmc-2026-2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "二期",
+          "extent": "大运—园山西坑",
+          "milestones": [
+            {
+              "date": "2020-12-29",
+              "kind": "开工",
+              "text": "二期列入轨道四期调整第二批开工线路。",
+              "sources": [
+                "phase4-adjust"
+              ]
+            },
+            {
+              "date": "2025-09-28",
+              "kind": "通车",
+              "text": "大运至园山西坑段开通，本线新增 8 站。",
+              "sources": [
+                "open-sep-2025",
+                "szmc-2026-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "line-20",
+      "operator": {
+        "name": "深圳地铁运营集团有限公司",
+        "sources": [
+          "szmc-2026",
+          "szmc-2026-2",
+          "l13-ops"
+        ]
+      },
+      "sections": [
+        {
+          "id": "line-20@2021",
+          "opened": "2021-12-28",
+          "from": "sz-机场北",
+          "to": "sz-会展城",
+          "newStations": 5,
+          "sources": [
+            "szmc-2026-2"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "机场北—会展城",
+          "milestones": [
+            {
+              "date": "2016-09",
+              "kind": "开工",
+              "text": "一期工程动工，先行建设土建结构。",
+              "sources": [
+                "l20-start"
+              ]
+            },
+            {
+              "date": "2020-05-01",
+              "kind": "安装",
+              "text": "车站设备安装和装修启动。",
+              "sources": [
+                "l20-start"
+              ]
+            },
+            {
+              "date": "2020-08-18",
+              "kind": "建设批次",
+              "text": "一期列入轨道四期调整首批开工线路。",
+              "sources": [
+                "open-aug-2020"
+              ]
+            },
+            {
+              "date": "2021-12-28",
+              "kind": "通车",
+              "text": "机场北至会展城段开通。",
+              "sources": [
+                "szmc-2026-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "tram",
+      "operator": {
+        "name": "深圳市现代有轨电车有限公司",
+        "sources": [
+          "tram-company"
+        ],
+        "note": "负责龙华现代有轨电车示范线工程建设和特许经营管理。"
+      },
+      "sections": [
+        {
+          "id": "tram@2017",
+          "opened": "2017-10-28",
+          "from": "sz-清湖-tram",
+          "to": "sz-新澜",
+          "newStations": 15,
+          "sources": [
+            "tram-open",
+            "tram-company"
+          ]
+        },
+        {
+          "id": "tram@2017-branch",
+          "opened": "2017-10-28",
+          "from": "sz-大和",
+          "to": "sz-下围",
+          "newStations": 5,
+          "sources": [
+            "tram-open",
+            "tram-company"
+          ],
+          "note": "与主线同日开通，在大和分出。两段合计 20 站，大和只计一次。"
+        }
+      ],
+      "phases": [
+        {
+          "name": "示范线",
+          "extent": "清湖—新澜",
+          "milestones": [
+            {
+              "date": "2015-07",
+              "kind": "开工",
+              "text": "龙华现代有轨电车动工。",
+              "sources": [
+                "tram-start"
+              ]
+            },
+            {
+              "date": "2016-01-28",
+              "kind": "组建",
+              "text": "负责示范线建设和特许经营的项目公司成立。",
+              "sources": [
+                "tram-company"
+              ]
+            },
+            {
+              "date": "2017-10-28",
+              "kind": "通车",
+              "text": "清湖至新澜段开通。",
+              "sources": [
+                "tram-open",
+                "tram-company"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "下围支线",
+          "extent": "大和—下围",
+          "milestones": [
+            {
+              "date": "2017-10-28",
+              "kind": "通车",
+              "text": "大和至下围段开通，本线新增 5 站。",
+              "sources": [
+                "tram-open",
+                "tram-company"
+              ],
+              "note": "与主线同日开通，在大和分出。两段合计 20 站，大和只计一次。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lineId": "skyshuttle",
+      "operator": {
+        "name": "深圳市东部城市轨道交通投资建设有限公司",
+        "sources": [
+          "sky-company"
+        ],
+        "note": "坪山区属国有企业，负责坪山云巴 1 号线一期运营。"
+      },
+      "sections": [
+        {
+          "id": "skyshuttle@2022",
+          "opened": "2022-12-28",
+          "from": "sz-坪山高铁站",
+          "to": "sz-比亚迪北",
+          "newStations": 11,
+          "sources": [
+            "sky-open",
+            "sky-company"
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "一期",
+          "extent": "坪山高铁站—比亚迪北",
+          "milestones": [
+            {
+              "date": "2019",
+              "kind": "施工进度",
+              "text": "坪山区的年度总结记录，云巴 1 号线一期建设已全面铺开。",
+              "sources": [
+                "sky-2019"
+              ]
+            },
+            {
+              "date": "2020-12-31",
+              "kind": "施工进度",
+              "text": "燕子岭至比亚迪的一标段土建已完成 98%，坪山高铁站至燕子岭的二标段完成 55%。",
+              "sources": [
+                "sky-progress"
+              ]
+            },
+            {
+              "date": "2022-12-28",
+              "kind": "通车",
+              "text": "坪山高铁站至比亚迪北段开通。",
+              "sources": [
+                "sky-open",
+                "sky-company"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

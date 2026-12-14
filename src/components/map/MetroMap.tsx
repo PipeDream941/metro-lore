@@ -3,20 +3,23 @@
  * glides along the track. What is drawn is worked out in scene.ts and rendered by layers.tsx.
  */
 import { animate } from 'motion/react'
-import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { Camera, type View } from '../../lib/camera'
 import { bindGestures } from '../../lib/gestures'
 import { lineFacts, stationLines } from '../../lib/line'
+import { crossingStop } from '../../lib/crossing'
 import { tourPath, type NetworkModel } from '../../lib/model'
-import { boxesOverlap, emptyBox, growBox, unionBox, type Polyline } from '../../lib/path'
+import { boxesOverlap, emptyBox, growBox, unionBox, type Box, type Polyline } from '../../lib/path'
 import type { MapLayers } from '../../types/network'
 import { LineMark } from '../ui/LineChip'
 import { Crossing, Roads } from './Geography'
-import { Districts, Frames, Fx, Pins, Stops, Tracks } from './layers'
+import { roadAtlas } from './roads'
+import { Districts, Frames, Fx, Names, Pins, Stops, Tracks } from './layers'
 import { pickAt, type Hit, type Pointer } from './pick'
-import { buildOverview, buildScene, canvasMeasure, FOCUS_ZOOM, LOD_ENGLISH, LOD_LABELS } from './scene'
+import { detailAt, hasNames, isFine, namesAlong, namesAreFine, namesAround, SHOWN_FROM, type Tongue } from './redraw'
+import { buildOverview, buildScene, canvasMeasure, FOCUS_ZOOM, LOD_LABELS } from './scene'
 
-export type NavVia = 'map' | 'search' | 'tour' | 'link' | 'url'
+export type NavVia = 'map' | 'search' | 'tour' | 'link' | 'url' | 'platform'
 
 /** One navigation request; `n` makes repeated requests for the same station distinct. */
 export interface MapNav {
@@ -67,6 +70,8 @@ const FRAME_ZOOM = 1.7
 /** The pointer rests on a line this long before the rest of the network recedes, ms. */
 const DWELL = 120
 const GRACE = 80
+/** The camera has come to rest after this long without a move, ms. */
+const REST = 120
 
 const easeOutCubic = (t: number) => 1 - (1 - t) ** 3
 
@@ -99,10 +104,16 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   const { model, nav, line, peek, spot, occlusion, intro, reducedMotion, compact, layers } = props
   const { crossing, roads } = model.city.context ?? {}
   const containerRef = useRef<HTMLDivElement>(null)
-  const backgroundRef = useRef<SVGGElement>(null)
+  const surfaceRef = useRef<HTMLDivElement>(null)
+  const districtsRef = useRef<SVGGElement>(null)
+  const groundRef = useRef<SVGGElement>(null)
   const networkRef = useRef<SVGSVGElement>(null)
+  const namesRef = useRef<Record<Tongue, SVGSVGElement | null>>({ cn: null, en: null })
   const pinsRef = useRef<SVGGElement>(null)
+  // A new spotlight rebuilds the pins, but must not interrupt a fade already in progress.
+  const overviewFadeUntil = useRef(0)
   const fxRef = useRef<SVGGElement>(null)
+  const tourRef = useRef<SVGGElement>(null)
   const trainRef = useRef<SVGGElement>(null)
   const trailRef = useRef<SVGPathElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
@@ -113,12 +124,13 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   const scene = useMemo(() => buildScene(model, measure), [model, measure])
   const [band, setBand] = useState(0)
   const bandCache = useMemo(() => new Map<number, ReturnType<typeof buildOverview>>(), [scene, layers])
-  const overview = useMemo(() => {
-    if (!band) return []
+  /** The hub names as laid out for one band of zooms, worked out once. */
+  const hubNames = useCallback((band: number) => {
     let items = bandCache.get(band)
     if (!items) bandCache.set(band, (items = buildOverview(model, scene, LOD_LABELS / OV_STEP ** band, measure, layers)))
     return items
-  }, [model, scene, band, bandCache, measure, layers])
+  }, [model, scene, bandCache, measure, layers])
+  const overview = useMemo(() => (band ? hubNames(band) : []), [band, hubNames])
   const [playing, setPlaying] = useState(intro && !reducedMotion)
   /** The camera knows the size of the screen, so it can be pointed at things. */
   const [sized, setSized] = useState(false)
@@ -126,15 +138,19 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   const [overLine, setOverLine] = useState<string | null>(null)
   const [ripple, setRipple] = useState<{ id: string; n: number; color: string } | null>(null)
   const selectedId = nav?.id ?? null
+  const borderStop = crossingStop(crossing, selectedId)
   /** The station to single out: under the pointer, or pointed at in the line's page. */
   const hover = pointed ?? peek
+  /** The lines drawn over the rest, kept until their spotlight has faded. */
+  const highlight = useLast(spot?.lines)
 
   // Latest props for long-lived listeners.
   const live = useRef({ props, selectedId, pointed, hover, overview, userMoved: false })
   Object.assign(live.current, { props, selectedId, pointed, hover, overview })
 
   const padding = () => (live.current.props.compact ? { top: 88, right: 18, bottom: 96, left: 18 } : { top: 104, right: 56, bottom: 92, left: 56 })
-  const districtBounds = layers.districts ? model.city.districtOverlay?.bounds : undefined
+  const districts = layers.districts ? model.city.districtOverlay : undefined
+  const atlas = useMemo(() => layers.roads && roads?.length ? roadAtlas(roads) : undefined, [layers.roads, roads])
 
   /** The view that shows a whole line in the open part of the screen. */
   const lineView = (lineId: string): View | null => {
@@ -160,7 +176,8 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
 
   useLayoutEffect(() => {
     const previous = cam.content
-    cam.content = districtBounds ? unionBox(scene.bounds, districtBounds) : scene.bounds
+    cam.content = districts?.bounds ? unionBox(scene.bounds, districts.bounds) : scene.bounds
+    if (atlas) cam.content = unionBox(cam.content, atlas.bounds)
     if (cam.width <= 2 || live.current.selectedId) return
     const pad = padding()
     const previousFit = cam.fitView(previous, pad, false)
@@ -170,7 +187,7 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
       moveDirectly(cam.fitView(cam.content, pad, false), 480)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cam, scene.bounds, districtBounds])
+  }, [cam, scene.bounds, districts, atlas])
 
   // ── Camera ↔ DOM ──
   /** Where the pointer meets the line it is over. */
@@ -195,59 +212,96 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   }
 
   useLayoutEffect(() => {
-    const background = backgroundRef.current!
+    const grounds = [districtsRef.current, groundRef.current].filter((g) => g !== null)
     const network = networkRef.current!
-    const fx = fxRef.current!
+    // What keeps to the map above the names and pins: the selection, and the marker on a tour.
+    const over = [fxRef.current!, tourRef.current!]
     const el = containerRef.current!
-    // Even offscreen SVG text participates in layer composition. Use the existing
-    // label boxes, never a DOM measurement inside a camera frame.
-    const labels = Array.from(network.querySelectorAll<SVGTextElement>('.lb'), (node) => ({
-      node,
-      box: scene.labelById.get(node.dataset.sid!)!.p.box,
-      hidden: node.style.visibility === 'hidden',
-    }))
-    /** Bring names in before they reach the edge and retire them a little farther out. */
-    const showNearbyNames = (v: View) => {
-      // The overscan is in screen pixels. Label boxes are in map coordinates.
-      const bounds = (pad: number) => ({
-        x0: (-v.x - pad) / v.k,
-        y0: (-v.y - pad) / v.k,
-        x1: (cam.width - v.x + pad) / v.k,
-        y1: (cam.height - v.y + pad) / v.k,
-      })
-      const enter = bounds(96)
-      const keep = bounds(192)
-      for (const label of labels) {
-        const hidden = !boxesOverlap(label.box, label.hidden ? enter : keep)
+    /** Transform a drawing as a single image. Changing its inner SVG coordinate system would lay
+     *  out hundreds of station names on every zoom frame. */
+    const carry = (svg: SVGSVGElement, v: View, redraw: boolean) => {
+      svg.style.transform = `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.k})`
+      // The hint keeps the browser from drawing again at each zoom, and so from ever going back
+      // to a coarser drawing. A frame without it, and everything is drawn at the zoom of now.
+      svg.style.willChange = redraw ? '' : 'transform'
+    }
+    // Names far off screen are left out of the drawing. Use the existing label boxes,
+    // never a DOM measurement inside a camera frame.
+    const sheets = (['cn', 'en'] as const).map((tongue) => {
+      const svg = namesRef.current[tongue]!
+      const labels = Array.from(svg.querySelectorAll<SVGTextElement>('.lb'), (node) => ({
+        node,
+        box: scene.labelById.get(node.dataset.sid!)!.p.box,
+        hidden: node.style.visibility === 'hidden',
+      }))
+      return { tongue, svg, labels, drawn: 0, names: emptyBox() }
+    })
+    const write = (sheet: (typeof sheets)[number], names: Box) => {
+      sheet.names = names
+      for (const label of sheet.labels) {
+        const hidden = !boxesOverlap(label.box, names)
         if (hidden === label.hidden) continue
         label.hidden = hidden
         label.node.style.visibility = hidden ? 'hidden' : ''
+      }
+    }
+    /** The zoom the lines and stops were last drawn at. */
+    let drawn = 0
+    let resting = 0
+    /** Move the drawings as pictures, making one again only where it no longer does, and at rest. */
+    const move = (v: View, rest = false) => {
+      window.clearTimeout(resting)
+      if (!rest) resting = window.setTimeout(() => move(cam.view, true), REST)
+      const redraw = !isFine(drawn, v.k, rest)
+      if (redraw) drawn = v.k
+      carry(network, v, redraw)
+      for (const sheet of sheets) {
+        const again = !namesAreFine(sheet.tongue, sheet.drawn, v.k, rest)
+        if (again) sheet.drawn = v.k
+        carry(sheet.svg, v, again)
+        // Those on their way out are left as they are.
+        if (v.k < SHOWN_FROM[sheet.tongue]) {
+          if (rest) sheet.drawn = 0
+        } else if (rest || (again && !cam.destination) || !hasNames(sheet.names, v, cam.width, cam.height)) {
+          write(sheet, namesAround(v, cam.width, cam.height, !rest))
+        }
+      }
+    }
+    /** The zoom a flight in or out of the overview has the hub names laid out for: that of its far
+     *  end from the start. Laid out for each zoom on the way, they come and go within a few frames. */
+    let layOut: number | undefined
+    cam.onFlight = () => {
+      const course = cam.course()
+      const end = cam.destination!.k
+      layOut = Math.max(cam.view.k, end) < LOD_LABELS ? undefined : end
+      for (const sheet of sheets) {
+        const names = namesAlong(sheet.tongue, course, cam.width, cam.height)
+        if (names.x0 < names.x1) write(sheet, names)
       }
     }
     let lod = -1
     let ks = ''
     let bandNow = 0
     const apply = (v: View) => {
-      // Transform the network as a single image. Changing its inner SVG coordinate
-      // system would lay out hundreds of station names on every zoom frame.
-      network.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.k})`
+      move(v)
       const transform = `translate(${v.x} ${v.y}) scale(${v.k})`
-      background.setAttribute('transform', transform)
-      fx.setAttribute('transform', transform)
+      for (const g of [...grounds, ...over]) g.setAttribute('transform', transform)
       const nextKs = (1 / v.k).toFixed(4)
       if (nextKs !== ks) {
         ks = nextKs
-        background.style.setProperty('--ks', ks)
+        for (const ground of grounds) ground.style.setProperty('--ks', ks)
         const detail = v.k < 0.27 ? 'small' : v.k < 0.52 ? 'medium' : 'large'
         if (el.dataset.detail !== detail) el.dataset.detail = detail
       }
-      const next = v.k < LOD_LABELS ? 0 : v.k < LOD_ENGLISH ? 2 : 3
-      if (next) showNearbyNames(v)
+      const next = detailAt(v.k)
       if (next !== lod) {
+        // Keep placing the outgoing hub names through the 250 ms .ov fade.
+        if (lod === 0) overviewFadeUntil.current = performance.now() + 300
         lod = next
         el.dataset.lod = String(next)
       }
-      const b = next === 0 ? overviewBand(v.k) : bandNow
+      const at = cam.destination ? (layOut ?? v.k) : v.k
+      const b = at < LOD_LABELS ? overviewBand(at) : bandNow
       if (b !== bandNow) {
         bandNow = b
         setBand(b)
@@ -257,7 +311,12 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
     // The unsized camera starts at k=1. Showing it would flash every Chinese
     // name before the first ResizeObserver callback fits the overview.
     if (cam.width > 1) apply(cam.view)
-    return cam.subscribe(apply)
+    const off = cam.subscribe(apply)
+    return () => {
+      off()
+      cam.onFlight = undefined
+      window.clearTimeout(resting)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cam, scene])
 
@@ -268,10 +327,14 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
       node,
       x: Number(node.dataset.x),
       y: Number(node.dataset.y),
+      name: node.classList.contains('ov-item'),
       outside: false,
     }))
     const place = (view: View) => {
+      // Close up the hub names are hidden, and need no moving once they have faded out.
+      const showNames = view.k < LOD_LABELS || performance.now() < overviewFadeUntil.current
       for (const pin of pins) {
+        if (pin.name && !showNames) continue
         const { x, y } = cam.toScreen(pin.x, pin.y, view)
         // Park offscreen labels beyond the top left so resizing can't expose a stale position.
         const outside = x < -120 || x > cam.width + 120 || y < -120 || y > cam.height + 120
@@ -282,7 +345,7 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
     }
     place(cam.view)
     return cam.subscribe(place)
-  }, [cam, overview])
+  }, [cam, overview, highlight])
 
   useLayoutEffect(() => {
     const el = containerRef.current!
@@ -319,6 +382,25 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cam, scene])
 
+  // Laying out the hub names takes half a frame for each band. Done while the map is idle, it
+  // doesn't add to the frame of the click that flies back to the overview.
+  useEffect(() => {
+    if (!sized || playing || !window.requestIdleCallback) return
+    let next = 1
+    let idle = 0
+    let later = 0
+    const wait = () => (later = window.setTimeout(() => (idle = requestIdleCallback(lay)), 120))
+    const lay = (deadline: IdleDeadline) => {
+      if (!cam.busy && deadline.timeRemaining() > 9) hubNames(next++)
+      if (next <= overviewBand(cam.kMin)) wait()
+    }
+    wait()
+    return () => {
+      window.clearTimeout(later)
+      cancelIdleCallback(idle)
+    }
+  }, [cam, sized, playing, hubNames])
+
   useEffect(() => {
     if (!playing) return
     const t = setTimeout(() => setPlaying(false), scene.introEnd)
@@ -335,6 +417,7 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
         k: cam.view.k,
         pointer,
         names: overview,
+        crossing: props.layers.hk ? crossing : undefined,
         openLine: props.line,
         visiblePlates: el.dataset.detail === 'small' && props.layers.districts ? props.spot?.lines ?? [] : undefined,
       })
@@ -364,7 +447,7 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
     }
     leaveMap.current = leave
 
-    const unbind = bindGestures(el, cam, {
+    const unbind = bindGestures(surfaceRef.current!, cam, {
       onTap: (px, py, type) => {
         const hit = pick(px, py, type === 'touch' ? 'touch' : 'mouse')
         if (!hit) return
@@ -375,7 +458,7 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
       onHover: (px, py) => {
         const hit = pick(px, py, 'mouse')
         el.classList.toggle('is-pointing', !!hit)
-        const stop = hit?.kind === 'station' ? hit.id : null
+        const stop = hit?.kind === 'station' && model.stationById.has(hit.id) ? hit.id : null
         if (stop !== live.current.pointed) setPointed(stop)
         if (hit?.kind === 'line') {
           onTrack.current = { ...hit.at, rise: hit.rise }
@@ -406,8 +489,10 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   // A new page moves the map under a pointer at rest: what it was on is no longer there.
   useEffect(() => leaveMap.current?.(), [nav?.n, line])
 
-  // New words, new size: measure the cards, then set them in place.
+  // New words, new size: measure the cards, then set them in place. With none showing there is
+  // nothing to measure, and asking would have the page laid out an extra time on every click.
   useLayoutEffect(() => {
+    if (!hover && !overLine) return
     for (const card of [cardRef.current, lineCardRef.current]) if (card) cardSize.current.set(card, { w: card.offsetWidth, h: card.offsetHeight })
     placeCards()
   }, [hover, overLine]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -420,8 +505,9 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
     const s = scene.stationById.get(id)
     if (!s) return
     const go = () => moveDirectly(cam.viewAt(s, Math.max(cam.view.k, FOCUS_ZOOM)))
-    if (delay) window.setTimeout(go, delay)
-    else go()
+    if (!delay) return go()
+    const timer = window.setTimeout(go, delay)
+    return () => window.clearTimeout(timer)
   }
 
   const frameLine = (lineId: string) => {
@@ -439,7 +525,8 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
     cam.insets = { top: 0, left: 0, right: occlusion.right, bottom: occlusion.bottom }
     const id = live.current.selectedId
     const s = id ? scene.stationById.get(id) : undefined
-    if (s && !cam.busy) moveDirectly(cam.viewAt(s, cam.view.k), 520)
+    // Not before the screen has been measured: a flight planned on no width ends far too close.
+    if (s && sized && !cam.busy) moveDirectly(cam.viewAt(s, cam.view.k), 520)
   }, [occlusion.right, occlusion.bottom]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const trainAnim = useRef<{ stop(): void } | null>(null)
@@ -500,11 +587,27 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
 
   useEffect(() => {
     if (!nav || !sized) return
+    if (borderStop && crossing) {
+      stopTrain()
+      const box = emptyBox()
+      for (const stop of crossing.ports) growBox(box, stop.x, stop.y, 12)
+      growBox(box, crossing.via.x, crossing.via.y + 68)
+      // Leave both branches and the direction arrow above the phone sheet.
+      const pad = compact ? { top: 126, bottom: 44, left: 48, right: 48 } : { top: 156, bottom: 104, left: 72, right: 72 }
+      moveDirectly(cam.fitView(box, pad), 560)
+      return
+    }
     if (nav.via === 'tour' && nav.from && nav.lineId && !reducedMotion) return runTrain(nav.from, nav.id, nav.lineId)
     stopTrain()
-    focusStation(nav.id, nav.via === 'url' && playing ? 1100 : 0)
+    // Bring a panned-away interchange back when boarding another platform, keeping the reader's zoom.
+    if (nav.via === 'platform') {
+      const stop = scene.stationById.get(nav.id)
+      if (stop) moveDirectly(cam.viewAt(stop, cam.view.k), 420)
+      return
+    }
+    return focusStation(nav.id, nav.via === 'url' && playing ? 1100 : 0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nav?.n, sized])
+  }, [nav?.n, sized, borderStop, crossing, compact])
 
   // A line's page opens with the whole line in view, beside or above the panel. One the URL
   // opened waits for the intro to get under way.
@@ -560,7 +663,6 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
   const hoverRoutes = hovered ? stationLines(model, hovered, hovered.lines[0]!) : []
   const hoveredLine = useLast(overLine ? model.lineById.get(overLine) : undefined)
   const facts = useMemo(() => hoveredLine && lineFacts(model, hoveredLine.id), [model, hoveredLine])
-  const highlight = useLast(spot?.lines)
 
   return (
     <div
@@ -574,11 +676,17 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
       role="application"
       aria-label={`${model.city.name}轨道交通线网图`}
     >
+      {model.city.districtOverlay && (
+        <svg className="district-layer" data-visible={layers.districts} aria-hidden="true">
+          <g ref={districtsRef}>
+            <Districts overlay={model.city.districtOverlay} />
+          </g>
+        </svg>
+      )}
       <svg aria-hidden="true">
-        <g ref={backgroundRef}>
-          {model.city.districtOverlay && <Districts overlay={model.city.districtOverlay} visible={layers.districts} />}
-          {layers.roads && roads && <Roads roads={roads} />}
-          {layers.hk && crossing && <Crossing crossing={crossing} />}
+        <g ref={groundRef}>
+          {atlas && <Roads atlas={atlas} cam={cam} scene={scene} hubs={overview} districts={districts} />}
+          {layers.hk && crossing && <Crossing crossing={crossing} active={borderStop?.id ?? pointed} />}
           <Frames scene={scene} />
         </g>
       </svg>
@@ -586,13 +694,21 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
         <Tracks scene={scene} lines={highlight} playing={playing} />
         <path ref={trailRef} className="ln train-trail lc" pointerEvents="none" />
         <Stops scene={scene} lines={highlight} />
-        <g ref={trainRef} className="train lc">
-          <circle className="train-glow" r={13} />
-          <circle className="train-body" r={5.2} />
-          <circle className="train-core" r={2.1} />
-        </g>
       </svg>
+      {(['cn', 'en'] as const).map((tongue) => (
+        <svg key={tongue} ref={(svg) => void (namesRef.current[tongue] = svg)} className={`map-names is-${tongue}`} aria-hidden="true">
+          <Names scene={scene} lines={highlight} tongue={tongue} />
+        </svg>
+      ))}
       <svg className={playing ? 'intro' : undefined} aria-hidden="true">
+        {/* Above the names, and out of their drawing: each step would have part of it made again. */}
+        <g ref={tourRef}>
+          <g ref={trainRef} className="train lc">
+            <circle className="train-glow" r={13} />
+            <circle className="train-body" r={5.2} />
+            <circle className="train-core" r={2.1} />
+          </g>
+        </g>
         <g ref={pinsRef}>
           <Pins scene={scene} lines={highlight} items={overview} />
         </g>
@@ -608,7 +724,7 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
               {hoveredLine.name}
             </div>
             <div className="hc-route">
-              {facts.first?.name} — {facts.last?.name} · {facts.stations} 站
+              {facts.first?.name} — {facts.last?.name} · {facts.stations - facts.planned} 站
             </div>
             {facts.lore > 0 && <div className="hc-lore">{facts.lore} 则风物 · 点击阅读</div>}
           </>
@@ -634,6 +750,8 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
           </>
         )}
       </div>
+      {/* Takes every gesture, beside the drawing rather than around it: see .map-surface. */}
+      <div ref={surfaceRef} className="map-surface" />
     </div>
   )
 })

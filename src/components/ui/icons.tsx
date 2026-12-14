@@ -1,3 +1,4 @@
+/** Icons of the map's controls and the panels. */
 import type { SVGProps } from 'react'
 
 const base = (props: SVGProps<SVGSVGElement>) => ({

@@ -1,3 +1,4 @@
+/** What a station's page and a line's page share. */
 import type { Variants } from 'motion/react'
 
 /** How each block of a page settles in, one after another. */

@@ -1,46 +1,1400 @@
 {
-  "searchExamples": ["水背", "望天湖", "鱼灯舞", "围屋"],
+  "searchExamples": [
+    "水背",
+    "望天湖",
+    "鱼灯舞",
+    "围屋"
+  ],
   "roads": [
     {
+      "name": "京港澳高速",
+      "kind": "motorway",
+      "code": "G4",
+      "extent": "广深高速深圳段，经鹤洲、南头至皇岗口岸",
+      "path": "M 390 261 L 390 434 Q 390 454 376 468 L 350 494 Q 336 508 336 528 L 336 682 Q 336 698 325 709 L 314 720 Q 303 731 303 747 L 303 891 Q 303 907 308 922 L 314 941 Q 318 953 322 965 L 326 977 Q 330 989 339 998 L 410 1069 Q 424 1083 424 1103 L 424 1127 Q 424 1147 438 1161 L 483 1206 Q 497 1220 497 1240 L 497 1355 Q 497 1375 511 1389 L 544 1422 Q 558 1436 578 1436 L 667 1436 Q 687 1436 701 1450 L 739 1488 Q 753 1502 753 1522 L 753 1551 Q 753 1571 767 1585 L 856 1674 Q 870 1688 890 1688 L 1095 1688 Q 1115 1688 1129 1702 L 1148 1721 Q 1161 1734 1161 1753 L 1161 1791",
+      "label": {
+        "x": 374.5,
+        "y": 1033.5,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市高速公路收费站、服务区及加油站明细表",
+        "url": "https://jtys.sz.gov.cn/zwgk/ztzl/ggqsydw/jt/gsgl/ywxx/sfz/content/post_12922888.html"
+      }
+    },
+    {
       "name": "机荷高速",
-      "extent": "机场一带经清湖至荷坳",
-      "path": "M 318 953 L 395 953 Q 415 953 430 938 L 507 861 Q 522 846 545 846 L 722 846 Q 746 846 762 830 L 791 801 Q 807 785 831 785 L 965 785 Q 990 785 1005 800 L 1032 827 Q 1047 842 1072 842 L 1261 842 Q 1285 842 1301 858 L 1366 923 Q 1382 939 1405 939 L 1599 939 Q 1622 939 1638 955 L 1664 981",
-      "label": { "x": 664, "y": 846 },
-      "reference": { "title": "深圳市交通运输局 · 高速公路（G15 机荷高速）", "url": "https://jtys.sz.gov.cn/zwgk/ggqsydw/gsgl/" }
+      "kind": "motorway",
+      "code": "G15",
+      "extent": "沈海高速机场至荷坳段，途经清湖",
+      "path": "M 318 953 L 395 953 Q 415 953 429 939 L 508 860 Q 522 846 542 846 L 726 846 Q 746 846 760 832 L 793 799 Q 807 785 827 785 L 970 785 Q 990 785 1004 799 L 1033 828 Q 1047 842 1067 842 L 1265 842 Q 1285 842 1299 856 L 1368 925 Q 1382 939 1402 939 L 1602 939 Q 1622 939 1636 953 L 1664 981",
+      "label": {
+        "x": 634.0,
+        "y": 846.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
     },
     {
-      "name": "龙岗大道",
-      "extent": "布吉至双龙一带",
-      "path": "M 1472 1203 L 1520 1175 Q 1533 1167 1544 1156 L 1902 798",
-      "label": { "x": 1627, "y": 1073, "angle": -45 },
-      "reference": { "title": "深圳市住房和建设局 · “宜居深圳”道路篇", "url": "https://zjj.sz.gov.cn/gkmlpt/content/12/12195/post_12195519.html" }
+      "name": "南光高速",
+      "kind": "motorway",
+      "code": "S33",
+      "extent": "南头立交至松岗立交，北接龙大高速",
+      "path": "M 497 1375 L 503 1369 Q 506 1366 506 1362 L 506 1127 Q 506 1107 520 1093 L 546 1067 Q 560 1053 560 1033 L 560 924 Q 560 910 570 900 L 579 891 Q 589 881 589 867 L 589 741 Q 589 721 575 707 L 535 667 Q 521 653 521 633 L 521 598 Q 521 578 507 564 L 463 520 Q 449 506 449 486 L 449 301",
+      "label": {
+        "x": 560.0,
+        "y": 978.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
     },
     {
-      "name": "深南大道",
-      "extent": "南头经华侨城至福田中心区",
-      "path": "M 360 1578 L 819 1578 Q 838 1578 853 1563 L 903 1513 Q 917 1499 937 1499 L 1070 1499 Q 1091 1499 1106 1514 L 1141 1549",
-      "label": { "x": 743, "y": 1578 },
-      "reference": { "title": "深圳市第一批地名保护名录 · 深南大道（第 49 至 50 页）", "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=49" }
+      "name": "广深沿江高速",
+      "kind": "motorway",
+      "code": "S3",
+      "extent": "沿江一期，经国展、福海、机场互通至前海",
+      "path": "M 109 322 L 109 507 Q 109 522 99 532 L 88 543 Q 78 553 78 568 L 78 722 Q 78 740 91 753 L 103 765 Q 116 778 116 796 L 116 982 Q 116 996 126 1006 L 135 1015 Q 145 1025 145 1039 L 145 1156 Q 145 1170 155 1180 L 164 1189 Q 174 1199 174 1213 L 174 1405 Q 174 1425 188 1439 L 232 1483 Q 246 1497 246 1517 L 246 1568",
+      "label": {
+        "x": 174.0,
+        "y": 1309.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "深中通道",
+      "kind": "motorway",
+      "code": "G2518",
+      "extent": "东侧隧道及广深沿江高速二期连接段，东接机荷高速",
+      "path": "M 22 1059 L 49 1059 Q 62 1059 71 1050 L 102 1019 Q 116 1005 136 1005 L 189 1005 Q 209 1005 223 991 L 248 966 Q 261 953 280 953 L 318 953",
+      "label": {
+        "x": 162.5,
+        "y": 1005.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "龙大高速",
+      "kind": "motorway",
+      "code": "S31",
+      "extent": "龙华大浪经光明、松岗往东莞",
+      "path": "M 876 872 L 836 832 Q 822 818 822 798 L 822 767 Q 822 747 808 733 L 709 634 Q 695 620 695 600 L 695 573 Q 695 553 681 539 L 666 524 Q 652 510 652 490 L 652 451 Q 652 431 638 417 L 568 347 Q 554 333 534 333 L 496 333 Q 481 333 470 322 L 460 312 Q 449 301 449 286 L 449 214",
+      "label": {
+        "x": 758.5,
+        "y": 683.5,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "梅观高速",
+      "kind": "motorway",
+      "code": "G94",
+      "extent": "梅林关以北经清湖、观澜至黎光一带",
+      "path": "M 1045 1216 L 1045 1073 Q 1045 1053 1031 1039 L 994 1002 Q 980 988 980 968 L 980 841 Q 980 823 967 810 L 954 797 Q 941 784 941 766 L 941 720 Q 941 700 955 686 L 998 643 Q 1012 629 1012 609 L 1012 482 Q 1012 462 1026 448 L 1058 416",
+      "label": {
+        "x": 1045.0,
+        "y": 1144.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "外环高速",
+      "kind": "motorway",
+      "code": "S86",
+      "extent": "沙井至观澜、龙城至坪地和坪地至坑梓，省略东莞段",
+      "path": "M 109 495 L 207 495 Q 227 495 241 481 L 275 447 Q 289 433 309 433 L 415 433 Q 435 433 449 419 L 466 402 Q 480 388 500 388 L 568 388 Q 588 388 602 402 L 638 438 Q 652 452 672 452 L 760 452 Q 774 452 784 462 L 794 472 Q 804 482 818 482 L 1133 482 Q 1153 482 1167 496 L 1209 538 M 1604 724 L 1656 724 Q 1676 724 1690 710 L 1810 590 Q 1824 576 1844 576 L 1898 576 Q 1918 576 1932 562 L 1946 548 Q 1960 534 1980 534 L 2108 534 Q 2128 534 2142 548 L 2234 640 Q 2248 654 2248 674 L 2248 799",
+      "label": {
+        "x": 975.5,
+        "y": 482.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "水官高速",
+      "kind": "motorway",
+      "code": "S28",
+      "extent": "龙景立交经水盐、水荷立交至龙岗",
+      "path": "M 1274 1089 L 1305 1058 Q 1319 1044 1339 1044 L 1412 1044 Q 1432 1044 1446 1030 L 1481 995 Q 1495 981 1515 981 L 1562 981 Q 1582 981 1596 967 L 1670 893 Q 1684 879 1704 879 L 1746 879",
+      "label": {
+        "x": 1633.0,
+        "y": 930.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "清平高速",
+      "kind": "motorway",
+      "code": "S29",
+      "extent": "泥岗经龙景立交至二期南段",
+      "path": "M 1330 1269 L 1330 1243 Q 1330 1230 1321 1221 L 1288 1188 Q 1274 1174 1274 1154 L 1274 1047 Q 1274 1030 1262 1018 L 1249 1005 Q 1237 993 1237 976 L 1237 876 Q 1237 856 1223 842 L 1207 826 Q 1195 814 1195 797 L 1195 763",
+      "label": {
+        "x": 1274.0,
+        "y": 1100.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "盐排高速",
+      "kind": "motorway",
+      "code": "G0422",
+      "extent": "排榜附近接机荷、博深高速，南至盐田港",
+      "path": "M 1528 939 L 1528 956 Q 1528 965 1534 971 L 1697 1134 Q 1711 1148 1731 1148 L 1767 1148 Q 1787 1148 1801 1162 L 1870 1231 Q 1884 1245 1884 1265 L 1884 1325 Q 1884 1345 1898 1359 L 1925 1386 Q 1938 1399 1956 1399 L 1992 1399",
+      "label": {
+        "x": 1615.5,
+        "y": 1052.5,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "博深高速",
+      "kind": "motorway",
+      "code": "G0422",
+      "extent": "深圳段南接机荷、盐排高速",
+      "path": "M 1528 939 L 1528 902 Q 1528 884 1541 871 L 1578 834 Q 1592 820 1592 800 L 1592 727 Q 1592 707 1606 693 L 1649 650",
+      "label": {
+        "x": 1627.5,
+        "y": 671.5,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "惠盐高速（东西段）",
+      "kind": "motorway",
+      "code": "G15",
+      "extent": "荷坳立交至金钱坳立交，属沈海高速",
+      "path": "M 1664 981 L 1686 981 Q 1697 981 1705 973 L 1793 885 Q 1800 878 1809 878 L 1819 878 Q 1828 878 1835 871 L 1958 748",
+      "label": {
+        "x": 1896.5,
+        "y": 809.5,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "惠盐高速（南北段）",
+      "kind": "motorway",
+      "code": "G25",
+      "extent": "金钱坳立交经外环高速往惠州，属长深高速",
+      "path": "M 1958 748 L 1958 714 Q 1958 697 1970 685 L 2020 635 Q 2034 621 2034 601 L 2034 533 Q 2034 513 2048 499 L 2080 467",
+      "label": {
+        "x": 1995.0,
+        "y": 660.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "深汕西高速",
+      "kind": "motorway",
+      "code": "G15",
+      "extent": "金钱坳立交经坑梓往惠州",
+      "path": "M 1958 748 L 2039 748 Q 2059 748 2073 734 L 2118 689 Q 2132 675 2152 675 L 2270 675 Q 2290 675 2304 689 L 2344 729",
+      "label": {
+        "x": 2211.0,
+        "y": 675.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "盐坝高速",
+      "kind": "motorway",
+      "code": "S30",
+      "extent": "盐田港经大小梅沙、溪涌至白沙湾一带",
+      "path": "M 1992 1399 L 2064 1327 Q 2078 1313 2098 1313 L 2288 1313 Q 2306 1313 2319 1326 L 2331 1338 Q 2344 1351 2362 1351 L 2418 1351 Q 2438 1351 2452 1337 L 2530 1259 Q 2544 1245 2564 1245 L 2640 1245",
+      "label": {
+        "x": 2193.0,
+        "y": 1313.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 深圳市各高速公路路段简介",
+        "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglxx/content/mpost_12922832.html"
+      }
+    },
+    {
+      "name": "东部过境高速",
+      "kind": "motorway",
+      "extent": "仅示意莲塘口岸经莲塘隧道至梧桐立交的通车段",
+      "path": "M 1665 1576 L 1665 1520 Q 1665 1500 1679 1486 L 1751 1414 Q 1765 1400 1765 1380 L 1765 1318 Q 1765 1298 1779 1284 L 1834 1232 Q 1840 1226 1848 1226 L 1865 1226",
+      "label": {
+        "x": 1715.0,
+        "y": 1450.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳特区报 · 东部过境高速建设进度（2026 年 6 月）",
+        "url": "https://www.sznews.com/news/content/2026-06/23/content_32099095.htm"
+      }
+    },
+    {
+      "name": "深盐二通道",
+      "kind": "motorway",
+      "extent": "东部沿海高速莲塘至盐田段",
+      "path": "M 1753 1560 L 1809 1504 Q 1823 1490 1843 1490 L 1881 1490 Q 1901 1490 1915 1476 L 1992 1399",
+      "label": {
+        "x": 1953.5,
+        "y": 1437.5,
+        "angle": -45
+      },
+      "reference": {
+        "title": "中国新闻网 · 深盐二通道盐田港立交通车",
+        "url": "https://www.chinanews.com/gn/news/2009/05-01/1673085.shtml"
+      }
+    },
+    {
+      "name": "南坪快速",
+      "kind": "express",
+      "extent": "前海经南头、塘朗至龙景立交，东段自横坪立交至聚龙路",
+      "path": "M 246 1568 L 305 1509 Q 315 1499 329 1499 L 359 1499 Q 373 1499 383 1489 L 582 1290 Q 592 1280 606 1280 L 713 1280 Q 727 1280 737 1270 L 861 1146 Q 871 1136 885 1136 L 996 1136 Q 1010 1136 1020 1146 L 1047 1173 Q 1057 1183 1071 1183 L 1174 1183 Q 1188 1183 1198 1173 L 1272 1099 Q 1274 1097 1274 1094 L 1274 1089 M 1682 1058 L 1746 1058 Q 1760 1058 1770 1048 L 1801 1017 Q 1811 1007 1825 1007 L 1937 1007 Q 1951 1007 1961 1017 L 2008 1064 Q 2018 1074 2032 1074 L 2215 1074 Q 2229 1074 2239 1064 L 2320 983",
+      "label": {
+        "x": 482.5,
+        "y": 1389.5,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路客货分离通告",
+        "url": "https://szjj.sz.gov.cn/gkmlpt/content/13/13042/post_13042396.html"
+      }
+    },
+    {
+      "name": "机场南路",
+      "kind": "express",
+      "extent": "机场片区至鹤洲一带",
+      "path": "M 173 1034 L 245 1034 Q 259 1034 269 1024 L 333 960 Q 334 959 334 957 L 334 953",
+      "label": {
+        "x": 301.0,
+        "y": 992.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "北环大道",
+      "kind": "express",
+      "extent": "南头经华侨城北、香蜜湖至泥岗路",
+      "path": "M 389 1510 L 434 1465 Q 444 1455 458 1455 L 547 1455 Q 561 1455 571 1445 L 587 1429 Q 597 1419 611 1419 L 684 1419 Q 698 1419 708 1409 L 737 1380 Q 747 1370 761 1370 L 1038 1370 Q 1052 1370 1062 1360 L 1091 1331 Q 1101 1321 1115 1321 L 1220 1321",
+      "label": {
+        "x": 899.5,
+        "y": 1370.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "泥岗路",
+      "kind": "express",
+      "extent": "北环大道东端经泥岗至布心路",
+      "path": "M 1220 1321 L 1262 1279 Q 1272 1269 1286 1269 L 1321 1269 Q 1335 1269 1345 1279 L 1377 1311 Q 1387 1321 1401 1321 L 1428 1321",
+      "label": {
+        "x": 1241.0,
+        "y": 1300.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "布心路",
+      "kind": "express",
+      "extent": "泥岗路向东至沿河北路一带",
+      "path": "M 1428 1321 L 1515 1321 Q 1529 1321 1539 1331 L 1571 1363 Q 1579 1371 1579 1383 L 1579 1407",
+      "label": {
+        "x": 1471.5,
+        "y": 1321.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "沿河北路",
+      "kind": "express",
+      "extent": "布心路以南至罗沙路一带",
+      "path": "M 1579 1407 L 1579 1503 Q 1579 1517 1569 1527 L 1540 1556",
+      "label": {
+        "x": 1579.0,
+        "y": 1455.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "沿河南路",
+      "kind": "express",
+      "extent": "罗沙路一带经文锦渡至罗湖火车站附近",
+      "path": "M 1540 1556 L 1540 1684 Q 1540 1698 1530 1708 L 1507 1731 Q 1497 1741 1483 1741 L 1395 1741",
+      "label": {
+        "x": 1540.0,
+        "y": 1620.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
     },
     {
       "name": "滨海大道",
+      "kind": "express",
       "extent": "沙河东路立交至广深高速一带",
-      "path": "M 613 1808 L 765 1808 Q 783 1808 797 1794 L 857 1734 Q 870 1721 870 1703 L 870 1688",
-      "label": { "x": 714, "y": 1808 },
-      "reference": { "title": "深圳市交通运输局 · 滨海大道（总部基地段）交通综合改造工程", "url": "https://jtys.sz.gov.cn/pcjt/tsjt/content/post_12123186.html" }
+      "path": "M 613 1808 L 769 1808 Q 783 1808 793 1798 L 862 1729 Q 870 1721 870 1710 L 870 1688",
+      "label": {
+        "x": 691.0,
+        "y": 1808.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 滨海大道（总部基地段）交通综合改造工程",
+        "url": "https://jtys.sz.gov.cn/pcjt/tsjt/content/post_12123186.html"
+      }
+    },
+    {
+      "name": "滨河大道",
+      "kind": "express",
+      "extent": "广深高速一带向东，经福田至罗湖",
+      "path": "M 870 1688 L 900 1658 Q 910 1648 924 1648 L 1203 1648 Q 1217 1648 1227 1658 L 1251 1682 Q 1261 1692 1275 1692 L 1332 1692 Q 1346 1692 1356 1702 L 1395 1741",
+      "label": {
+        "x": 1063.5,
+        "y": 1648.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "福龙路",
+      "kind": "express",
+      "extent": "香蜜湖路向北经深圳北站西侧至大浪",
+      "path": "M 794 1370 L 794 1253 Q 794 1242 802 1234 L 809 1227 Q 817 1219 817 1208 L 817 1045 Q 817 1031 827 1021 L 842 1006 Q 852 996 852 982 L 852 907 Q 852 896 860 888 L 876 872",
+      "label": {
+        "x": 817.0,
+        "y": 1126.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "香蜜湖路",
+      "kind": "express",
+      "extent": "北环大道往南至滨河大道",
+      "path": "M 794 1370 L 794 1527 Q 794 1541 804 1551 L 878 1625 Q 887 1634 887 1646 L 887 1671",
+      "label": {
+        "x": 794.0,
+        "y": 1448.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "丹平快速",
+      "kind": "express",
+      "extent": "爱国路高架桥至机荷高速",
+      "path": "M 1579 1407 L 1613 1373 Q 1623 1363 1623 1349 L 1623 1248 Q 1623 1234 1613 1224 L 1502 1113 Q 1492 1103 1492 1089 L 1492 1043 Q 1492 1029 1482 1019 L 1448 985 Q 1439 976 1439 964 L 1439 939",
+      "label": {
+        "x": 1557.5,
+        "y": 1168.5,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 丹平快速路一期工程",
+        "url": "https://jtys.sz.gov.cn/zwgk/xxgkml/qt/zdjsxm_1/content/post_4310518.html"
+      }
+    },
+    {
+      "name": "龙澜大道",
+      "kind": "express",
+      "extent": "大浪至观澜的南北通道",
+      "path": "M 876 872 L 876 730 Q 876 716 886 706 L 930 662 Q 940 652 940 638 L 940 567 Q 940 553 950 543 L 980 513 Q 990 503 990 489 L 990 455",
+      "label": {
+        "x": 876.0,
+        "y": 801.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "盐龙大道",
+      "kind": "express",
+      "extent": "水官高速一带经龙岗北部至坪地",
+      "path": "M 1746 879 L 1746 818 Q 1746 804 1756 794 L 1842 708 Q 1852 698 1866 698 L 1906 698 Q 1920 698 1930 688 L 2015 603 Q 2025 593 2039 593 L 2098 593",
+      "label": {
+        "x": 1799.0,
+        "y": 751.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "坪盐通道",
+      "kind": "express",
+      "extent": "锦龙立交至盐港东一带",
+      "path": "M 1951 1007 L 1951 1093 Q 1951 1107 1961 1117 L 2050 1206 Q 2060 1216 2060 1230 L 2060 1331",
+      "label": {
+        "x": 2005.5,
+        "y": 1161.5,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 坪盐通道工程",
+        "url": "https://jtys.sz.gov.cn/pcjt/tsjt/content/post_9621641.html"
+      }
+    },
+    {
+      "name": "绿梓大道",
+      "kind": "express",
+      "extent": "坪山南坪快速以北至坑梓一带",
+      "path": "M 2200 1074 L 2200 941 Q 2200 927 2210 917 L 2238 889 Q 2248 879 2248 865 L 2248 799",
+      "label": {
+        "x": 2200.0,
+        "y": 1007.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 非机动车通行管理政策解读（快速路名单）",
+        "url": "https://szjj.sz.gov.cn/ZWGK/ZCFG/ZCJD234/content/post_12991776.html"
+      }
+    },
+    {
+      "name": "东部过境高速连接线",
+      "kind": "express",
+      "extent": "布心路至莲塘隧道一带",
+      "path": "M 1529 1321 L 1576 1321 Q 1590 1321 1600 1331 L 1712 1443",
+      "label": {
+        "x": 1656.0,
+        "y": 1387.0,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳市交通运输局 · 东部过境高速连接线正式通车",
+        "url": "https://jtys.sz.gov.cn/zwgk/jtzx/cxtx/content/post_11078842.html"
+      }
+    },
+    {
+      "name": "深圳湾公路大桥",
+      "kind": "express",
+      "extent": "深圳湾口岸经后海湾往香港流浮山",
+      "path": "M 572 1885 L 616 1929 Q 626 1939 626 1953 L 626 1994 Q 626 2008 636 2018 L 711 2093",
+      "label": {
+        "x": 673.5,
+        "y": 2055.5,
+        "angle": 45
+      },
+      "reference": {
+        "title": "香港路政署 · 深圳湾公路大桥",
+        "url": "https://www.hyd.gov.hk/tc/information_corner/hyd_factsheets/doc/C_Shenzhen_Bay_Bridge.pdf"
+      }
+    },
+    {
+      "name": "107国道",
+      "kind": "arterial",
+      "extent": "松岗、沙井、福永至新安一带",
+      "path": "M 293 268 L 293 701 Q 293 709 288 714 L 282 720 Q 277 725 277 733 L 277 855 Q 277 869 287 879 L 308 900 Q 318 910 318 924 L 318 981 Q 318 995 328 1005 L 359 1036 Q 369 1046 369 1060 L 369 1164 Q 369 1178 379 1188 L 404 1213 Q 414 1223 414 1237 L 414 1471 Q 414 1485 404 1495 L 369 1530 Q 360 1539 360 1552 L 360 1578",
+      "label": {
+        "x": 293.0,
+        "y": 484.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "宝安大道",
+      "kind": "arterial",
+      "extent": "松岗经福永、机场、西乡至新安",
+      "path": "M 242 312 L 242 624 Q 242 633 235 640 L 229 646 Q 222 653 222 662 L 222 904 Q 222 914 229 921 L 237 929 Q 244 936 244 946 L 244 1220 Q 244 1234 254 1244 L 311 1301 Q 321 1311 321 1325 L 321 1431 Q 321 1445 331 1455 L 389 1513",
+      "label": {
+        "x": 242.0,
+        "y": 468.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "金湾大道",
+      "kind": "arterial",
+      "extent": "机场以南经西乡往大铲湾",
+      "path": "M 184 1034 L 184 1155 Q 184 1169 194 1179 L 203 1188 Q 213 1198 213 1212 L 213 1325 Q 213 1337 221 1345 L 238 1362",
+      "label": {
+        "x": 184.0,
+        "y": 1094.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 宝安马拉松比赛期间交通管理通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_10486877.html"
+      }
+    },
+    {
+      "name": "洲石路",
+      "kind": "arterial",
+      "extent": "西乡经鹤洲往石岩",
+      "path": "M 244 1099 L 277 1066 Q 287 1056 301 1056 L 381 1056 Q 395 1056 395 1042 L 395 1007 Q 395 993 405 983 L 519 869 Q 529 859 543 859 L 600 859 Q 614 859 624 849 L 659 814",
+      "label": {
+        "x": 462.0,
+        "y": 926.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "松白路",
+      "kind": "arterial",
+      "extent": "松岗经公明、石岩至西丽",
+      "path": "M 293 333 L 381 333 Q 395 333 405 343 L 446 384 Q 456 394 470 394 L 618 394 Q 632 394 632 408 L 632 562 Q 632 576 642 586 L 674 618 Q 684 628 684 642 L 684 707 Q 684 721 674 731 L 624 781 Q 614 791 614 805 L 614 890 Q 614 904 604 914 L 550 968 Q 540 978 540 992 L 540 1120 Q 540 1134 550 1144 L 590 1184",
+      "label": {
+        "x": 544.0,
+        "y": 394.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "宝石路",
+      "kind": "arterial",
+      "extent": "石岩街道东西向路段",
+      "path": "M 522 734 L 585 797 Q 595 807 609 807 L 711 807 Q 725 807 735 817 L 782 864",
+      "label": {
+        "x": 660.0,
+        "y": 807.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 宝安马拉松比赛期间交通管理通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_10486877.html"
+      }
+    },
+    {
+      "name": "西乡大道",
+      "kind": "arterial",
+      "extent": "西乡沿海至宝安客运站一带",
+      "path": "M 160 1185 L 282 1185 Q 296 1185 306 1175 L 369 1112",
+      "label": {
+        "x": 221.0,
+        "y": 1185.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 宝安马拉松比赛期间交通管理通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_10486877.html"
+      }
+    },
+    {
+      "name": "创业一路",
+      "kind": "arterial",
+      "extent": "宝安中心至 107 国道附近",
+      "path": "M 186 1279 L 292 1385 Q 302 1395 312 1385 L 414 1283",
+      "label": {
+        "x": 239.0,
+        "y": 1332.0,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "创业二路",
+      "kind": "arterial",
+      "extent": "107 国道经灵芝、洪浪北至留仙一带",
+      "path": "M 414 1283 L 480 1217 Q 486 1211 486 1202 L 486 1184",
+      "label": {
+        "x": 447.0,
+        "y": 1250.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 宝安马拉松比赛期间交通管理通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_10486877.html"
+      }
+    },
+    {
+      "name": "前进一路",
+      "kind": "arterial",
+      "extent": "新安至流塘一带",
+      "path": "M 399 1326 L 339 1266 Q 329 1256 329 1242 L 329 1185",
+      "label": {
+        "x": 369.0,
+        "y": 1296.0,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "前进二路",
+      "kind": "arterial",
+      "extent": "流塘至西乡北部",
+      "path": "M 329 1185 L 329 1127 Q 329 1113 319 1103 L 281 1065",
+      "label": {
+        "x": 300.0,
+        "y": 1084.0,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路限制电动自行车行驶通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_4446474.html"
+      }
+    },
+    {
+      "name": "光明大道",
+      "kind": "arterial",
+      "extent": "光明中心区至光明城片区",
+      "path": "M 725 345 L 793 413 Q 803 423 803 437 L 803 601 Q 803 615 793 625 L 766 652",
+      "label": {
+        "x": 803.0,
+        "y": 519.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "光侨路",
+      "kind": "arterial",
+      "extent": "光明北部经光明中心区至长圳附近",
+      "path": "M 859 284 L 859 377 Q 859 391 849 401 L 758 492 Q 748 502 748 516 L 748 573 Q 748 587 738 597 L 684 651",
+      "label": {
+        "x": 803.5,
+        "y": 446.5,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路限制电动自行车行驶通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_4446474.html"
+      }
+    },
+    {
+      "name": "观光路",
+      "kind": "arterial",
+      "extent": "光明至观澜一带",
+      "path": "M 632 534 L 692 534 Q 706 534 716 544 L 746 574 Q 756 584 770 584 L 1026 584 Q 1040 584 1050 594 L 1086 630 Q 1096 640 1110 640 L 1246 640",
+      "label": {
+        "x": 898.0,
+        "y": 584.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "深南大道",
+      "kind": "arterial",
+      "extent": "南头经华侨城至福田中心区",
+      "path": "M 360 1578 L 824 1578 Q 838 1578 848 1568 L 907 1509 Q 917 1499 931 1499 L 1077 1499 Q 1091 1499 1101 1509 L 1141 1549",
+      "label": {
+        "x": 592.0,
+        "y": 1578.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳市第一批地名保护名录 · 深南大道（第 49 至 50 页）",
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=49"
+      }
+    },
+    {
+      "name": "深南中路",
+      "kind": "arterial",
+      "extent": "福田中心区以东至红岭一带",
+      "path": "M 1141 1549 L 1166 1574 Q 1176 1584 1190 1584 L 1351 1584",
+      "label": {
+        "x": 1270.5,
+        "y": 1584.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路限制电动自行车行驶通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_4446474.html"
+      }
+    },
+    {
+      "name": "深南东路",
+      "kind": "arterial",
+      "extent": "红岭经东门至沿河北路",
+      "path": "M 1351 1584 L 1489 1584 Q 1502 1584 1511 1575 L 1528 1558 Q 1530 1556 1533 1556 L 1540 1556",
+      "label": {
+        "x": 1420.0,
+        "y": 1584.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路限制电动自行车行驶通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_4446474.html"
+      }
+    },
+    {
+      "name": "月亮湾大道",
+      "kind": "arterial",
+      "extent": "南头、前海至妈湾片区",
+      "path": "M 389 1510 L 351 1548 Q 341 1558 341 1572 L 341 1635 Q 341 1649 331 1659 L 280 1710 Q 270 1720 270 1734 L 270 1835 Q 270 1849 260 1859 L 230 1889",
+      "label": {
+        "x": 270.0,
+        "y": 1784.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "南海大道",
+      "kind": "arterial",
+      "extent": "南头经南油至蛇口",
+      "path": "M 421 1410 L 421 1872 Q 421 1886 411 1896 L 380 1927 Q 372 1935 372 1947 L 372 1971",
+      "label": {
+        "x": 421.0,
+        "y": 1641.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "沙河西路",
+      "kind": "arterial",
+      "extent": "西丽经科技园东侧至滨海大道",
+      "path": "M 590 1184 L 590 1285 Q 590 1296 598 1304 L 605 1311 Q 613 1319 613 1330 L 613 1808",
+      "label": {
+        "x": 613.0,
+        "y": 1569.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "留仙大道",
+      "kind": "arterial",
+      "extent": "留仙洞、西丽、大学城至深圳北站附近",
+      "path": "M 486 1184 L 819 1184 Q 833 1184 843 1174 L 878 1139 Q 888 1129 902 1129 L 963 1129",
+      "label": {
+        "x": 652.5,
+        "y": 1184.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路限制电动自行车行驶通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_4446474.html"
+      }
+    },
+    {
+      "name": "东滨路",
+      "kind": "arterial",
+      "extent": "前海经南油至深圳湾口岸一带",
+      "path": "M 270 1818 L 329 1818 Q 343 1818 353 1828 L 391 1866 Q 401 1876 415 1876 L 537 1876 Q 545 1876 551 1870 L 562 1859",
+      "label": {
+        "x": 476.0,
+        "y": 1876.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "望海路",
+      "kind": "arterial",
+      "extent": "蛇口海上世界至深圳湾口岸一带",
+      "path": "M 309 1988 L 453 1988 Q 467 1988 477 1978 L 572 1883",
+      "label": {
+        "x": 381.0,
+        "y": 1988.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路限制电动自行车行驶通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_4446474.html"
+      }
+    },
+    {
+      "name": "侨城东路",
+      "kind": "arterial",
+      "extent": "华侨城东侧南北向路段",
+      "path": "M 697 1419 L 697 1647 Q 697 1661 707 1671 L 721 1685 Q 731 1695 731 1709 L 731 1808",
+      "label": {
+        "x": 697.0,
+        "y": 1533.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路限制电动自行车行驶通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_4446474.html"
+      }
+    },
+    {
+      "name": "侨香路",
+      "kind": "arterial",
+      "extent": "华侨城北侧经香蜜湖至莲花路一带",
+      "path": "M 566 1455 L 811 1455 Q 821 1455 828 1448 L 835 1441 Q 842 1434 852 1434 L 871 1434",
+      "label": {
+        "x": 688.5,
+        "y": 1455.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "红荔路",
+      "kind": "arterial",
+      "extent": "香蜜湖以东经莲花山至园岭",
+      "path": "M 794 1477 L 1224 1477 Q 1238 1477 1248 1467 L 1275 1440 Q 1285 1430 1299 1430 L 1351 1430",
+      "label": {
+        "x": 1009.0,
+        "y": 1477.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "福强路",
+      "kind": "arterial",
+      "extent": "车公庙、石厦至福民一带",
+      "path": "M 845 1663 L 845 1697 Q 845 1711 855 1721 L 930 1796 Q 940 1806 954 1806 L 1007 1806 Q 1021 1806 1031 1796 L 1129 1698",
+      "label": {
+        "x": 1080.0,
+        "y": 1747.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "皇岗路",
+      "kind": "arterial",
+      "extent": "梅林关以南经岗厦至皇岗口岸",
+      "path": "M 1045 1234 L 1045 1293 Q 1045 1307 1055 1317 L 1131 1393 Q 1141 1403 1141 1417 L 1141 1679 Q 1141 1688 1148 1695 L 1154 1701 Q 1161 1708 1161 1717 L 1161 1791",
+      "label": {
+        "x": 1141.0,
+        "y": 1548.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "梅观路",
+      "kind": "arterial",
+      "extent": "梅林关至南坪快速一带",
+      "path": "M 1045 1307 L 1045 1216",
+      "label": {
+        "x": 1045.0,
+        "y": 1261.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "文锦北路",
+      "kind": "arterial",
+      "extent": "田贝至布吉关一带",
+      "path": "M 1454 1460 L 1454 1229 Q 1454 1221 1460 1215 L 1472 1203",
+      "label": {
+        "x": 1454.0,
+        "y": 1344.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "龙华大道",
+      "kind": "arterial",
+      "extent": "民治经龙华往观澜",
+      "path": "M 967 1173 L 967 970 Q 967 956 977 946 L 1046 877 Q 1056 867 1056 853 L 1056 762 Q 1056 748 1066 738 L 1095 709",
+      "label": {
+        "x": 967.0,
+        "y": 1071.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "民治大道",
+      "kind": "arterial",
+      "extent": "梅林关至清湖以南一带",
+      "path": "M 1045 1201 L 1018 1174 Q 1008 1164 1008 1150 L 1008 997 Q 1008 983 998 973 L 965 940 Q 955 930 955 916 L 955 871",
+      "label": {
+        "x": 1008.0,
+        "y": 1073.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "五和大道",
+      "kind": "arterial",
+      "extent": "坂田经五和、华为至观澜片区",
+      "path": "M 1139 1183 L 1139 994 Q 1139 980 1129 970 L 1111 952 Q 1101 942 1101 928 L 1101 852 Q 1101 838 1111 828 L 1140 799 Q 1150 789 1150 775 L 1150 640",
+      "label": {
+        "x": 1139.0,
+        "y": 1088.5,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "龙观大道",
+      "kind": "arterial",
+      "extent": "大浪、龙华至清湖附近",
+      "path": "M 782 864 L 934 864 Q 948 864 958 854 L 1000 812",
+      "label": {
+        "x": 858.0,
+        "y": 864.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "观澜大道",
+      "kind": "arterial",
+      "extent": "清湖以北至观澜老街一带",
+      "path": "M 1000 812 L 1000 781 Q 1000 767 1010 757 L 1089 678 Q 1099 668 1113 668 L 1198 668",
+      "label": {
+        "x": 1049.5,
+        "y": 717.5,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路限制电动自行车行驶通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_4446474.html"
+      }
+    },
+    {
+      "name": "布龙路",
+      "kind": "arterial",
+      "extent": "布吉经坂田、民治至龙华",
+      "path": "M 1463 1146 L 1381 1064 Q 1371 1054 1357 1054 L 1323 1054 Q 1309 1054 1299 1064 L 1284 1079 Q 1274 1089 1260 1089 L 978 1089 Q 964 1089 954 1079 L 864 989 Q 854 979 854 965 L 854 939 Q 854 925 844 915 L 793 864",
+      "label": {
+        "x": 1119.0,
+        "y": 1089.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "龙岗大道",
+      "kind": "arterial",
+      "extent": "布吉经横岗、荷坳、双龙至坪地",
+      "path": "M 1472 1203 L 1521 1174 Q 1533 1167 1543 1157 L 1981 719 Q 1991 709 2005 709 L 2035 709 Q 2049 709 2059 699 L 2117 641 Q 2127 631 2127 617 L 2127 530",
+      "label": {
+        "x": 1762.0,
+        "y": 938.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳市住房和建设局 · “宜居深圳”道路篇",
+        "url": "https://zjj.sz.gov.cn/gkmlpt/content/12/12195/post_12195519.html"
+      }
+    },
+    {
+      "name": "龙翔大道",
+      "kind": "arterial",
+      "extent": "水官高速一带经大运、龙城至龙岗中心城",
+      "path": "M 1746 879 L 1806 819 Q 1816 809 1830 809 L 1891 809",
+      "label": {
+        "x": 1776.0,
+        "y": 849.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "坪山大道",
+      "kind": "arterial",
+      "extent": "锦龙、坪山中心区至坑梓一带",
+      "path": "M 1914 970 L 1992 892 Q 2002 882 2016 882 L 2090 882 Q 2104 882 2114 872 L 2274 712",
+      "label": {
+        "x": 2194.0,
+        "y": 792.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "深汕路",
+      "kind": "arterial",
+      "extent": "龙岗向东经坪山至坑梓附近",
+      "path": "M 1896 804 L 1988 896 Q 1998 906 2012 906 L 2080 906 Q 2094 906 2104 896 L 2272 728",
+      "label": {
+        "x": 2188.0,
+        "y": 812.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路限制电动自行车行驶通告",
+        "url": "https://szjj.sz.gov.cn/m/YD_ZWGK/YD_TZGG/YD_GGJG/content/post_4446474.html"
+      }
+    },
+    {
+      "name": "丹梓大道",
+      "kind": "arterial",
+      "extent": "坪山高铁站片区经坑梓至深惠交界一带",
+      "path": "M 1988 789 L 2134 789 Q 2139 789 2142 792 L 2146 796 Q 2149 799 2154 799 L 2320 799",
+      "label": {
+        "x": 2237.0,
+        "y": 799.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "罗沙路",
+      "kind": "arterial",
+      "extent": "罗湖经莲塘至梧桐山一带",
+      "path": "M 1540 1556 L 1587 1556 Q 1595 1556 1600 1561 L 1606 1567 Q 1611 1572 1619 1572 L 1822 1572 Q 1836 1572 1846 1562 L 1892 1516",
+      "label": {
+        "x": 1720.5,
+        "y": 1572.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "深盐路",
+      "kind": "arterial",
+      "extent": "沙头角至盐田港区",
+      "path": "M 1892 1516 L 1939 1469 Q 1949 1459 1963 1459 L 1996 1459 Q 2010 1459 2020 1449 L 2090 1379",
+      "label": {
+        "x": 2055.0,
+        "y": 1414.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路客货分离通告",
+        "url": "https://szjj.sz.gov.cn/gkmlpt/content/13/13042/post_13042396.html"
+      }
+    },
+    {
+      "name": "盐梅路",
+      "kind": "arterial",
+      "extent": "盐田港区至大小梅沙一带",
+      "path": "M 2090 1379 L 2138 1379 Q 2152 1379 2162 1389 L 2175 1402 Q 2185 1412 2199 1412 L 2229 1412 Q 2243 1412 2253 1402 L 2281 1374",
+      "label": {
+        "x": 2114.0,
+        "y": 1379.0,
+        "angle": 0
+      },
+      "reference": {
+        "title": "深圳交警 · 部分区域及道路货车通行通告",
+        "url": "https://szjj.sz.gov.cn/ZWGK/TZGG/GGJG/content/post_13073805.html"
+      }
+    },
+    {
+      "name": "坪葵路",
+      "kind": "arterial",
+      "extent": "坪山至葵涌一带",
+      "path": "M 2159 895 L 2159 999 Q 2159 1013 2169 1023 L 2354 1208 Q 2364 1218 2364 1232 L 2364 1383",
+      "label": {
+        "x": 2261.5,
+        "y": 1115.5,
+        "angle": 45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路客货分离通告",
+        "url": "https://szjj.sz.gov.cn/gkmlpt/content/13/13042/post_13042396.html"
+      }
+    },
+    {
+      "name": "坪西路",
+      "kind": "arterial",
+      "extent": "葵涌向南至大鹏、西涌方向",
+      "path": "M 2364 1383 L 2442 1461 Q 2452 1471 2452 1485 L 2452 1643 Q 2452 1657 2462 1667 L 2497 1702 Q 2507 1712 2507 1726 L 2507 1857",
+      "label": {
+        "x": 2452.0,
+        "y": 1564.0,
+        "angle": 90
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路客货分离通告",
+        "url": "https://szjj.sz.gov.cn/gkmlpt/content/13/13042/post_13042396.html"
+      }
+    },
+    {
+      "name": "鹏飞路",
+      "kind": "arterial",
+      "extent": "大鹏中心区向东至大鹏所城一带",
+      "path": "M 2452 1621 L 2527 1621 Q 2541 1621 2551 1611 L 2613 1549 Q 2620 1542 2630 1542 L 2650 1542",
+      "label": {
+        "x": 2582.0,
+        "y": 1580.0,
+        "angle": -45
+      },
+      "reference": {
+        "title": "深圳交警 · 部分道路客货分离通告",
+        "url": "https://szjj.sz.gov.cn/gkmlpt/content/13/13042/post_13042396.html"
+      }
     }
   ],
   "crossing": {
     "name": "港铁东铁线",
     "ports": [
-      { "name": "落马洲", "checkpoint": "福田口岸", "stationIds": ["sz-福田口岸-4", "sz-福田口岸-10"], "x": 1070, "y": 1930 },
-      { "name": "罗湖", "checkpoint": "罗湖口岸", "stationIds": ["sz-罗湖"], "x": 1475, "y": 1930 }
+      {
+        "name": "落马洲",
+        "checkpoint": "福田口岸",
+        "stationIds": [
+          "sz-福田口岸-4",
+          "sz-福田口岸-10"
+        ],
+        "x": 1070,
+        "y": 1930,
+        "id": "hk-lok-ma-chau",
+        "nameEn": "Lok Ma Chau",
+        "localName": "落馬洲",
+        "summary": "从福田口岸走过深圳河，桥的另一端就是落马洲站。",
+        "history": "2007年8月15日，上水至落马洲支线和福田口岸一同启用。支线全长7.4公里，过河的那段路要下车步行。当天上午，通车专列驶进落马洲站，车头冲过了站前的彩带。",
+        "note": "过关的人沿着天桥走，候鸟在附近的湿地停歇。港铁在落马洲湿地管理鸟类栖息地，记录到的访客中有黑脸琵鹭和东方白鹳。",
+        "references": [
+          {
+            "title": "落马洲支线及福田口岸启用促进港深更紧密联系",
+            "url": "https://www.info.gov.hk/gia/general/200708/15/P200708150172.htm",
+            "publisher": "香港特区政府新闻公报"
+          },
+          {
+            "title": "2024年可持续发展报告 · 管理落马洲湿地",
+            "url": "https://www.mtr.com.hk/sustainability/assets/pdf/ch/2024/Sustainability_Report.pdf#page=84",
+            "publisher": "香港铁路有限公司"
+          },
+          {
+            "title": "东铁线的起点、两铁合并与过海延线",
+            "url": "https://www.hyd.gov.hk/tc/road_and_railway/railway_network/er/index.html",
+            "publisher": "香港路政署"
+          }
+        ]
+      },
+      {
+        "name": "罗湖",
+        "checkpoint": "罗湖口岸",
+        "stationIds": [
+          "sz-罗湖"
+        ],
+        "x": 1475,
+        "y": 1930,
+        "id": "hk-lo-wu",
+        "nameEn": "Lo Wu",
+        "localName": "羅湖",
+        "summary": "同叫罗湖，深圳河两岸的车站各有一段铁路史。",
+        "history": "1910年10月1日，九广铁路英段通车。列车从尖沙咀的临时总站开出，沿途经过沙田、粉岭，到罗湖约需一小时二十八分。次年，从广州大沙头铺来的华段也通了车，两段铁路在这里接上。",
+        "note": "香港政府档案处记录，1985年罗湖站的双层行人桥落成。今天，从深圳地铁罗湖站到东铁线的羅湖站，仍需步行过关。",
+        "references": [
+          {
+            "title": "九广铁路百年档案文献展 · 通车",
+            "url": "https://www.grs.gov.hk/ws/online/KCR/sc/sec1/subsec-3.html",
+            "publisher": "香港政府档案处"
+          },
+          {
+            "title": "九广铁路百年档案文献展 · 站桥掠影",
+            "url": "https://www.grs.gov.hk/ws/online/KCR/sc/sec3/index.html",
+            "publisher": "香港政府档案处"
+          },
+          {
+            "title": "港铁 · 东铁线过境服务",
+            "url": "https://www.mtr.com.hk/ch/customer/services/to_from_lw_lmc.html",
+            "publisher": "香港铁路有限公司"
+          }
+        ]
+      }
     ],
-    "via": { "name": "上水", "x": 1272, "y": 2012 },
+    "via": {
+      "name": "上水",
+      "x": 1272,
+      "y": 2012,
+      "id": "hk-sheung-shui",
+      "nameEn": "Sheung Shui",
+      "localName": "上水",
+      "summary": "从两个铁路口岸南下，列车都经过上水。",
+      "history": "上水站在20世纪30年代启用。往北的列车从这里分赴罗湖和落马洲；往南则经粉岭、沙田，沿东铁线过海到金钟。地名比车站早得多，围内村与19世纪陆续兴建的七条邻村合称上水乡。",
+      "note": "上水廖氏的祠堂廖万石堂曾传出读书声。1932年，族人把祠堂分隔成课室，办起小学。直到1974年，学校才迁到上水马会道。",
+      "references": [
+        {
+          "title": "在北区设置墟市及夜市研究 · 北区概况",
+          "url": "https://www.districtcouncils.gov.hk/north/doc/2016_2019/tc/working_groups_doc/housing/12624/dc_housing_wg_2017_01_ch.pdf#page=26",
+          "publisher": "香港北区区议会研究文件"
+        },
+        {
+          "title": "上水廖万石堂 · 上水乡的形成与祠堂沿革",
+          "url": "https://www.amo.gov.hk/filemanager/amo/common/form/liu_man_shek_panel.pdf#page=1",
+          "publisher": "香港古物古迹办事处"
+        },
+        {
+          "title": "东铁线的起点、两铁合并与过海延线",
+          "url": "https://www.hyd.gov.hk/tc/road_and_railway/railway_network/er/index.html",
+          "publisher": "香港路政署"
+        },
+        {
+          "title": "港铁 · 上水与两条口岸支线",
+          "url": "https://www.mtr.com.hk/ch/customer/services/train_service_index.html",
+          "publisher": "香港铁路有限公司"
+        }
+      ]
+    },
     "towards": "金钟",
     "references": [
-      { "title": "港铁 · 东铁线过境服务", "url": "https://www.mtr.com.hk/ch/customer/services/to_from_lw_lmc.html" },
-      { "title": "港铁 · 上水与两条口岸支线", "url": "https://www.mtr.com.hk/ch/customer/services/train_service_index.html" }
-    ]
+      {
+        "title": "港铁 · 东铁线过境服务",
+        "url": "https://www.mtr.com.hk/ch/customer/services/to_from_lw_lmc.html"
+      },
+      {
+        "title": "港铁 · 上水与两条口岸支线",
+        "url": "https://www.mtr.com.hk/ch/customer/services/train_service_index.html"
+      }
+    ],
+    "id": "hk-east-rail",
+    "roadAccess": {
+      "stationId": "sz-深圳湾口岸",
+      "text": "经深圳湾口岸过关后，可搭乘B2巴士到元朗站转乘港铁。拟经此处的港深西部铁路仍在规划中，现时口岸没有港铁站。",
+      "references": [
+        {
+          "title": "香港运输署 · 前往深圳湾口岸",
+          "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_shenzhen_bay_port/index.html"
+        },
+        {
+          "title": "港深西部铁路香港段方案刊宪",
+          "url": "https://www.info.gov.hk/gia/general/202612/11/P2026121100255.htm"
+        }
+      ]
+    }
   }
 }

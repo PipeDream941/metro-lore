@@ -1,3 +1,7 @@
+/**
+ * The map of the 年代 view: track draws itself as the years go by, over a faint print of
+ * today's network. Progress is written straight to the DOM, not through React state.
+ */
 import { animate } from 'motion/react'
 import { forwardRef, memo, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Camera, type Insets, type View } from '../../lib/camera'
@@ -5,7 +9,7 @@ import { dotDate, type EraModel, type EraStretch, type EraYearState } from '../.
 import { bindGestures } from '../../lib/gestures'
 import { placeLabels, type LabelInput, type Obstacles, type Placement } from '../../lib/labels'
 import type { NetworkModel } from '../../lib/model'
-import { emptyBox, growBox, unionBox, type Box, type Pt } from '../../lib/path'
+import { boxesOverlap, emptyBox, growBox, unionBox, type Box, type Pt } from '../../lib/path'
 import { canvasMeasure } from '../map/scene'
 
 export interface EraMapHandle {
@@ -36,6 +40,7 @@ const LOD_NAMES = 0.62
 const MAX_FIT = 1.7
 /** Zoomed out past this (a whole line on a phone), track, stops and the head keep their on-screen size. */
 const FLOOR_MARKS = 0.6
+const CITY_MARKS = 0.38
 /** Likewise for the names at the ends of open track: never smaller than FS × 0.82 ≈ 10.7 px. */
 const FLOOR_NAMES = 0.82
 const floor = (at: number, k: number) => Math.max(1, at / k)
@@ -44,7 +49,6 @@ const vars = (v: Record<string, string | number>) => v as CSSProperties
 
 interface EraLabel {
   id: string
-  name: string
   p: Placement
   /** The station: labels are drawn relative to it, so they can grow around it. */
   x: number
@@ -64,7 +68,7 @@ function layoutLabels(model: NetworkModel, era: EraModel): Map<string, EraLabel>
   const markers = ids.map((id) => ({ id, ...model.stationById.get(id)!.coord, r: R_END + 0.6 }))
   const ends = new Set(era.stretches.flatMap((s) => [s.stationIds[0]!, s.stationIds[s.stationIds.length - 1]!]))
   const prev = new Map<string, string>()
-  for (const l of era.lines) l.stationIds.forEach((id, i) => i > 0 && prev.set(id, l.stationIds[i - 1]!))
+  for (const l of era.lines) for (const route of l.routes) route.forEach((id, i) => i > 0 && prev.set(id, route[i - 1]!))
   const inputs: LabelInput[] = ids.map((id) => {
     const s = model.stationById.get(id)!
     return {
@@ -87,7 +91,7 @@ function layoutLabels(model: NetworkModel, era: EraModel): Map<string, EraLabel>
   for (const id of ids) {
     const p = placed.get(id)
     const s = model.stationById.get(id)!
-    if (p) out.set(id, { id, name: s.name, p, x: s.coord.x, y: s.coord.y })
+    if (p) out.set(id, { id, p, x: s.coord.x, y: s.coord.y })
   }
   return out
 }
@@ -99,7 +103,7 @@ const Ghost = memo(function Ghost({ model, era }: { model: NetworkModel; era: Er
     <g className="era-ghost" aria-hidden="true">
       {model.lines.map((l) => {
         const ds = [l.path, l.unopenedPath, ...(l.branches ?? []).map((b) => b.path)].filter((d): d is string => !!d)
-        if (covered.has(l.id))
+        if (era.lines.length === 1 && covered.has(l.id))
           return (
             <g key={l.id} className="era-future lc" style={vars({ '--c': l.color })}>
               {ds.map((d, i) => (
@@ -159,7 +163,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
     const offset = String(len * (1 - p))
     for (const path of el.paths) path.style.strokeDashoffset = offset
     el.body.classList.toggle('is-empty', p < 0.0005)
-    if (drawing && p > 0 && p < 1) {
+    if (drawing && len > 0 && p > 0 && p < 1) {
       const at = s.poly.pointAt(p * len)
       el.head.setAttribute('transform', `translate(${at.x} ${at.y})`)
       el.head.classList.add('is-on')
@@ -167,7 +171,10 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
       el.head.classList.remove('is-on')
     }
     for (const stop of s.stops) {
-      const on = p >= stop.at - 1e-4
+      // Several stretches can refer to one interchange. Only the first arrival
+      // owns the station marker, so later line animations cannot switch it off.
+      if (era.openedBy.get(stop.id) !== s) continue
+      const on = p > 0 && p >= stop.at - 1e-4
       els.current.st.get(stop.id)?.classList.toggle('is-on', on)
       els.current.lb.get(stop.id)?.classList.toggle('is-on', on)
     }
@@ -230,15 +237,20 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
     }
     let v = fit(box)
     // That far out the end names are drawn larger than placed (FLOOR_NAMES), so leave room for them.
-    for (let i = 0; i < 2 && floor(FLOOR_NAMES, v.k) > 1; i++) {
+    for (let i = 0; i < 5 && floor(FLOOR_NAMES, v.k) > 1; i++) {
       const s = floor(FLOOR_NAMES, v.k)
       let grown = box
       for (const id of st.ends) {
         const l = labels.get(id)
         if (l) grown = unionBox(grown, { x0: l.x + (l.p.box.x0 - l.x) * s, y0: l.y + (l.p.box.y0 - l.y) * s, x1: l.x + (l.p.box.x1 - l.x) * s, y1: l.y + (l.p.box.y1 - l.y) * s })
       }
-      v = fit(grown)
+      const next = fit(grown)
+      const stable = Math.abs(next.k - v.k) < v.k * 0.002
+      v = next
+      if (stable) break
     }
+    // Fixed-size names can need more than the usual zoom-out margin on a narrow screen.
+    cam.kMin = Math.min(cam.kMin, v.k)
     return v
   }
 
@@ -292,7 +304,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
       g.setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.k})`)
       const next = v.k < LOD_NAMES ? 'far' : 'near'
       if (next !== lod) el.dataset.lod = lod = next
-      const s = floor(FLOOR_MARKS, v.k)
+      const s = floor(era.lines.length > 1 ? CITY_MARKS : FLOOR_MARKS, v.k)
       const l = floor(FLOOR_NAMES, v.k)
       if (s !== zs) el.style.setProperty('--zs', String((zs = s)))
       if (l !== zl) el.style.setProperty('--zl', String((zl = l)))
@@ -302,6 +314,38 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
     return cam.subscribe(paint)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cam])
+
+  // End names stay legible at phone scale. Give this year's termini first
+  // choice of space and hide names that would cover a station or another name.
+  useLayoutEffect(() => {
+    if (era.lines.length < 2) return
+    const ends = [...state.ends].sort((a, b) => Number(state.freshStations.has(b)) - Number(state.freshStations.has(a)))
+    const stations = [...state.stations].map((id) => model.stationById.get(id)!.coord)
+    let last = 0
+    const place = ({ k }: View) => {
+      const step = Math.min(FLOOR_NAMES, Math.floor(k * 50) / 50)
+      if (step === last) return
+      last = step
+      const factor = floor(FLOOR_NAMES, Math.max(0.01, step))
+      const taken: Box[] = []
+      const halo = R * floor(CITY_MARKS, Math.max(0.01, step))
+      for (const id of ends) {
+        const label = labels.get(id)
+        if (!label) continue
+        const { x, y, p: { box } } = label
+        const area = {
+          x0: x + (box.x0 - x) * factor, x1: x + (box.x1 - x) * factor,
+          y0: y + (box.y0 - y) * factor, y1: y + (box.y1 - y) * factor,
+        }
+        const busy = factor > 1 && (taken.some((b) => boxesOverlap(b, area)) || stations.some((s) =>
+          s.x > area.x0 - halo && s.x < area.x1 + halo && s.y > area.y0 - halo && s.y < area.y1 + halo))
+        els.current.lb.get(id)?.toggleAttribute('data-crowded', busy)
+        if (!busy) taken.push(area)
+      }
+    }
+    place(cam.view)
+    return cam.subscribe(place)
+  }, [cam, model, era, state, labels])
 
   useLayoutEffect(() => {
     const el = containerRef.current!
@@ -428,7 +472,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
 
   const tipStation = tip ? model.stationById.get(tip.id) : undefined
   const tipStretch = tip ? era.openedBy.get(tip.id) : undefined
-  const tipLines = tip ? era.lines.filter((l) => l.stationIds.includes(tip.id)) : []
+  const tipLines = tip ? era.lines.filter((l) => state.byLine.get(l.line.id)?.has(tip.id)) : []
 
   return (
     <div ref={containerRef} className="era-map" data-lod="near" role="application" aria-label={`${era.scopeLabel} · ${state.year} 年底`}>
@@ -452,7 +496,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
           </g>
           <g className="era-stations">
             {[...coords].map(([id, c]) => {
-              const line = era.lines.find((l) => l.stationIds.includes(id))!.line
+              const opening = era.openedBy.get(id)!
               const end = state.ends.has(id)
               return (
                 <g
@@ -463,7 +507,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
                   data-fresh={state.freshStations.has(id) || undefined}
                   data-tip={tip?.id === id || undefined}
                   transform={`translate(${c.x} ${c.y})`}
-                  style={vars({ '--c': line.color })}
+                  style={vars({ '--c': opening.color })}
                 >
                   <g className="era-st-pop">
                     <circle r={end ? R_END : R} />
@@ -499,7 +543,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
                   fontSize={FS}
                   textAnchor={l.p.anchor}
                 >
-                  {l.name}
+                  {state.nameOf(l.id)}
                 </text>
               </g>
             ))}
@@ -509,12 +553,15 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
       <div ref={tipRef} className={`era-tip${tipStation ? ' is-on' : ''}`} data-sid={tip?.id} aria-hidden="true">
         {tipStation && (
           <>
-            <div className="era-tip-name">{tipStation.name}</div>
+            <div className="era-tip-name">
+              {state.nameOf(tipStation.id)}
+              {state.nameOf(tipStation.id) !== tipStation.name && `（今${tipStation.name}）`}
+            </div>
             <div className="era-tip-meta">
               {tipLines.map((l) => (
                 <span key={l.line.id} className="era-tip-line lc" style={vars({ '--c': l.line.color })} />
               ))}
-              {tipStretch ? <span>{dotDate(tipStretch.opened)} 开通</span> : null}
+              {tipStretch ? <span>{dotDate(tipStretch.opened)} {tipStretch.fromName === tipStretch.toName ? '启站' : '区段通车'}</span> : null}
               {state.freshStations.has(tipStation.id) && <span className="era-tip-new">当年新站</span>}
             </div>
           </>

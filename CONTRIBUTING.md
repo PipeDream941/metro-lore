@@ -19,12 +19,14 @@
 2. `summary` 不超过 40 字，`etymology` 用自己的话写证据所及的历史。`folklore` 是单独的小记，可写有出处的地方生活或传说，无资料时留空。使用中文全角标点。
 3. `namingEvidence` 填 `place-history`（地名沿革）、`landmark`（相关地标）或 `partial`（词源待考）。有争议时并列说法和来源。传说、曾用工程名、正式站名要分开写。
 4. `references` 至少一条，填写 `title`、`publisher`，有可访问原文时补 `url`。尽量使用命名公告、地名志和地方档案。搜索摘要、模型回答和链接返回成功都不能代替阅读原文。
-5. 改完站表或风物后，运行 `node scripts/coverage.mjs > docs/shenzhen-coverage.md`。核对索引变化和同名站的显示效果。
+5. 材料载有明确日期时，可在该条引用中加 `records` 数组，逐条写 `date`、`kind`、`text`。例如锦龙站征求意见稿的记录为 `{"date":"2021-02-25","kind":"公示","text":"牛角龙站"}`。用能打开的原文链接，保留年、年月或完整日期。报道日期与事件日期要分清。公示、批复和通车分别记录。
+6. 改完站表或风物后，运行 `node scripts/coverage.mjs > docs/shenzhen-coverage.md`。核对索引变化和同名站的显示效果。
 
 ## 改地图或交互
 
 - 线网和换乘关系放在站表中。出站换乘、步行接驳、贯通运营各有字段。[线路逻辑](src/lib/line.ts)决定高亮哪些线，当前漫游线单独决定上一站和下一站。
-- [道路与口岸](data/cities/shenzhen/context.json)和[区域轮廓](data/cities/shenzhen/districts.json)只作参照。使用示意坐标，标明范围和来源，检查小屏遮挡、缩放、深色主题及关闭状态。新线路的时间资料写入 [eras.json](data/cities/shenzhen/eras.json)，逐段附日期和依据。
+- [道路与口岸](data/cities/shenzhen/context.json)和[区域轮廓](data/cities/shenzhen/districts.json)只作参照。使用示意坐标，标明范围和来源，检查小屏遮挡、缩放、深色主题及关闭状态。港铁站名及其资料单独放在口岸图层中。
+- [eras.json](data/cities/shenzhen/eras.json)按线写现行运营单位、分期工程和首次载客日期，逐条注明出处。遇到越站通过的区段，列出当时不办理客运的站点。后来增停的站点另列，不重复计算延伸段起点。车站运营后更名，在更名记录中附 `formerName`，填写站点 ID 和更名前的运营名。工程名、公示名只放在站点文章中。改完运行 `node scripts/line-history.mjs > docs/shenzhen-lines.md`。
 - 新文件和函数在开头简述用途。避免提交本机路径、访问凭据、整份扫描件、未经授权的照片及采集缓存。
 
 ## 验证
@@ -39,6 +41,6 @@ npm run build
 
 执行 `npm run dev` 后用桌面与手机宽度各试一次。选车公庙时四条线应同时亮起，切到 9 号线后下一站是香梅。搜“水背”应能看到水贝和命中的原文。打开全部图层后，罗湖应仍可点选，口岸不能算作站内换乘。
 
-如本机已安装可运行 `ego-browser nodejs` 的工具，可另外执行 `npm run ui -- interchange geography stories spotlight`。该工具不在 npm 依赖中。
+本机安装了支持 `ego-browser nodejs` 的工具时，可执行 `npm run check` 按改动范围检查，或运行 `npm run ui -- interchange geography crossing era` 单独查交互。该工具不在 npm 依赖中。用 `npm run map` 查看代码目录，按 `npm run map -- spotlight` 这样的方式搜索相关注释。
 
 提交自有代码时请确认可按项目的 [MIT 许可](LICENSE)分发。资料请标明来源、权利和允许的使用范围，参见[资料说明](NOTICE.md)。

@@ -25,8 +25,8 @@ await page.cdp('Page.addScriptToEvaluateOnNewDocument', {
     // nothing here depends on how the map moves itself.
     window.__view = () => {
       const all = [...document.querySelectorAll('.map .st')].map((e) => {
-        const [x, y] = e.getAttribute('transform').match(/-?[\\d.]+/g).map(Number)
-        return { x, y, e }
+        const ring = e.querySelector('.st-ring')
+        return { x: ring.cx.baseVal.value, y: ring.cy.baseVal.value, e }
       })
       const [a, b] = [all.reduce((p, q) => (q.x < p.x ? q : p)), all.reduce((p, q) => (q.x > p.x ? q : p))]
       const at = (s) => {
@@ -54,8 +54,10 @@ const settle = (quiet = 200, max = 5000) =>
         let since = t0
         const look = () => {
           const box = (s) => {
-            const r = document.querySelector(s)?.getBoundingClientRect()
-            return r ? `${r.x.toFixed(1)},${r.y.toFixed(1)}` : '-'
+            const e = document.querySelector(s)
+            const r = e?.getBoundingClientRect()
+            // With motion turned off, a page leaves by fading alone.
+            return r ? `${r.x.toFixed(1)},${r.y.toFixed(1)},${getComputedStyle(e).opacity}` : '-'
           }
           const now = [Object.values(window.__view()).map((n) => n.toFixed(2)), box('.drawer'), box('.legend'), box('.drawer-article:last-child'), document.querySelectorAll('.drawer, .drawer-article').length].join('|')
           // A page on its way out is not at rest however still it looks, and while the theme
@@ -117,7 +119,7 @@ const stop = (name) =>
 /** The middle of a line's own track between two of its stops, bends included. */
 const track = (line, a, b) =>
   onMap(`${line} ${a}–${b}`, ([line, a, b]) => {
-    const at = (id) => document.querySelector(`.st[data-sid="${id}"]`).getAttribute('transform').match(/-?[\d.]+/g).map(Number)
+    const at = (id) => ['cx', 'cy'].map((c) => document.querySelector(`.st[data-sid="${id}"] .st-ring`)[c].baseVal.value)
     const along = (path, [x, y]) => {
       let best = { d: Infinity, s: 0 }
       for (let s = 0, n = path.getTotalLength(); s <= n; s += 2) {

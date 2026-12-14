@@ -1,3 +1,4 @@
+/** 关于与图例: what this is, how to read the map, the keys, and the sources of the map. */
 import { AnimatePresence, motion } from 'motion/react'
 import type { CityNetwork } from '../../types/network'
 
@@ -77,7 +78,10 @@ export function AboutPanel({ open, city, loreCount, onClose }: { open: boolean; 
 
             <h3 className="about-h">怎样读一站</h3>
             <p className="about-src">「地名沿革」记录地名的历史与不同说法。「相关地标」介绍附近的建筑、道路或机构。「词源待考」只列已查到的线索。每篇末尾可查出处。</p>
-            <p className="about-src">也可以搜两个字以上的旧地名或风物关键词，找出提到它们的车站。</p>
+            <p className="about-src">搜两个字以上的旧地名、拟用站名或风物关键词，可以找到提到它们的车站。部分车站的「本站沿革」可按日期打开对应的原文。</p>
+
+            <h3 className="about-h">线路与年代</h3>
+            <p className="about-src">点通车日期，看当年开通的区段和线路档案。年份轴按首次载客显示，站位沿用现图。有更名记录的车站显示当时的名字，例如 2007 年的皇岗站。运营单位列现行分工。</p>
 
             <h3 className="about-h">操作</h3>
             <dl className="about-keys">
@@ -115,18 +119,28 @@ export function AboutPanel({ open, city, loreCount, onClose }: { open: boolean; 
             {context?.roads?.length && (
               <>
                 <h3 className="about-h">道路示意</h3>
-                <p className="about-src">只画部分路段，位置随线网调整，不能据此判断距离、出入口或通行路线。</p>
-                <ul className="about-district-sources">
-                  {context.roads.map((road) => (
-                    <li key={road.name}><a href={road.reference.url} target="_blank" rel="noreferrer" title={road.reference.title}>{road.name} · {road.extent}</a></li>
-                  ))}
-                </ul>
+                <p className="about-src">放大看路名与高速编号。位置和弯道随线网调整，只示意走向，不显示路况、出入口或通行路线。</p>
+                {Object.entries({ motorway: '高速公路', express: '快速路与跨湾通道', arterial: '主干道' }).map(([kind, title]) => {
+                  const entries = context.roads!.filter((road) => road.kind === kind)
+                  return entries.length > 0 && (
+                    <details key={kind} className="road-index">
+                      <summary>{title} · {entries.length} 段</summary>
+                      <ul className="about-district-sources">
+                        {entries.map(({ name, code, extent, reference }) => (
+                          <li key={name}>
+                            <a href={reference.url} target="_blank" rel="noreferrer" title={reference.title}>{code && `${code} `}{name} · {extent}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )
+                })}
               </>
             )}
             {context?.crossing && (
               <>
                 <h3 className="about-h">{context.crossing.name} · 口岸段</h3>
-                <p className="about-src">过关后可转乘港铁。图上仅示两支线经{context.crossing.via.name}往{context.crossing.towards}的关系，港铁站不计入深圳站数。</p>
+                <p className="about-src">过关后可转乘港铁。图上画出两支线经{context.crossing.via.name}往{context.crossing.towards}的关系。点站名读沿革，也能用繁体、英文查找。港铁站不计入深圳站数。</p>
                 <ul className="about-district-sources">
                   {context.crossing.references.map((ref) => <li key={ref.url}><a href={ref.url} target="_blank" rel="noreferrer">{ref.title}</a></li>)}
                 </ul>

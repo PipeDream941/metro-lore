@@ -2,6 +2,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { memo, type CSSProperties, type ReactNode } from 'react'
 import type { DistrictOverlay } from '../../types/network'
+import type { Tongue } from './redraw'
 import type { OverviewLabel, Scene } from './scene'
 
 const cls = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
@@ -61,6 +62,7 @@ export const Tracks = memo(function Tracks({ scene, lines, playing }: LayerProps
       <g className="map-base">
         <Lines scene={scene} playing={playing} />
         <Links scene={scene} playing={playing} />
+        <Stations scene={scene} />
       </g>
       {lines && (
         <Highlight lines={lines}>
@@ -73,29 +75,45 @@ export const Tracks = memo(function Tracks({ scene, lines, playing }: LayerProps
   )
 })
 
-/** The two name layers follow the same zoom thresholds in both copies. */
-export const Stops = memo(function Stops({ scene, lines }: LayerProps) {
+/** The sets of lines that meet any of these, each a group of stops and names to light up as one. */
+function meeting(scene: Scene, lines: string[]) {
   const groups = new Set<string>()
-  if (lines) for (const s of scene.stations) if (belongs(s.lines, lines)) groups.add(s.lines)
-  const highlight = (kind: string) => Array.from(groups, (group) => <use key={group} href={`#${groupId(kind, group)}`} />)
+  for (const s of scene.stations) if (belongs(s.lines, lines)) groups.add(s.lines)
+  return Array.from(groups)
+}
+
+export const Stops = memo(function Stops({ scene, lines }: LayerProps) {
   return (
     <>
-      <g className="map-base">
-        <Stations scene={scene} />
-        <Labels scene={scene} />
-      </g>
       {lines && (
         <Highlight lines={lines}>
-          {highlight('stop')}
-          <g className="lb-layer lb-layer-cn">{highlight('cn')}</g>
-          <g className="lb-layer lb-layer-en">{highlight('en')}</g>
+          {meeting(scene, lines).map((group) => <use key={group} href={`#${groupId('stop', group)}`} />)}
         </Highlight>
       )}
     </>
   )
 })
 
-/** Reference the moving anchors so the camera only ever positions each pin once. */
+/** The names along the lines, in one language. Each language is a drawing of its own: see redraw.ts. */
+export const Names = memo(function Names({ scene, lines, tongue }: LayerProps & { tongue: Tongue }) {
+  return (
+    <>
+      <g className="map-base">
+        <Labels scene={scene} tongue={tongue} />
+      </g>
+      {lines && (
+        <Highlight lines={lines}>
+          {meeting(scene, lines).map((group) => <use key={group} href={`#${groupId(tongue, group)}`} />)}
+        </Highlight>
+      )}
+    </>
+  )
+})
+
+/**
+ * The lines' own pins are drawn again rather than referenced like the rest: each move of the
+ * camera sets every pin, and a reference is torn down and rebuilt whenever its source changes.
+ */
 export const Pins = memo(function Pins({ scene, lines, items }: LayerProps & { items: OverviewLabel[] }) {
   return (
     <>
@@ -105,19 +123,17 @@ export const Pins = memo(function Pins({ scene, lines, items }: LayerProps & { i
       </g>
       {lines && (
         <Highlight lines={lines}>
-          {scene.badges.map((b, i) => lines.includes(b.lineId) && <use key={b.key} href={`#metro-badge-${i}`} />)}
-          <g className="ov">
-            {items.map((o) => belongs(o.lines, lines) && <use key={o.id} href={`#metro-name-${o.id}`} />)}
-          </g>
+          <Badges scene={scene} lines={lines} />
+          <Overview scene={scene} items={items} lines={lines} />
         </Highlight>
       )}
     </>
   )
 })
 
-export const Districts = memo(function Districts({ overlay, visible }: { overlay: DistrictOverlay; visible: boolean }) {
+export const Districts = memo(function Districts({ overlay }: { overlay: DistrictOverlay }) {
   return (
-    <g className="district-layer" data-visible={visible}>
+    <g className="districts">
       {overlay.regions.map((district) => (
         <g key={district.id}>
           <path className="district-boundary" d={district.boundary} />
@@ -197,6 +213,11 @@ const Links = memo(function Links({ scene, playing }: { scene: Scene; playing: b
   )
 })
 
+/**
+ * Stops are placed by their centres and shaded by their fill. With a transform or an opacity
+ * each, the browser splits them over a dozen layers as large as the map, and close up those
+ * alone take a good part of the memory it has for drawings.
+ */
 const Stations = memo(function Stations({ scene }: { scene: Scene }) {
   return (
     <g className="stations">
@@ -206,13 +227,12 @@ const Stations = memo(function Stations({ scene }: { scene: Scene }) {
           className={cls('st lc', s.xfer && 'is-xfer', s.planned && 'is-planned')}
           data-sid={s.id}
           data-lines={s.lines}
-          transform={`translate(${s.x} ${s.y})`}
-          style={vars({ '--c': s.color, '--d': `${Math.round(s.delay)}ms` })}
+          style={vars({ '--c': s.color, '--r': `${s.r}px`, '--d': `${Math.round(s.delay)}ms` })}
         >
           <g className="st-pop">
-            {s.hasNote && <circle className="st-glow" r={s.r + 5.5} />}
-            <circle className="st-ring" r={s.r} />
-            {s.hasNote && <circle className="st-lore" r={s.xfer ? 2 : 1.55} />}
+            {s.hasNote && <circle className="st-glow" cx={s.x} cy={s.y} r={s.r + 5.5} />}
+            <circle className="st-ring" cx={s.x} cy={s.y} r={s.r} />
+            {s.hasNote && <circle className="st-lore" cx={s.x} cy={s.y} r={s.xfer ? 2 : 1.55} />}
           </g>
         </g>
       ))}
@@ -220,58 +240,50 @@ const Stations = memo(function Stations({ scene }: { scene: Scene }) {
   )
 })
 
-/**
- * Chinese and English names live in separate layers so a zoom-level change fades
- * two groups instead of starting hundreds of per-label transitions mid-flight.
- */
-const Labels = memo(function Labels({ scene }: { scene: Scene }) {
+const Labels = memo(function Labels({ scene, tongue }: { scene: Scene; tongue: Tongue }) {
   return (
     <g className="labels">
-      <g className="lb-layer lb-layer-cn">
-        {byLines('cn', scene.labels, (l) => (
-          <text
-            key={l.id}
-            className={cls('lb lb-cn', l.xfer && 'is-xfer', l.planned && 'is-planned', l.halo && 'has-halo')}
-            data-sid={l.id}
-            data-lines={l.lines}
-            x={l.p.tx}
-            y={l.p.cnY}
-            fontSize={l.fsCn}
-            textAnchor={l.p.anchor}
-          >
-            {l.cn}
-          </text>
-        ))}
-      </g>
-      <g className="lb-layer lb-layer-en">
-        {byLines('en', scene.labels, (l) =>
-          l.en.length ? (
-            <text key={l.id} className={cls('lb lb-en', l.halo && 'has-halo')} data-sid={l.id} data-lines={l.lines} fontSize={l.fsEn} textAnchor={l.p.anchor}>
-              {l.en.map((t, i) => (
-                <tspan key={i} x={l.p.tx} y={l.p.enY[i]}>
-                  {t}
-                </tspan>
-              ))}
+      {tongue === 'cn'
+        ? byLines('cn', scene.labels, (l) => (
+            <text
+              key={l.id}
+              className={cls('lb lb-cn', l.xfer && 'is-xfer', l.planned && 'is-planned', l.halo && 'has-halo')}
+              data-sid={l.id}
+              data-lines={l.lines}
+              x={l.p.tx}
+              y={l.p.cnY}
+              fontSize={l.fsCn}
+              textAnchor={l.p.anchor}
+            >
+              {l.cn}
             </text>
-          ) : null,
-        )}
-      </g>
+          ))
+        : byLines('en', scene.labels, (l) =>
+            l.en.length ? (
+              <text key={l.id} className={cls('lb lb-en', l.halo && 'has-halo')} data-sid={l.id} data-lines={l.lines} fontSize={l.fsEn} textAnchor={l.p.anchor}>
+                {l.en.map((t, i) => (
+                  <tspan key={i} x={l.p.tx} y={l.p.enY[i]}>
+                    {t}
+                  </tspan>
+                ))}
+              </text>
+            ) : null,
+          )}
     </g>
   )
 })
 
-const Badges = memo(function Badges({ scene }: { scene: Scene }) {
+const Badges = memo(function Badges({ scene, lines }: LayerProps) {
+  const badges = lines ? scene.badges.filter((b) => lines.includes(b.lineId)) : scene.badges
   return (
     <g className="badges">
-      {scene.badges.map((b, i) => (
-        <g key={b.key} id={`metro-badge-${i}`}>
-          <g className="bdg lc" data-x={b.x} data-y={b.y} style={vars({ '--c': b.color, '--d': `${Math.round(b.delay)}ms` })}>
-            <g className="bdg-body" transform={`translate(${b.ox} ${b.oy})`}>
-              <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={3.6} />
-              <text y={3.6} textAnchor="middle" fill={b.ink}>
-                {b.text}
-              </text>
-            </g>
+      {badges.map((b) => (
+        <g key={b.key} className="bdg lc" data-x={b.x} data-y={b.y} style={vars({ '--c': b.color, '--d': `${Math.round(b.delay)}ms` })}>
+          <g className="bdg-body" transform={`translate(${b.ox} ${b.oy})`}>
+            <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={3.6} />
+            <text y={3.6} textAnchor="middle" fill={b.ink}>
+              {b.text}
+            </text>
           </g>
         </g>
       ))}
@@ -279,13 +291,14 @@ const Badges = memo(function Badges({ scene }: { scene: Scene }) {
   )
 })
 
-const Overview = memo(function Overview({ scene, items }: { scene: Scene; items: OverviewLabel[] }) {
+const Overview = memo(function Overview({ scene, items, lines }: LayerProps & { items: OverviewLabel[] }) {
+  const names = lines ? items.filter((o) => belongs(o.lines, lines)) : items
   return (
     <g className="ov">
-      {items.map((o) => {
+      {names.map((o) => {
         const s = scene.stationById.get(o.id)!
         return (
-          <g key={o.id} id={`metro-name-${o.id}`} className="ov-item" data-sid={o.id} data-lines={o.lines} data-x={s.x} data-y={s.y} style={vars({ '--d': `${Math.round(s.delay + 260)}ms` })}>
+          <g key={o.id} className="ov-item" data-sid={o.id} data-lines={o.lines} data-x={s.x} data-y={s.y} style={vars({ '--d': `${Math.round(s.delay + 260)}ms` })}>
             <text className={cls(o.halo && 'has-halo')} x={o.dx} y={o.dy} textAnchor={o.anchor}>
               {o.text}
             </text>

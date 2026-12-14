@@ -7,24 +7,25 @@
   z-index: 1;
   /* Clip the transformed network at the screen, including during layer fades. */
   contain: paint;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   cursor: default;
-}
-.map.is-grabbing {
-  cursor: grabbing;
 }
 .map.is-pointing {
   cursor: pointer;
 }
 /* One hit surface above the SVG. Otherwise a camera move under a stationary
-   pointer can make the browser walk the drawing before our own pickAt runs. */
-.map::after {
-  content: '';
+   pointer can make the browser walk the drawing before our own pickAt runs.
+   It has to be beside the drawing: below an element with touch-action or a wheel
+   listener, every name and stop counts as a region for touches and wheels, and the
+   browser adds up all of them again on each frame of a move. */
+.map-surface {
   position: absolute;
   inset: 0;
-  pointer-events: auto;
+  touch-action: none;
+}
+.map-surface.is-grabbing {
+  cursor: grabbing;
 }
 .map > svg {
   position: absolute;
@@ -37,10 +38,9 @@
   /* Hit testing is on .map. Don't inherit each cursor change into the whole drawing. */
   cursor: default;
 }
-.map > .map-network {
+.map > :is(.map-network, .map-names) {
   overflow: visible;
   transform-origin: 0 0;
-  will-change: transform;
 }
 .map text {
   font-family: var(--font-sans);
@@ -48,16 +48,21 @@
   text-rendering: geometricPrecision;
 }
 
-.district-layer {
+/* Not just invisible: outlines of constant width are laid out again on every move. Hiding
+   a group inside an SVG does not spare them that, hiding the whole SVG does. */
+.map > .district-layer {
+  display: none;
   opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+  transition:
+    opacity 0.24s ease,
+    display 0.24s allow-discrete;
 }
-.district-layer[data-visible='true'] {
+.map > .district-layer[data-visible='true'] {
+  display: block;
   opacity: 1;
-  visibility: visible;
-  transition: opacity 0.24s ease, visibility 0s;
+  @starting-style {
+    opacity: 0;
+  }
 }
 .district-boundary {
   fill: color-mix(in srgb, var(--district, #679c91) 12%, transparent);
@@ -67,9 +72,9 @@
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.district-layer > g:nth-child(3n + 2) { --district: #be9172; }
-.district-layer > g:nth-child(3n) { --district: #8692be; }
-.district-layer > g:nth-child(4n) { --district: #bbab64; }
+.districts > g:nth-child(3n + 2) { --district: #be9172; }
+.districts > g:nth-child(3n) { --district: #8692be; }
+.districts > g:nth-child(4n) { --district: #bbab64; }
 [data-detail='large'] .district-label { font-size: 16px; letter-spacing: 0.2em; }
 [data-detail='small'] .district-label { font-size: 10px; letter-spacing: 0.03em; }
 .district-label {
@@ -126,7 +131,7 @@
   stroke-width: 1.3px;
   stroke-dasharray: 2.6 2.4;
   stroke-linecap: round;
-  opacity: 0.55;
+  stroke-opacity: 0.55;
 }
 
 .ln-draw {
@@ -160,21 +165,42 @@
 
 /* ───────── Stations ───────── */
 
+/* A stop grows by its radius, not by a transform. While a transform is in transition the browser
+   keeps it apart from the rest, which splits the drawing around it: the whole map is drawn again
+   as the stop starts to grow, and once more when it is done, however far the camera is by then. */
 .st-pop {
-  transform-origin: 0 0;
-  transition: transform 0.32s var(--ease-out-quint);
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.st.is-hover .st-pop,
-.st.is-selected .st-pop {
-  transform: scale(1.35);
+.st-ring,
+.st-lore,
+.st-glow {
+  transition:
+    r 0.32s var(--ease-out-quint),
+    stroke-width 0.32s var(--ease-out-quint),
+    fill 0.5s ease,
+    stroke 0.3s ease;
+}
+.st:is(.is-hover, .is-selected) {
+  /* .st-pop counts the rule in over the one for the ring of an interchange. */
+  .st-pop .st-ring {
+    r: calc(var(--r) * 1.35);
+    stroke-width: 2.55px;
+  }
+  .st-lore {
+    r: 2.1px;
+  }
+  &.is-xfer .st-lore {
+    r: 2.7px;
+  }
+  .st-glow {
+    r: calc((var(--r) + 5.5px) * 1.35);
+  }
 }
 .st-ring {
   fill: var(--paper);
   stroke: var(--lc);
   stroke-width: 1.9px;
-  transition:
-    fill 0.5s ease,
-    stroke 0.3s ease;
 }
 .st.is-xfer .st-ring {
   stroke: var(--ink);
@@ -188,11 +214,11 @@
 }
 .st-glow {
   fill: var(--accent);
-  opacity: 0.17;
+  fill-opacity: 0.17;
 }
 .map[data-lod='2'] .st-glow,
 .map[data-lod='3'] .st-glow {
-  opacity: 0.09;
+  fill-opacity: 0.09;
 }
 
 .intro .st-pop {
@@ -251,40 +277,36 @@
   stroke-width: 1.8px;
 }
 
-/* Names appear with zoom: Chinese from LOD 2, English from LOD 3, each layer fading as one. */
-.lb-layer {
+/* Names appear with zoom: Chinese from LOD 2, English from LOD 3, each language fading as one.
+   The fade is on the whole drawing. On a group inside it, it would split the drawing for as
+   long as it lasts, and everything in it would be drawn again at the start and at the end.
+   Opacity alone: the browser draws nothing of a drawing at 0, while visibility is inherited by
+   each of some 800 names, which takes most of a frame in the middle of a flight. */
+.map > .map-names {
   opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.3s ease,
-    visibility 0s linear 0.3s;
+  transition: opacity 0.3s ease;
 }
-.map[data-lod='2'] .lb-layer-cn,
-.map[data-lod='3'] .lb-layer-cn,
-.map[data-lod='3'] .lb-layer-en {
+.map[data-lod='2'] > .is-cn,
+.map[data-lod='3'] > :is(.is-cn, .is-en) {
   opacity: 1;
-  visibility: visible;
-  transition:
-    opacity 0.35s ease,
-    visibility 0s;
+  transition-duration: 0.35s;
 }
 
 /* Overview labels: hub names that hold a constant screen size while zoomed out. */
 .ov {
-  transition:
-    opacity 0.3s ease,
-    visibility 0s;
+  transition: opacity 0.3s ease;
 }
 .map:not([data-lod='0']) .ov {
   opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.25s ease,
-    visibility 0s linear 0.25s;
+  transition-duration: 0.25s;
 }
 .ov-item {
   /* Names joining when the zoom band changes ease in rather than pop, up to whatever the spotlight leaves them. */
   animation: ov-join 0.4s ease;
+}
+/* Nothing to ease in while none of them show. */
+.map:not([data-lod='0']) .ov-item {
+  animation-duration: 0s;
 }
 @keyframes ov-join {
   from {
@@ -351,6 +373,11 @@
 }
 .map[data-spot-mode='read'] .map-base {
   opacity: 0.3;
+}
+/* Each highlight stays a layer after its fade too. Joining the drawing around it would have
+   both drawn again, as a rule in the middle of a flight that set out with the fade. */
+:is(.map-network, .map-names) > .map-highlight > g {
+  will-change: opacity;
 }
 /* Keep the last line bright until its backing layer has returned to full strength. */
 .map:not([data-spot]) .map-highlight {

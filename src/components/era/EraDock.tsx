@@ -1,6 +1,7 @@
+/** The year axis under the 年代 map, to drag, step or play, with the news of the year above it. */
 import { AnimatePresence, motion } from 'motion/react'
 import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
-import { lineExtentAt, monthDay, type EraModel, type EraYearState } from '../../lib/era'
+import { lineExtentAt, monthDay, stretchName, type EraModel, type EraYearState } from '../../lib/era'
 import { FitIcon } from '../ui/icons'
 import { LineMark } from '../ui/LineChip'
 import { ArchiveIcon, PauseIcon, PlayIcon, ReplayIcon } from './icons'
@@ -112,6 +113,9 @@ export function EraDock(props: Props) {
   // Year labels in order of priority (the two ends, years that open track, every fifth year),
   // each kept only if it clears the labels already placed at this track width.
   const usable = Math.max(1, trackW - TRACK_INSET * 2)
+  // One column per year on a narrow track. Even seven lines in 2022 fit above the rail.
+  const stack = usable / span < 28
+  const dotWidth = Math.max(2, Math.min(6, Math.floor(usable / span) - 1))
   const labelled: number[] = []
   for (const y of [start, end, ...[...era.eventYears.keys()].sort((a, b) => a - b), ...years.filter((y) => y % 5 === 0)])
     if (!labelled.includes(y) && labelled.every((s) => (Math.abs(s - y) / span) * usable >= LABEL_GAP)) labelled.push(y)
@@ -131,29 +135,32 @@ export function EraDock(props: Props) {
             exit={{ opacity: 0, y: -6, transition: { duration: 0.16 } }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           >
-            {state.fresh.map((s) => (
+            {era.lines.length > 1 || state.fresh.length > 1 ? (
+              <li className="era-news-item">
+                <span className="era-news-route">{state.byLine.size} 条线路</span>
+                <span className="era-news-meta">
+                  {state.fresh.length ? `当年新增 ${state.freshStations.size} 站` : '当年没有新开区段'}
+                </span>
+              </li>
+            ) : state.fresh.map((s) => (
               <li key={s.id} className="era-news-item lc" style={vars({ '--c': s.color })}>
                 <LineMark line={lineOf(s.lineId)} size="sm" />
-                <span className="era-news-route">
-                  {s.fromName}
-                  <span className="era-dash">—</span>
-                  {s.toName}
-                </span>
+                <span className="era-news-route">{stretchName(s)}</span>
                 <span className="era-news-meta">
-                  {monthDay(s.opened)}开通 · 新增 {s.stops.length} 站
+                  {monthDay(s.opened)}{s.serviceLabel || '开通'} · 新增 {s.stops.length} 站
                 </span>
                 <Refs era={era} ids={s.sources} onSource={props.onSource} />
               </li>
             ))}
-            {!state.fresh.length && (
+            {era.lines.length === 1 && !state.fresh.length && (
               <li className="era-news-item is-quiet">
-                <span>当年运营范围</span>
+                <span>{state.stations.size ? '当年运营范围' : `${era.scopeLabel}尚未通车`}</span>
                 {era.lines.map((l) => {
                   const ext = lineExtentAt(l, state)
                   if (!ext.count) return null
                   return (
                     <span key={l.line.id} className="era-news-meta">
-                      {l.line.name} {era.names.get(ext.first!)}—{era.names.get(ext.last!)} · {ext.count} 站
+                      {l.line.name} {state.nameOf(ext.first!)}—{state.nameOf(ext.last!)} · {ext.count} 站
                     </span>
                   )
                 })}
@@ -198,7 +205,8 @@ export function EraDock(props: Props) {
 
         <div
           ref={trackRef}
-          className={cls('era-track', drag !== null && 'is-dragging')}
+          className={cls('era-track', drag !== null && 'is-dragging', stack && 'is-stacked')}
+          style={vars({ '--dot-width': dotWidth + 'px' })}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
@@ -208,6 +216,7 @@ export function EraDock(props: Props) {
           <span className="era-rail-fill" style={vars({ '--f': drag ?? frac(state.year) })} />
           {years.map((y) => {
             const events = era.eventYears.get(y)
+            const routes = new Map(events?.map((s) => [s.lineId, s.color]))
             const major = y % 5 === 0
             const label = labelled.includes(y)
             return (
@@ -218,9 +227,9 @@ export function EraDock(props: Props) {
                 aria-hidden="true"
               >
                 {events && (
-                  <span className="era-tick-dots">
-                    {events.map((s) => (
-                      <i key={s.id} className="lc" style={vars({ '--c': s.color })} />
+                  <span className="era-tick-dots" style={vars({ '--routes': routes.size })}>
+                    {[...routes].map(([id, color]) => (
+                      <i key={id} className="lc" style={vars({ '--c': color })} />
                     ))}
                   </span>
                 )}

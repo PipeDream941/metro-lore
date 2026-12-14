@@ -1,3 +1,4 @@
+/* Everything over the map: controls, hover cards, search, the reading panel, about. */
 /* ───────────────────────── Chrome around the map ───────────────────────── */
 
 .app {
@@ -280,6 +281,13 @@ kbd {
 .hover-card.is-on {
   opacity: 1;
 }
+.hover-card.is-brief {
+  min-width: 0;
+  padding: 5px 10px 6px;
+}
+.hover-card.is-brief .hc-name {
+  font-size: 13px;
+}
 /* Up close every stop has its name on the map; a line still needs the card. */
 .map:not([data-lod='0']) .hover-card:not(.is-line) {
   opacity: 0;
@@ -502,20 +510,21 @@ kbd {
   height: 32px;
   border-radius: 10px;
   color: var(--muted);
-  transition:
-    color 0.2s,
-    background-color 0.2s;
+  /* Stays legible over whatever scrolls beneath it. */
+  background: color-mix(in oklab, var(--panel-solid) 90%, transparent);
+  transition: color 0.2s;
 }
 .drawer-close:hover {
   color: var(--ink);
-  background: var(--sunken);
+  background: linear-gradient(var(--sunken), var(--sunken)) var(--panel-solid);
 }
 
 .drawer-scroll {
   position: relative;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  /* Pages slide sideways as they come and go; that is not for scrolling. */
+  overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--hairline-strong) transparent;
@@ -832,12 +841,14 @@ kbd {
   letter-spacing: 0.06em;
   color: var(--ink-soft);
 }
+/* The dash itself is for copying and reading aloud. */
 .lp-dash {
   flex: none;
   width: 26px;
   height: 3px;
   border-radius: 2px;
   background: var(--lc);
+  font-size: 0;
 }
 .lp-route-en {
   margin-top: 2px;
@@ -877,13 +888,52 @@ kbd {
   color: var(--muted);
 }
 
+.lp-facts {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.lp-facts dt, .lp-history { color: var(--muted); font-size: 12px; }
+.lp-facts dd { margin: 0; }
+.lp-facts small { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 3px; }
+.lp-history {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.lp-history button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0 10px 12px;
+  color: var(--ink-soft);
+}
+.lp-history button:hover { color: var(--accent); }
+.lp-history svg { width: 13px; height: 13px; }
 .lp-date {
   flex: none;
   min-width: 74px;
   font-family: var(--font-display);
   font-size: 16px;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
+.station-history a { text-decoration: none; }
+.station-history .conn-row { min-height: 38px; }
+.station-history .conn-row > svg:last-child { flex: none; color: var(--muted); }
+.station-history .conn-text { line-height: 1.5; }
+.history-kind {
+  flex: none;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.station-history .conn-text small { display: block; color: var(--ink-soft); font-size: 12px; }
 .lp-added {
   flex: none;
   font-size: 12px;
@@ -933,7 +983,7 @@ kbd {
 }
 .lp-stop::after {
   top: var(--dot);
-  bottom: 0;
+  bottom: -0.5px;
 }
 .lp-stop[data-before='open']::before,
 .lp-stop[data-after='open']::after {

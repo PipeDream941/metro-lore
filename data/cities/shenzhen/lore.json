@@ -127,8 +127,8 @@
   },
   {
     "stationId": "sz-购物公园",
-    "summary": "福田中心区的一座商业片区车站。",
-    "etymology": "市交通运输局的慢行规划把购物公园站与民田路、福华路沿线商业设施联系在一起。选用“购物公园”一名时所指的具体项目，有待查阅一期工程的命名材料。",
+    "summary": "地铁还在施工时，购物公园已把车站写进了地下空间规划。",
+    "etymology": "1999年底，深圳市城建集团在深南大道南侧动工建设购物公园。2002年初，关于北园即将竣工的报道介绍，南北两片区有天桥相连，地下商业空间接入在建的1号线。报道里已把车站写作“购物公园站”。南方新闻网后来明确记载，站名取自这座商场。",
     "folklore": "",
     "references": [
       {
@@ -140,9 +140,38 @@
         "title": "深圳地铁线路信息",
         "publisher": "深圳市交通运输局",
         "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html"
+      },
+      {
+        "title": "中心区购物公园北园竣工在即",
+        "publisher": "北方网地产频道",
+        "url": "https://house.enorth.com.cn/system/2002/01/23/000251527.shtml",
+        "records": [
+          {
+            "date": "1999",
+            "kind": "地标",
+            "text": "购物公园动工"
+          },
+          {
+            "date": "2002-01",
+            "kind": "报道",
+            "text": "已见购物公园站名"
+          }
+        ]
+      },
+      {
+        "title": "购物公园沦为违建重灾区",
+        "publisher": "南方新闻网（新浪新闻转载）",
+        "url": "https://news.sina.com.cn/o/2006-05-23/14289003570s.shtml",
+        "records": [
+          {
+            "date": "2002-04",
+            "kind": "地标",
+            "text": "购物公园建成"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "landmark"
   },
   {
     "stationId": "sz-香蜜湖",
@@ -321,8 +350,8 @@
   },
   {
     "stationId": "sz-桃园",
-    "summary": "站名沿用了南山城区的桃园路。",
-    "etymology": "桃园路是南山的一条东西向主干道。2006年发布的地铁续建命名通告已经列出“桃园站”。道路何时定名、当时如何选定“桃园”，仍待地名材料补证。",
+    "summary": "2006年的规划图上，桃园已经在深大与大新之间。",
+    "etymology": "桃园路是南山一条东西向主干道。2006年10月19日，市规划局发布1号线续建工程站名通告，从世界之窗往西，深大之后就是桃园，再下一站是大新。道路最初为何叫桃园，仍待早年地名档案补证。",
     "folklore": "",
     "references": [
       {
@@ -332,7 +361,14 @@
       {
         "title": "关于地铁1号线续建工程部分站点命名的通告",
         "publisher": "深圳市规划局",
-        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html",
+        "records": [
+          {
+            "date": "2006-10-19",
+            "kind": "通告",
+            "text": "桃园站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -362,19 +398,55 @@
   },
   {
     "stationId": "sz-鲤鱼门",
-    "summary": "“鲤鱼门”在2006年的1号线续建命名通告中已经出现。",
-    "etymology": "现在的鲤鱼门站位于大新与前海湾之间。早期通告和现行线路资料的区间排列有变化，采用这一名称的具体理由仍待原始命名材料查证。",
+    "summary": "鲤鱼门，是老地名还是老店名？",
+    "etymology": "2008年，《深圳特区报》报道站点命名时提到，鲤鱼门的名字来自当地一家老店。后来市地名学会的讲座把它列入沿用老地名的例子。《香港商报》走访前海，记下填海后这里仍有一站一街叫鲤鱼门。店铺具体在哪里、店名和地名哪个更早，尚待旧地图和商铺档案核实。",
     "folklore": "",
     "references": [
       {
         "title": "关于地铁1号线续建工程部分站点命名的通告",
         "publisher": "深圳市规划局",
-        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html"
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_1622434.html",
+        "records": [
+          {
+            "date": "2006-10-19",
+            "kind": "通告",
+            "text": "列有鲤鱼门站"
+          }
+        ]
       },
       {
         "title": "深圳地铁线路信息",
         "publisher": "深圳市交通运输局",
         "url": "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html"
+      },
+      {
+        "title": "深圳地铁线路有了个性化名字",
+        "publisher": "深圳特区报（新浪新闻转载）",
+        "url": "https://news.sina.cn/sa/2008-04-23/detail-ikknscsk3699072.d.html",
+        "records": [
+          {
+            "date": "2008-04-23",
+            "kind": "报道",
+            "text": "老店名说"
+          }
+        ]
+      },
+      {
+        "title": "深圳轨道“小站名”洞见大发展",
+        "publisher": "深圳商报（腾讯新闻转载）",
+        "url": "https://news.qq.com/rain/a/20251109A04IXF00",
+        "records": [
+          {
+            "date": "2025-11-09",
+            "kind": "报道",
+            "text": "老地名说"
+          }
+        ]
+      },
+      {
+        "title": "深圳鯉魚門填海造地大變身",
+        "publisher": "香港商报",
+        "url": "https://ebook.hkcd.com.hk/PC/content/202209/05/content_1248655.html"
       }
     ],
     "namingEvidence": "partial"
@@ -1003,8 +1075,8 @@
   },
   {
     "stationId": "sz-福星",
-    "summary": "由公示名“中大八院”改定，站名取自紧邻的福星路。",
-    "etymology": "车站为11号线二期工程中途站，位于福田区福华路与福星路交会处附近。规划征求意见阶段曾拟名“中大八院站”，市民对以医院命名提出异议后，2024年10月批准发布的四期调整站名规划改定为“福星站”，同年12月28日开通。不过福星路最初定名缘由与年代仍待档案查考。",
+    "summary": "从中大八院改为福星，两个站名见于同一年的记录。",
+    "etymology": "2024年4月，有市民就11号线二期拟用的“中大八院站”向市规划和自然资源局提出异议。10月公布的批准方案里，这座车站叫福星。站址在福华路与福星路交会处附近，同年12月28日开通。福星路当年为何选用这两个字，尚待路名档案说明。",
     "folklore": "",
     "references": [
       {
@@ -1015,12 +1087,31 @@
       {
         "title": "轨道四期调整工程站点名称问题回复（互动交流）",
         "publisher": "深圳市人民政府门户网站",
-        "url": "https://www.sz.gov.cn/hdjlpt/detail?pid=2882973&via=pc"
+        "url": "https://www.sz.gov.cn/hdjlpt/detail?pid=2882973&via=pc",
+        "records": [
+          {
+            "date": "2024-04",
+            "kind": "拟名",
+            "text": "中大八院站"
+          }
+        ]
       },
       {
         "title": "深圳地铁11号线二期正式开通运营",
         "publisher": "科技日报",
         "url": "https://www.stdaily.com/web/gdxw/2024-12/31/content_281362.html"
+      },
+      {
+        "title": "6条线37座车站，深圳市轨道四期调整工程站名定了！",
+        "publisher": "深圳特区报（深圳新闻网发布）",
+        "url": "https://sznews.com/news/content/2024-10/14/content_31271811.htm",
+        "records": [
+          {
+            "date": "2024-10",
+            "kind": "定名",
+            "text": "福星站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -1147,8 +1238,8 @@
   },
   {
     "stationId": "sz-花果山",
-    "summary": "蛇口20世纪80年代最早一批生活配套区，留下了这个名字。",
-    "etymology": "招商街道花果山社区党委资料记载，花果山是蛇口工业区最早规划建设的生活配套区，建于20世纪80年代，聚居着大批早期参与蛇口改革开放建设的“拓荒牛”。12号线车站沿用周边花果山社区与花果路名称，而当年为何选定“花果山”一名，仍待查阅早期园区地名档案补证。",
+    "summary": "蛇口先有花果山生活区，后来才有同名地铁站。",
+    "etymology": "20世纪80年代，蛇口工业区在花果山规划建设了早期的生活配套区，许多参与蛇口建设的人在这里安家。深圳市地名学会理事徐旭晖讲解站名时，把12号线的花果山、南头古城和左炮台东并列，都是沿用老地名的例子。“花果山”这个老名字本身从何而来，仍待园区早期档案补证。",
     "folklore": "",
     "references": [
       {
@@ -1160,9 +1251,26 @@
         "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
         "publisher": "深圳市规划和自然资源局",
         "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      },
+      {
+        "title": "翻身、花果山、北大……深圳这些“出圈”地铁站名，背后有讲究！",
+        "publisher": "南方都市报（搜狐转载）",
+        "url": "https://www.sohu.com/a/952855421_161795"
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "花果山站"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-四海",
@@ -1284,6 +1392,18 @@
         "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
         "publisher": "深圳市规划和自然资源局",
         "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "同乐南站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -1352,8 +1472,8 @@
   },
   {
     "stationId": "sz-流塘",
-    "summary": "西乡腹地的老村名，村巷里还留着“南野家塾”的书香。",
-    "etymology": "车站位于宝安区西乡街道流塘社区（原流塘村），2022年轨道四期站名规划批准采用此名。流塘是西乡腹地历史较久、人口稠密的传统村落社区，辖区内保存有民国时期的不可移动文物“南野家塾”等旧迹。当地流传此地古为天然避风港、水退成陆故名“流塘”，该说及旧志原载尚待方志补证。",
+    "summary": "流塘村的南野家塾，始建于1917年。",
+    "etymology": "12号线经过西乡流塘社区，站名沿用流塘村的名字。建安二路与新安四路交会处还留有村中的南野家塾。宝安区文物资料记载，这座宗族私塾始建于1917年，三间开面，前后两进，中间有天井。村里的老建筑可考，村名中的“塘”究竟指哪里仍待查证。",
     "folklore": "",
     "references": [
       {
@@ -1365,6 +1485,30 @@
         "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
         "publisher": "深圳市规划和自然资源局",
         "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      },
+      {
+        "title": "流塘村南野家塾",
+        "publisher": "深圳市宝安区文化广电旅游体育局",
+        "url": "https://www.baoan.gov.cn/bawtlyj/gkmlpt/content/12/12555/post_12555279.html",
+        "records": [
+          {
+            "date": "1917",
+            "kind": "地标",
+            "text": "流塘村南野家塾始建"
+          }
+        ]
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "流塘站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -1390,8 +1534,8 @@
   },
   {
     "stationId": "sz-宝田一路",
-    "summary": "站名直接沿用了西乡臣田片区的东西向干道。",
-    "etymology": "车站设于宝安区西乡街道前进二路与宝田一路交会处，2022年站名规划批准沿用同名道路“宝田一路”。公开政务资料显示，宝田一路贯穿西乡臣田工业区及周边片区。至于道路与“宝田”之名何时定名、是否取“宝安”与“臣田”合称，尚待查阅地名命名档案补证。",
+    "summary": "规划时叫臣田，获批的站名写作宝田一路。",
+    "etymology": "2021年公示的12号线站名方案里，宝安客运站与平峦山之间的车站拟叫臣田。2022年公布的名单把它写作宝田一路，和站址旁的道路同名。臣田这个地名也没走远，西乡街道臣田社区工作站就在宝田一路50号。路名的选字缘由还有待查考。",
     "folklore": "",
     "references": [
       {
@@ -1403,9 +1547,43 @@
         "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
         "publisher": "深圳市规划和自然资源局",
         "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      },
+      {
+        "title": "臣田社区工作站",
+        "publisher": "深圳市宝安区人民政府（西乡街道办事处）",
+        "url": "https://www.baoan.gov.cn/xxgk/jgk/sqgzz/xxjd/content/post_12954437.html"
+      },
+      {
+        "title": "《深圳市轨道四期及四期调整相关线路站名规划》方案公示",
+        "publisher": "市规划和自然资源局（世界轨道交通资讯网转载）",
+        "url": "http://rail.ally.net.cn/html/2021/chengguijiaotong_0301/61450.html",
+        "records": [
+          {
+            "date": "2021-02-25",
+            "kind": "公示",
+            "text": "臣田站"
+          }
+        ]
+      },
+      {
+        "title": "深圳地铁6条线路100个站点命名规划公布",
+        "publisher": "深圳晚报（深圳新闻网发布）",
+        "url": "https://sznews.com/news/content/mb/2022-04/26/content_25086642.htm"
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "宝田一路站"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "landmark"
   },
   {
     "stationId": "sz-平峦山",
@@ -1460,6 +1638,18 @@
         "title": "关于《深圳市轨道四期相关线路站名规划》批准方案的公告",
         "publisher": "深圳市规划和自然资源局",
         "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_9722170.html"
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "钟屋南站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -1720,8 +1910,8 @@
   },
   {
     "stationId": "sz-沙蚝",
-    "summary": "合“沙井”与“蚝乡”为一词，定格在12号线二期的新站名里。",
-    "etymology": "沙蚝站位于宝安区沙井街道蚝乡路与沙井西环路交口，毗邻沙二、沙三等片区。12号线二期前期工程建设曾用“西环路站”为本站工程名（相邻沙井古墟站工程名则曾称“沙三站”），2024年站点命名规划公示及10月14日批准方案定名为“沙蚝站”。“沙蚝”合称显系承接沙井与养蚝文脉，官方选字的具体释名材料待进一步查档。",
+    "summary": "沙蚝与蚝乡相邻，两个站名里都有“蚝”。",
+    "etymology": "12号线二期在沙井设了两个挨着的站，名字里都有一个“蚝”字。2024年10月公布的站名名单里，蚝乡、沙蚝、沙井古墟依次相邻。沙井街道的介绍也记下了当地“蚝乡”的称呼。两个站名彼此呼应，沙蚝二字的正式释义仍待查考。",
     "folklore": "沙井一带世代耕海养蚝，民间素有“冬至至清明，蚝肉肥晶晶”之说；冬季开蚝、晒蚝豉与烹制蚝菜的风俗，连同沙井大街片区的百年蚝壳老墙，共同构成了珠江口东岸独特的海洋风物。",
     "references": [
       {
@@ -1738,6 +1928,23 @@
         "title": "宝安记忆：沙井蚝乡的前世今生",
         "publisher": "南方都市报",
         "url": "https://ipaper.oeeee.com/ipaper/H/html/2020-12/11/content_36050.htm"
+      },
+      {
+        "title": "沙井街道概况",
+        "publisher": "深圳市宝安区沙井街道办事处",
+        "url": "https://www.baoan.gov.cn/basjjd/gkmlpt/content/12/12713/post_12713308.html"
+      },
+      {
+        "title": "6条线37座车站，深圳市轨道四期调整工程站名定了！",
+        "publisher": "深圳特区报（深圳新闻网发布）",
+        "url": "https://sznews.com/news/content/2024-10/14/content_31271811.htm",
+        "records": [
+          {
+            "date": "2024-10",
+            "kind": "定名",
+            "text": "沙蚝站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -1797,8 +2004,8 @@
   },
   {
     "stationId": "sz-朗下",
-    "summary": "松岗与沙井交界处的老村名，建起了全国首座全装配式地铁站。",
-    "etymology": "朗下站是12号线二期车站，位于沙井与松岗交界一带，服务松岗街道朗下社区（原朗下村）。工程建设初期曾用工程名“沙浦站”，2024年10月批准方案定名“朗下站”，并因采用全国首个“内支撑+大分块+全装配式”施工方式见载官媒。地方常以岭南地形词解“朗下”，但其古志出处与确切词源仍待地方志补核。",
+    "summary": "沙浦是建设时的名称，开通时这里已叫朗下。",
+    "etymology": "沙井和松岗交界一带有朗下社区，前身是朗下村。12号线二期建设中，车站曾用工程名沙浦。2024年10月公布的六个站名里，步涌与松岗之间已经写作朗下。旧村为什么取这两个字，尚待当地村志和地名记录补证。",
     "folklore": "",
     "references": [
       {
@@ -1815,6 +2022,18 @@
         "title": "深圳市宝安区松岗街道2023年上半年工作总结和下半年工作计划（朗下社区）",
         "publisher": "深圳市宝安区松岗街道办事处、深圳政府在线",
         "url": "https://www.sz.gov.cn/szzt2010/wgkzl/jggk/lsqkgk/content/post_10718019.html"
+      },
+      {
+        "title": "6条线37座车站，深圳市轨道四期调整工程站名定了！",
+        "publisher": "深圳特区报（深圳新闻网发布）",
+        "url": "https://sznews.com/news/content/2024-10/14/content_31271811.htm",
+        "records": [
+          {
+            "date": "2024-10",
+            "kind": "定名",
+            "text": "朗下站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -1927,8 +2146,8 @@
   },
   {
     "stationId": "sz-新庄",
-    "summary": "车站沿用光明区马田街道的新庄社区名。",
-    "etymology": "车站位于光明区马田街道新庄社区，该社区辖有南庄等城中村与产业片区。2024年10月《深圳市轨道四期调整工程的站点命名规划》批复定名“新庄站”，2026年6月28日随13号线二期北延开通。社区地名与车站定位可核，但“新庄”最初建村年代与定名缘由，仍待地方志及地名档案补证。",
+    "summary": "将石社区一分为四，新庄从中分出。",
+    "etymology": "光明马田曾有一个将石社区。2017年，它分成新庄、石家、石围和将围四个社区。2023年，南庄又从新庄分出，新庄仍用原名。13号线新庄站在2024年获批定名，2026年6月28日开通。社区的分合有记录，“新庄”这个名字从何时叫起，还要往前查。",
     "folklore": "",
     "references": [
       {
@@ -1945,6 +2164,42 @@
         "title": "13号线二期（北延）开通进入倒计时，各个地铁站亮相",
         "publisher": "深圳市光明区人民政府",
         "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzdt/content/post_12862106.html"
+      },
+      {
+        "title": "马田办事处原将石社区分设4个新社区",
+        "publisher": "深圳晚报",
+        "url": "https://wb.sznews.com/MB/content/201706/14/c82879.html",
+        "records": [
+          {
+            "date": "2017-06-13",
+            "kind": "社区",
+            "text": "新庄社区揭牌"
+          }
+        ]
+      },
+      {
+        "title": "13号线新庄站带你走进“烟火光明”",
+        "publisher": "光明新闻",
+        "url": "https://gmxw.sznews.com/PC/content/202607/16/content_3463670.html",
+        "records": [
+          {
+            "date": "2023",
+            "kind": "分设",
+            "text": "南庄从新庄分出"
+          }
+        ]
+      },
+      {
+        "title": "6条线37座车站，深圳市轨道四期调整工程站名定了！",
+        "publisher": "深圳特区报（深圳新闻网发布）",
+        "url": "https://sznews.com/news/content/2024-10/14/content_31271811.htm",
+        "records": [
+          {
+            "date": "2024-10",
+            "kind": "定名",
+            "text": "新庄站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -1974,8 +2229,8 @@
   },
   {
     "stationId": "sz-月亮路",
-    "summary": "站名取自光明区月亮路，站外连着两片城市湿地。",
-    "etymology": "车站为13号线二期北延标准站，2024年10月随四期调整站点命名规划获批定名，2026年6月28日开通，周边分布华星湿地公园与鹅颈水湿地公园。车站以邻近的月亮路命名，但这条市政道路何时定名、缘何选用“月亮”二字，仍待地名档案查证。",
+    "summary": "光明街头有星、有月，路口也有一座月亮路站。",
+    "etymology": "13号线在光明区凤凰街道经过塘宏路、宜居一路和月亮路交会处，站名与路名相同。深圳新闻网把月亮路与星河天地、明湖城市公园放在一起，介绍光明用日月星辰为街区景物命名的习惯。车站在2024年定名，2026年6月28日开通。",
     "folklore": "",
     "references": [
       {
@@ -1992,9 +2247,26 @@
         "title": "地铁13号线二期北延段6月28日开通运营",
         "publisher": "深圳特区报、深圳政府在线",
         "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_12867348.html"
+      },
+      {
+        "title": "下一站，月亮路",
+        "publisher": "深圳新闻网（光明网）",
+        "url": "https://iguangming.sznews.com/content/2026-09/25/content_32180660.htm"
+      },
+      {
+        "title": "6条线37座车站，深圳市轨道四期调整工程站名定了！",
+        "publisher": "深圳特区报（深圳新闻网发布）",
+        "url": "https://sznews.com/news/content/2024-10/14/content_31271811.htm",
+        "records": [
+          {
+            "date": "2024-10",
+            "kind": "定名",
+            "text": "月亮路站"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "landmark"
   },
   {
     "stationId": "sz-凤凰城",
@@ -2022,8 +2294,8 @@
   },
   {
     "stationId": "sz-德雅路",
-    "summary": "工程期曾叫同观路站，正式命名落在了临近的德雅路。",
-    "etymology": "该站为13号线二期北延标准站，紧邻光明区城市规划展览馆与明心园。深圳市规划和自然资源局公开的工程设计图纸注明其原工程名为“同观路站”，2024年10月正式批准定名“德雅路站”，2026年6月28日开通。站名取自周边市政道路德雅路，道路最初选字缘由尚待地名资料补证。",
+    "summary": "工程图上的同观路站，定名时用了“德雅”二字。",
+    "etymology": "13号线北延的设计图上，这一站原叫同观路站。2024年10月，站名获批为德雅路，与附近的德雅路同名。《宝安日报》解释这两个字的来历，从“德才兼备”中取“德”，从“温文尔雅”中取“雅”。2026年6月28日，车站随北延段开通。",
     "folklore": "",
     "references": [
       {
@@ -2040,9 +2312,26 @@
         "title": "13号线二期（北延）开通进入倒计时，各个地铁站亮相",
         "publisher": "深圳市光明区人民政府",
         "url": "https://www.szgm.gov.cn/xxgk/xqgwhxxgkml/gzdt/content/post_12862106.html"
+      },
+      {
+        "title": "13号线德雅路站片区绘就宜居宜业城市画卷",
+        "publisher": "宝安日报（深圳光明网转载）",
+        "url": "https://iguangming.sznews.com/content/2026-08/11/content_32145124.htm"
+      },
+      {
+        "title": "6条线37座车站，深圳市轨道四期调整工程站名定了！",
+        "publisher": "深圳特区报（深圳新闻网发布）",
+        "url": "https://sznews.com/news/content/2024-10/14/content_31271811.htm",
+        "records": [
+          {
+            "date": "2024-10",
+            "kind": "定名",
+            "text": "德雅路站"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "landmark"
   },
   {
     "stationId": "sz-光明城",
@@ -2657,17 +2946,44 @@
   },
   {
     "stationId": "sz-侨香",
-    "summary": "侨香村的名字，出现在深圳早期住宅产业化的记录里。",
-    "etymology": "深圳市政府2006年的一份实施方案，把侨香村列为经济适用房建设的示范小区，提出节水、节能和节材等目标。这个名字已见于当年的公报，最初的取名缘由尚待考证。",
+    "summary": "侨香路连接华侨城和香蜜湖，名字各取一字。",
+    "etymology": "“侨”从华侨城来，“香”从香蜜湖来。市规划和自然资源部门在一次地名访谈中解释，侨香路把两地连在一起，路名也从两地各取一个字。当地还有侨香社区和侨香村。2008年公布的2号线站名里，侨香排在安托山与香蜜之间。",
     "folklore": "",
     "references": [
       {
         "title": "深圳市人民政府关于印发深圳市全面推进循环经济发展近期实施方案（2006—2008）的通知（2006年第24期公报）",
         "publisher": "深圳市人民政府",
         "url": "https://www.sz.gov.cn/zfgb/2006/gb494/content/post_4995161.html"
+      },
+      {
+        "title": "深圳不下雪，为什么有“雪象”？了解下你不知道的深圳地名",
+        "publisher": "南方+（南方日报）",
+        "url": "https://static.nfapp.southcn.com/content/201905/15/c2221208.html"
+      },
+      {
+        "title": "《发现另一个深圳》香蜜湖街道条",
+        "publisher": "深圳出版社（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2024-12-20/10047.html"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=mobilenewscon&id=539&aid=2173"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=2173",
+        "records": [
+          {
+            "date": "2008-04",
+            "kind": "名单",
+            "text": "侨香站"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "landmark"
   },
   {
     "stationId": "sz-香蜜",
@@ -2690,31 +3006,65 @@
   },
   {
     "stationId": "sz-香梅北",
-    "summary": "沿香梅路走，街边绿地连起了六座主题园林。",
-    "etymology": "香梅路两侧的带状绿地被用来营造国际友好公园带。从岭南庭院到澳洲红土，各地的园林景观排在同一条路上。“香梅”二字当初如何选定，现有园林资料没有说明。",
+    "summary": "早在2008年的站名表上，香梅北就排在香蜜与景田之间。",
+    "etymology": "2008年公布的2号线站名里已有香梅北。今天沿着香梅路走，能在两侧的带状绿地看到岭南庭院、澳洲红土等不同景观，这是当地营造的国际友好公园带。路名中的“香梅”如何选定，尚待原始命名材料说明。",
     "folklore": "",
     "references": [
       {
         "title": "香梅路，遛个弯就能“环游世界”",
         "publisher": "福田区城市管理和综合执法局",
         "url": "https://www.szft.gov.cn/bmxx/qcgzfj/gzdt/content/post_13025552.html"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=mobilenewscon&id=539&aid=2173"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=2173",
+        "records": [
+          {
+            "date": "2008-04",
+            "kind": "名单",
+            "text": "香梅北站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-景田",
-    "summary": "莲花山西北面的景田社区，还嵌着两座旧村。",
-    "etymology": "从新洲路到景田路，莲花路以北的这片社区以住宅为主。其间还有梅富村和布尾村，两村归梅富社区。街道资料记下了这层街区关系，“景田”一名的源头仍待考。",
+    "summary": "景田早年叫猫颈田，这个老地名来自地形。",
+    "etymology": "2023年，有市民建议在景田建设一座猫颈田公园，让老名字回到街坊的生活里。市规划和自然资源局福田局答复，猫颈田确是景田的早年地名，因地形得名。当时正在编写的《深圳市福田区地名志》也已收录这一旧称。",
     "folklore": "",
     "references": [
       {
         "title": "景田社区党委简介",
         "publisher": "深圳市福田区莲花街道办事处",
         "url": "https://www.szft.gov.cn/msfw/shbz/zdshbz/bszn/content/post_12936613.html"
+      },
+      {
+        "title": "互动交流：支持老地名回归市民生活（答复）",
+        "publisher": "深圳市规划和自然资源局福田分局",
+        "url": "https://www.szft.gov.cn/hdjlpt/detail?pid=2726194&via=pc"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=2173",
+        "records": [
+          {
+            "date": "2008-04",
+            "kind": "名单",
+            "text": "景田站"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-莲花西",
@@ -2850,8 +3200,8 @@
   },
   {
     "stationId": "sz-仙湖路",
-    "summary": "仙湖植物园选址时，梧桐山下这片山坳还叫大坑塘。",
-    "etymology": "仙湖植物园建在梧桐山与深圳水库之间。筹建时，园林学家孙筱祥来到原深圳林场，在一处叫大坑塘的地方选定园址。园名有记载，道路何时定名仍待查考。",
+    "summary": "仙湖曾是大坑塘，山溪汇进了今天的人工湖。",
+    "etymology": "梧桐山与深圳水库之间，早年有个叫大坑塘的水塘，周围是水田和沼泽。园林学家孙筱祥来深圳林场选定园址后，建园的人把塘疏深，引入梧桐山的溪水，修成了仙湖。今天在仙湖路下车，站名里还读得到这座人工湖的名字。路名的启用时间仍待查证。",
     "folklore": "山里常起云雾。市城管部门介绍园名时，提到当地流传的故事，凤凰停在梧桐树上，仙女在天池嬉水。",
     "references": [
       {
@@ -2863,9 +3213,14 @@
         "title": "历史",
         "publisher": "深圳市仙湖植物园",
         "url": "https://www.szbg.ac.cn/cn/gywm/ls/index.html"
+      },
+      {
+        "title": "万绿丛中一仙湖",
+        "publisher": "晶报（深圳报业集团）",
+        "url": "https://jb.sznews.com/MB/content/202311/20/content_3144910.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-莲塘",
@@ -2982,8 +3337,8 @@
   },
   {
     "stationId": "sz-鸿安围",
-    "summary": "街区资料写“洪安围”，地铁站名和麒麟舞用的是“鸿”。",
-    "etymology": "盐田街道的一份更新规划把这片地方写作“洪安围”，同一份文件里，紧邻地块的车站却写作“鸿安围”。两种写法为什么并存，还得从早年的地名记录里寻找答案。",
+    "summary": "村中门楼上的“鸿安”二字，也出现在8号线的站牌上。",
+    "etymology": "“围”常见于深圳的聚落名。盐田街道鸿安围村的门楼上还能见到“鸿安”二字。当地民俗研究者把它解释为盼村落平安、后人得展鸿图。街道更新规划把片区写作“洪安围”，写到邻近车站时又用“鸿安围”。两种写法怎样分化，仍待旧地名档案印证。",
     "folklore": "盐田区公布的第六批区级非遗代表性项目里，鸿安围麒麟舞列在传统舞蹈一类。",
     "references": [
       {
@@ -2995,9 +3350,14 @@
         "title": "深圳市盐田区人民政府关于公布盐田区第六批区级非物质文化遗产代表性项目名录的通知",
         "publisher": "深圳市盐田区人民政府",
         "url": "https://www.yantian.gov.cn/YTWHGDLYTY/gkmlpt/content/12/12516/post_12516447.html"
+      },
+      {
+        "title": "地铁站名背后的历史变迁文化记忆",
+        "publisher": "深圳新闻网（搜狐转载）",
+        "url": "https://m.sohu.com/a/847813192_121384220/"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-盐田墟",
@@ -3048,8 +3408,8 @@
   },
   {
     "stationId": "sz-溪涌",
-    "summary": "在1931年的宝安县区划里，可以找到“溪涌湾乡”。",
-    "etymology": "《深圳百科全书》记载，今天葵涌一带的地方曾编入宝安县第七区溪涌湾乡。“溪涌”在地铁到来前很久便已使用，最早得名的原因还没有定论。",
+    "summary": "1866年的旧图上，已经能找到海边的溪涌。",
+    "etymology": "读特刊载的大鹏地名考述，在1866年的地图上辨认出了溪涌。粤语地名里的“涌”可以指河海交接的河汊地带，也可以指两山间有水流过的开阔地。旧宝安县还设过溪涌湾乡。地名留下了水的线索，具体因哪条溪流得名，仍待考证。",
     "folklore": "溪涌站的建筑与灯光设计借用了古树的形态，墙面则取意于远山的轮廓。",
     "references": [
       {
@@ -3061,9 +3421,26 @@
         "title": "溪涌地铁站有一排“古树”",
         "publisher": "深圳市交通运输局、深圳政府在线",
         "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_12554862.html"
+      },
+      {
+        "title": "溪涌：浓情碧水 满韵春风",
+        "publisher": "深圳都市报（新浪新闻转载）",
+        "url": "https://news.sina.com.cn/o/2016-11-23/doc-ifxxwsix4467676.shtml"
+      },
+      {
+        "title": "【港深地名故事】深圳大鵬地名志",
+        "publisher": "读特（深圳特区报）",
+        "url": "https://dutenews.com/n/article/10661587",
+        "records": [
+          {
+            "date": "1866",
+            "kind": "旧图",
+            "text": "图中已见溪涌"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-国展南",
@@ -3111,26 +3488,57 @@
   {
     "stationId": "sz-福田口岸-4",
     "summary": "过了联检楼，一座人行桥把福田口岸和落马洲连在一起。",
-    "etymology": "2007年8月15日，福田口岸开通。地铁站与口岸同名，联检楼向南伸出一座长240米的通道桥。旅客步行过桥，办理两地出入境手续后，便能在落马洲乘坐港铁。",
+    "etymology": "4号线的皇岗站先开，福田口岸随后才迎来旅客。口岸联检楼向南伸出一座长240米的通道桥，过桥并办理两地出入境手续后，便能在落马洲乘坐港铁。口岸启用一周年时，皇岗站改称福田口岸站。今天7号线上的皇岗口岸站是另一座车站。",
     "folklore": "",
     "references": [
       {
         "title": "迎接建党100周年——深圳口岸发展历史纪实图片展",
         "publisher": "深圳市人民政府口岸办公室",
-        "url": "https://ka.sz.gov.cn/ztzl/katpz/kfsn/index.html"
+        "url": "https://ka.sz.gov.cn/ztzl/katpz/kfsn/index.html",
+        "records": [
+          {
+            "date": "2007-08-15",
+            "kind": "口岸",
+            "text": "福田口岸启用"
+          }
+        ]
       },
       {
         "title": "福田口岸",
         "publisher": "深圳百科、深圳出版社",
         "url": "http://szbaike.com/industry/tertiary/foreign-trade/2022-03-21/1618.html"
+      },
+      {
+        "title": "地铁 4 号线皇岗站正式开通（2007 年 6 月 29 日）",
+        "publisher": "深圳晚报（新浪转载）",
+        "url": "https://news.sina.com.cn/c/2007-06-29/165312116680s.shtml",
+        "records": [
+          {
+            "date": "2007-06-28",
+            "kind": "车站",
+            "text": "皇岗站正式开通"
+          }
+        ]
+      },
+      {
+        "title": "明起更名福田口岸站（2008 年 8 月 14 日）",
+        "publisher": "深圳晚报（新浪转载）",
+        "url": "https://news.sina.com.cn/c/2008-08-14/135114310855s.shtml",
+        "records": [
+          {
+            "date": "2008-08-15",
+            "kind": "更名",
+            "text": "皇岗站改为福田口岸站"
+          }
+        ]
       }
     ],
     "namingEvidence": "landmark"
   },
   {
     "stationId": "sz-福民",
-    "summary": "沿4号线可以遇见两处福民社区，一处在福田，一处在龙华。",
-    "etymology": "在福田街道，福民社区的办事地址就写在福民新村。顺着4号线往北，到龙华的长湖一带，福城街道也有一个福民社区。两处同名，取名的缘由是否相通还没有依据。",
+    "summary": "一条4号线，两处福民社区。",
+    "etymology": "福田街道的福民社区把办事地址写在福民新村。2008年的地铁命名名单里，福民站排在福田口岸与会展中心之间。顺着4号线往北，到龙华的长湖一带，福城街道也有一个福民社区。两地为何同名，现有资料还没有答案。",
     "folklore": "",
     "references": [
       {
@@ -3142,6 +3550,16 @@
         "title": "关于福城街道福民社区长湖头土地整备利益统筹项目实施方案的公告",
         "publisher": "深圳市龙华区城市更新和土地整备局、龙华政府在线",
         "url": "https://www.szlhq.gov.cn/zdlyxxgk/fwzs/bczc/content/post_10663132.html"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=mobilenewscon&id=539&aid=2173"
+      },
+      {
+        "title": "《发现另一个深圳》福田街道条",
+        "publisher": "深圳出版社（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2024-12-20/10041.html"
       }
     ],
     "namingEvidence": "partial"
@@ -3186,17 +3604,22 @@
   },
   {
     "stationId": "sz-民乐",
-    "summary": "民乐村在民乐社区里，两个相同的名字指向不同范围。",
-    "etymology": "龙华区民治街道的资料把民乐村列在民乐社区之内。街道在2023年统计时，社区里有八个花园小区和一个城中村小区。“民乐”作为村名从何时开始使用，尚待村史材料印证。",
-    "folklore": "",
+    "summary": "民乐老村旧称李公径，乡音又把它读成“雷公惊”。",
+    "etymology": "今天龙华区民治街道的民乐社区里，仍有民乐村。曾任村长的郑发兴在《宝安日报》采访中回忆，村里早年叫李公径。乡人用土话念，渐渐传出“雷公惊”这个俗名。老人说的老村就是从前李公径所在，正式改用“民乐”的年份还缺定名文书。",
+    "folklore": "村口有一棵“伯公树”。郑发兴、邹瑞兵谈起儿时的民乐，都记得孩子们常在这棵树下聚在一起玩。",
     "references": [
       {
         "title": "民乐社区工作站",
         "publisher": "深圳市龙华区民治街道办事处、龙华政府在线",
         "url": "https://www.szlhq.gov.cn/jdbxxgkml/mzjdb/jgzn_124601/sqgzz/content/post_10810116.html"
+      },
+      {
+        "title": "【探寻古村】民治民乐：伯公树护佑 梦想起飞处",
+        "publisher": "宝安日报（龙华新闻网转载）",
+        "url": "https://ilonghua.sznews.com/content/2017-03/14/content_15650712_0.htm"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-白石龙",
@@ -3238,14 +3661,19 @@
   },
   {
     "stationId": "sz-红山",
-    "summary": "红山社区里，美术馆、图书馆和住宅区相邻而居。",
-    "etymology": "红山在龙华的城市中轴线上。社区里有商品房、人才住房和城中村，也聚集了图书馆、美术馆等公共文化场馆。社区资料呈现的是今天的街区，早年为何称“红山”仍待查考。",
+    "summary": "出了深圳北站往北一站，红山的山在哪里？",
+    "etymology": "红山一带有图书馆、美术馆，也有住宅和城中村。《龙华新闻》曾追问红山的山在哪里。在民治工作多年的陈鸿波和另一位老居民都把“红山”当作地名来讲，记忆里这里是一片平地。这段口述还解释不了当地最初为何叫红山。",
     "folklore": "",
     "references": [
       {
         "title": "“红山样本”解锁5.1万人的幸福密码",
         "publisher": "龙华政府在线",
         "url": "https://www.szlhq.gov.cn/zjlh/lhyx/xf/content/post_12603725.html"
+      },
+      {
+        "title": "红山有山吗？",
+        "publisher": "龙华新闻",
+        "url": "https://lhxw.sznews.com/PC/content/202412/18/content_3290786.html"
       }
     ],
     "namingEvidence": "partial"
@@ -3337,8 +3765,8 @@
   },
   {
     "stationId": "sz-竹村",
-    "summary": "观澜大道与翠幽路的路口，留下了“竹村”这个地名。",
-    "etymology": "福城街道的竹村更新地块，坐落在观澜大道与翠幽路交会处的东南面。4号线北延时，竹村列在清湖北和茜坑两站之间。村名是否与种竹有关，还缺少早期村史佐证。",
+    "summary": "从“足村”到“竹村”，村里人讲起了竹编。",
+    "etymology": "《宝安日报》走访福城竹村，记下邹鲁围、庄屋村等旧称。村里流传的说法是，田地肥沃、米粮充足，乡人便叫它“足村”。后来村民编的竹篮、鱼篓、簸箕在周围出了名，“足村”也渐渐叫成了“竹村”。4号线北延，把这两个字写在了清湖北与茜坑之间。",
     "folklore": "",
     "references": [
       {
@@ -3350,14 +3778,19 @@
         "title": "地铁4号线三期首个高架区间贯通 全线预计2020年通车",
         "publisher": "深圳特区报、深圳市人民政府口岸办公室",
         "url": "https://ka.sz.gov.cn/gkmlpt/content/5/5367/post_5367396.html"
+      },
+      {
+        "title": "【探寻古村】福城竹村：皇姑眷念处 定将焕新颜",
+        "publisher": "宝安日报（龙华新闻网转载）",
+        "url": "https://ilonghua.sznews.com/content/2017-03/21/content_15709085.htm"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-茜坑",
-    "summary": "茜坑老村的墙上，画着一只直径近三米的柿子。",
-    "etymology": "当地人还记得“柿子坑”的故事。博文学校的师生把这段乡土记忆画成了一只巨大的橙红柿子。两种叫法之间有怎样的演变，单凭这幅墙绘还无法确定。",
+    "summary": "柿子坑、柿坑、茜坑，三个名字里藏着同一种果子。",
+    "etymology": "据《晶报》采访的村中老人回忆，茜坑老村原叫西岭村。三面环山的低地适合种柿子，卖柿子曾是村里的主要收入。乡人叫这里“柿子坑”，后来省成“柿坑”。当地客家话里“柿”和“茜”同音，写下来就成了茜坑。博文学校师生还把一只大柿子画上了墙。",
     "folklore": "村里有座1958年建的老饭堂，后来一度用作库房。加固翻修以后，这里又成了街坊见面、办活动的地方。",
     "references": [
       {
@@ -3369,9 +3802,14 @@
         "title": "福城街道：人文绘城，多元交融的活力街区",
         "publisher": "深圳百科、深圳出版社",
         "url": "http://szbaike.com/travel/t-summary/2025-01-03/10423.html"
+      },
+      {
+        "title": "300年乡愁变“流量”，一个客家古村的绿美逆袭",
+        "publisher": "晶报",
+        "url": "https://www.dutenews.com/n/article/8877164"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-长湖",
@@ -3602,17 +4040,22 @@
   },
   {
     "stationId": "sz-官田",
-    "summary": "官田村的名字，也写在一所创办于1922年的学校门口。",
-    "etymology": "石岩的官田学校把校史追溯到民国十一年。1998年，官田村筹款征地，为学校另建校舍，第二年秋天启用。校史记下了村与学校的关系，村名本身还有待查访。",
+    "summary": "旧称官田堡，后来又叫官田围。",
+    "etymology": "石岩的官田村旧称官田堡，后来又称官田围。《深圳都市报》并记两说。一说乡人在这里耕种官田，附近还留有“皇帝田”的称呼。另一说相传清代有五位官员到过村里。两说的来历尚难裁定。村名也留在官田学校的校名里，1998年村里曾为学校筹款另建校舍。",
     "folklore": "",
     "references": [
       {
         "title": "深圳市宝安区官田学校",
         "publisher": "宝安区教育局、深圳政府在线",
         "url": "https://www.sz.gov.cn/school/ba/jnygz/content/post_9466649.html"
+      },
+      {
+        "title": "官田村：青山凤起承先绪 书擅静靝启后人",
+        "publisher": "深圳都市报",
+        "url": "https://dtzbd.sznews.com/html/2016-09/20/content_3621211.htm"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-长圳",
@@ -3739,8 +4182,8 @@
   },
   {
     "stationId": "sz-薯田埔",
-    "summary": "今天的薯田埔，曾有一处叫白龙岗的墟市。",
-    "etymology": "地方地名研究把薯田埔村的前身追溯到清嘉庆年间的白龙岗墟。到了光绪年间，附近又兴起丰和墟。麦氏家族资料中还可见“茨田埔”的写法，两种写法如何演变仍待查考。",
+    "summary": "德福庄、茨田埔，都指向那片出产番薯的旱地。",
+    "etymology": "《深圳都市报》记下当地人对村名的解释。客家话把旱地叫作“埔”，“茨”在这里指番薯。过去这一带田地平整，出产的番薯个头大、味道甜，乡人叫它薯田埔。麦氏家族资料里也写作“茨田埔”。同一个地方还有个雅称，叫德福庄。",
     "folklore": "",
     "references": [
       {
@@ -3752,9 +4195,14 @@
         "title": "公明麦氏（摘自《深圳风物志·第二辑·家族记忆卷》）",
         "publisher": "深圳百科、海天出版社",
         "url": "http://szbaike.com/humanity/village/2023-01-13/4097.html"
+      },
+      {
+        "title": "薯田埔：绳其祖武 福荫后人",
+        "publisher": "深圳都市报",
+        "url": "https://dtzbd.sznews.com/html/2016-11/11/content_3659824.htm"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-松岗公园",
@@ -3829,22 +4277,27 @@
   },
   {
     "stationId": "sz-圳美",
-    "summary": "圳美村里有一座清代书院，叫德淳书室。",
-    "etymology": "从圳美村的巷道走进德淳书室，青砖灰瓦之间还能看到雕梁画栋。地方文献记载，书院入口两侧各有阁楼，清代曾供秀才居住。村名的由来还有待查明。",
+    "summary": "“镇美”变成“圳美”，村名里还留着旧县界的记忆。",
+    "etymology": "《深圳风物志》记载，村子坐落在旧宝安、东莞两县交界的中间位置。当地把这个“正好”的位置说成“正美”，取名镇美村。后来村民图书写方便，改写成了圳美。今天走进村中德淳书室，入口两侧还看得见曾供秀才居住的阁楼。",
     "folklore": "当地人说，临近高考，曾有家长到书室为孩子祈愿。内堂放着一口大缸，用来插香烛。",
     "references": [
       {
         "title": "圳美（摘自深圳市图书馆《深圳记忆》）",
         "publisher": "深圳百科、深圳市图书馆",
         "url": "http://szbaike.com/humanity/village/2022-03-14/1300.html"
+      },
+      {
+        "title": "圳美村（摘自《深圳风物志·第二辑·村落往事卷》）",
+        "publisher": "深圳百科、深圳出版社",
+        "url": "http://szbaike.com/humanity/village/2022-12-16/3378.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-碧眼",
-    "summary": "碧眼旧村背后，水库旁边有一片麦氏古墓。",
-    "etymology": "麦氏家族资料把碧眼列为宗族后人分居的村落之一。碧眼水库旁的后山上保留着拜台、祭台、墓堂和护墙。旧村和水库都用这两个字，哪个先叫碧眼还不能确定。",
+    "summary": "山泉在山脚汇成清潭，村名就叫“碧眼”。",
+    "etymology": "6号线支线的碧眼站沿用碧眼村的名字。当地传说，旧村后山有泉水从石缝里涌出，到了山脚汇成一潭。潭水清亮如眼，村子因而叫碧眼，也叫碧楼。麦氏家族资料也把这里列为后人分居的村落之一。",
     "folklore": "",
     "references": [
       {
@@ -3856,9 +4309,19 @@
         "title": "碧眼旧村户外休闲公园",
         "publisher": "深圳市城市管理和综合执法局",
         "url": "https://cgj.sz.gov.cn/xsmh/gysz/sqgy/content/post_10808118.html"
+      },
+      {
+        "title": "下一站，“闭眼”！",
+        "publisher": "央视新闻客户端（南方+转载）",
+        "url": "https://static.nfnews.com/content/202608/03/c12688868.html"
+      },
+      {
+        "title": "因泉眼得美名",
+        "publisher": "南方都市报（凤凰网转载）",
+        "url": "https://news.ifeng.com/c/7fkyWbSwjuK"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-虹桥公园",
@@ -3905,14 +4368,31 @@
   },
   {
     "stationId": "sz-益田",
-    "summary": "1995年建成的益田社区，后来把旧空间改成了社区食堂。",
-    "etymology": "福田中轴线南端的益田社区有一百多栋楼。居民住了二十多年，街坊的日常需要也变了。更新时，小区补上无障碍设施和儿童活动场地，还引进了社区食堂。早年的命名缘由尚待查考。",
+    "summary": "3号线早期规划中的南端站，留着益田片区的名字。",
+    "etymology": "2008年地铁站名公布时，3号线从益田排到双龙。今天益田社区有一百多栋楼。居民住了二十多年，街坊的日常需要也变了。更新时，小区补上无障碍设施和儿童活动场地，还引进了社区食堂。“益田”最初如何取名，仍待旧档案说明。",
     "folklore": "",
     "references": [
       {
         "title": "完整社区建设｜益田完整社区建设实践：听需于民、多元共建，打造全龄友好新家园",
         "publisher": "深圳市住房和建设局",
         "url": "https://zjj.sz.gov.cn/xxgk/csyjgx/content/post_12884173.html"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=mobilenewscon&id=539&aid=2173"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=2173",
+        "records": [
+          {
+            "date": "2008-04",
+            "kind": "名单",
+            "text": "益田站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -3971,14 +4451,38 @@
   },
   {
     "stationId": "sz-华新",
-    "summary": "在华强北的电子市场以外，华新村还保存着早期特区的居住记忆。",
-    "etymology": "华新村在1984年竣工入住，楼房以砖混结构的多层住宅为主。福田区关于小区居住状况的资料记下了老住户陆续迁出的过程。村名最初如何选定，材料中没有说明。",
+    "summary": "从华新村到华新站，先有居民入住，后有地铁。",
+    "etymology": "福田区关于小区居住状况的资料记载，华新村在1984年竣工入住，楼房以砖混结构的多层住宅为主。到2008年，华新已列在3号线获批的站名中。住宅区和车站都用这两个字，村名最早如何选定，还需早期的建设资料。",
     "folklore": "",
     "references": [
       {
         "title": "关于解决福田区华强北华新村小区安全隐患的建议（答复）",
         "publisher": "深圳市福田区人民政府",
-        "url": "https://www.szft.gov.cn/xxgk/ztbd/rdzx/content/post_8322954.html"
+        "url": "https://www.szft.gov.cn/xxgk/ztbd/rdzx/content/post_8322954.html",
+        "records": [
+          {
+            "date": "1984",
+            "kind": "地标",
+            "text": "华新村竣工入住"
+          }
+        ]
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=mobilenewscon&id=539&aid=2173"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=2173",
+        "records": [
+          {
+            "date": "2008-04",
+            "kind": "名单",
+            "text": "华新站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -4030,12 +4534,31 @@
       {
         "title": "关于地铁3号线一期工程站点命名的通告",
         "publisher": "深圳市规划局（深圳政府在线）",
-        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_1622441.html"
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_1622441.html",
+        "records": [
+          {
+            "date": "2006-10-19",
+            "kind": "通告",
+            "text": "晒布路站"
+          }
+        ]
       },
       {
         "title": "廖虹雷：民俗文化的固守者（深圳墟晒布巷记载）",
         "publisher": "南方日报（人民网转载）",
         "url": "http://politics.people.com.cn/n/2013/1105/c70731-23433944.html"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=2173",
+        "records": [
+          {
+            "date": "2008-04",
+            "kind": "名单",
+            "text": "晒布站"
+          }
+        ]
       }
     ],
     "namingEvidence": "place-history"
@@ -4089,8 +4612,8 @@
   },
   {
     "stationId": "sz-草埔",
-    "summary": "草埔东有个叫新屋吓的旧村，建村史可追溯到清康熙年间。",
-    "etymology": "今天的罗湖，东晓街道有草埔东，清水河街道有草埔西。草埔东的新屋吓村由梁姓人家迁来建立，村里设有梁金生烈士纪念馆。草埔一名本身的来历还没有确证。",
+    "summary": "梁氏先人说青草锄过又生，旧村名写作“草莆”。",
+    "etymology": "据《深圳侨报》记述，清康熙年间，梁氏先人从五华迁来，见这里的草刚锄过又长出来，便称此地为草莆。后来所说的草埔，涵盖新屋吓、独树、清水河等七个自然村。如今在罗湖，东晓街道有草埔东，清水河街道有草埔西。",
     "folklore": "",
     "references": [
       {
@@ -4107,9 +4630,14 @@
         "title": "清水河街道（草埔西社区记载）",
         "publisher": "深圳百科",
         "url": "http://szbaike.com/humanity/place-name/2025-01-03/10466.html"
+      },
+      {
+        "title": "华丽转身成港人宜居宜业乐园",
+        "publisher": "深圳侨报",
+        "url": "http://www.sz-qb.com/PC/content/202106/07/content_44643.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-布吉",
@@ -4198,8 +4726,8 @@
   },
   {
     "stationId": "sz-塘坑",
-    "summary": "龙岗的低丘河谷间，塘坑、深坑和南坑都用了同一个“坑”字。",
-    "etymology": "地名志把塘坑列在一组反映丘陵地形的名字里。这里的村名常用坑、坳、窝、岭等字。六约的集体经济资料也把塘坑和深坑并列，具体指哪一处塘、哪一道坑，尚待查明。",
+    "summary": "从六约的居民小组到独立社区，塘坑两次写进名册。",
+    "etymology": "地名志把塘坑列在反映丘陵地形的名字里。六约从村改为社区后，塘坑和深坑同为下辖的居民小组。2022年，原六约、红棉两社区调整，分设六约北、六约南和塘坑三个社区。具体是哪一处塘、哪一道坑给了村子这个名字，仍待查明。",
     "folklore": "",
     "references": [
       {
@@ -4211,6 +4739,11 @@
         "title": "深圳市六约股份合作公司简介（塘坑分公司记载）",
         "publisher": "深圳市龙岗区财政局（区国有资产监督管理局）",
         "url": "https://www.lg.gov.cn/bmzz/czj/xxgk/jtqy/qyjj/content/post_6938811.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》六约南社区居民委员会条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/social/s-summary/2023-09-07/7349.html"
       }
     ],
     "namingEvidence": "partial"
@@ -4236,22 +4769,51 @@
   },
   {
     "stationId": "sz-永湖",
-    "summary": "在3号线最早的站名通告里，荷坳前一站叫银海。",
-    "etymology": "2006年公布的3号线一期站序中，塘坑和荷坳之间是松柏、银海。后来公布的运营站序里，同一段变成了横岗、永湖。为什么把银海改作永湖，尚缺直接的命名说明。",
+    "summary": "“永湖”取名于河。早期3号线站名表里，这里叫银海。",
+    "etymology": "《深圳市龙岗区地名志》在园山街道一条里，特别注明永湖以河取名。保安社区的居民小组中也有永湖。2006年和2008年公布的3号线站名里，塘坑与荷坳之间排着松柏、银海。后来运营站序改为横岗、永湖。哪条河最先叫永湖，地名志此处未详。",
     "folklore": "",
     "references": [
       {
         "title": "关于地铁3号线一期工程站点命名的通告",
         "publisher": "深圳市规划局（深圳政府在线）",
-        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_1622441.html"
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_1622441.html",
+        "records": [
+          {
+            "date": "2006-10-19",
+            "kind": "通告",
+            "text": "银海站"
+          }
+        ]
       },
       {
         "title": "地铁3号线四期全线通过验收（含一期通车及既有站名）",
         "publisher": "深圳政府在线",
         "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_11527057.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》园山街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-25/7279.html"
+      },
+      {
+        "title": "园山街道社区简介",
+        "publisher": "深圳市龙岗区园山街道办事处",
+        "url": "https://www.lg.gov.cn/bmzz/ysjdb/ysgk/sqjj/index.html"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=2173",
+        "records": [
+          {
+            "date": "2008-04",
+            "kind": "名单",
+            "text": "银海站"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-荷坳",
@@ -4288,8 +4850,8 @@
   },
   {
     "stationId": "sz-爱联",
-    "summary": "太平、田寮、岗贝这些小地名，曾一起写在爱联的村集体名册里。",
-    "etymology": "爱联在龙城街道中部。2004年，原来的经济发展公司改制为股份合作公司，旗下居民小组的名字里有太平、田寮、岗贝等。资料能说明它联系了哪些地方，“爱联”如何取名尚待考证。",
+    "summary": "五爱的“爱”，四联的“联”。",
+    "etymology": "《深圳市龙岗区地名志》把爱联列为组合地名。龙城街道中部的这片地方由五爱和四联两个行政村合并而成，新名字各取了原村名的末字。到了2004年，当地的经济发展公司改制为股份合作公司，沿用的也是爱联二字。",
     "folklore": "",
     "references": [
       {
@@ -4301,14 +4863,19 @@
         "title": "龙城街道社区概况（爱联、新联社区条）",
         "publisher": "深圳市龙岗区龙城街道办事处",
         "url": "https://www.lg.gov.cn/lglcjdb/gkmlpt/content/12/12935/post_12935453.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》龙城街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-28/7281.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-吉祥",
-    "summary": "在龙岗中心城，吉祥和如意既是祝愿，也是路名。",
-    "etymology": "龙岗建区后的道路建设记录，把吉祥路和如意路并排列在一批新路里。龙翔大道以南、龙岗河以北，还有一个吉祥社区。路、社区与站名之间，哪一个最早使用“吉祥”仍待查考。",
+    "summary": "社区以吉祥寄托心愿，附近的道路也用这个名字。",
+    "etymology": "龙翔大道以南、龙岗河以北有个吉祥社区。《深圳市龙岗区地名志》把它和盛平列在一起，都是取名时把心愿写进地名的例子。龙岗建区后的筑路记录里，吉祥路和如意路也并排列在一批新路之中。社区名、路名与站名的先后关系仍待查明。",
     "folklore": "",
     "references": [
       {
@@ -4320,9 +4887,14 @@
         "title": "龙城街道社区概况（吉祥社区条）",
         "publisher": "深圳市龙岗区龙城街道办事处",
         "url": "https://www.lg.gov.cn/lglcjdb/gkmlpt/content/12/12935/post_12935453.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》龙城街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-28/7281.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-龙城广场",
@@ -4364,8 +4936,8 @@
   },
   {
     "stationId": "sz-双龙",
-    "summary": "3号线早年的终点叫双龙，龙岗老墟里还流传着榕树的故事。",
-    "etymology": "2006年，3号线一期的站名通告写到双龙为止。附近龙岗老墟的名字要早得多，清乾隆年间的《归善县志》已经有记载。两个名字都有“龙”，双龙的取义仍待查考。",
+    "summary": "双龙一站，既能去龙岗老墟，也曾是3号线的终点。",
+    "etymology": "2006年公布的3号线一期站名到双龙为止。附近的龙岗墟要老得多，清乾隆年间的《归善县志》里已有记载。以榕树头为中心，墟市慢慢长出了三街六巷。2020年，龙岗老墟进入深圳首批历史风貌区名单。双龙二字究竟指什么，仍待命名材料说明。",
     "folklore": "老墟的故事从树荫下说起。挑着箩筐的客家人在榕树下歇脚，顺便交换货物。来往的人渐渐多了，歇脚处成了集市。",
     "references": [
       {
@@ -4382,14 +4954,19 @@
         "title": "《深圳市第一批地名保护名录》龙岗（PDF 第 4 页）",
         "publisher": "深圳市规划和自然资源局",
         "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=4"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》龙岗墟社区居民委员会条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/social/s-summary/2023-09-07/7351.html"
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-梨园",
-    "summary": "龙岗社区有个梨园居民小组，3号线东延也在这里设了梨园站。",
-    "etymology": "在龙岗社区的名册里，梨园和上圩、石湖、杨梅冈并列。从双龙往坪地六联延伸的七座车站中，梨园是唯一的高架站。当地早年是否种过梨，尚无材料可证。",
+    "summary": "沿3号线往东走，在两处社区名册里都能遇见“梨园”。",
+    "etymology": "龙岗街道的龙岗社区名册里，梨园和上圩、石湖、杨梅冈并列。再往坪地方向走，中心社区的居民小组里又有一个梨园，和白石塘、山塘尾同列。两处同名，查村史时得先分清街道。双龙以东的梨园站是这段东延线唯一的高架站，旧村是否种过梨，目前仍缺证据。",
     "folklore": "",
     "references": [
       {
@@ -4401,6 +4978,11 @@
         "title": "地铁3号线四期全线通过验收",
         "publisher": "深圳政府在线",
         "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_11527057.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》中心社区居民委员会条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/social/s-summary/2023-09-11/7364.html"
       }
     ],
     "namingEvidence": "partial"
@@ -4459,8 +5041,8 @@
   },
   {
     "stationId": "sz-白石塘",
-    "summary": "白石塘旁边还有山塘尾和岳湖岗，都在坪地的社区名册里。",
-    "etymology": "坪地街道中心社区下辖十一个居民小组，其中有白石塘、山塘尾和岳湖岗。3号线东延后，白石塘也成了低碳城和富坪之间的站名。这里的“白石”指什么，还有待查访。",
+    "summary": "坪地的中心村还没成为社区时，名册里已有白石塘。",
+    "etymology": "《深圳市龙岗区地名志》记载，1949年以前，白石塘便和岳湖岗、二社片等同属中心村。如今坪地街道中心社区有十一个居民小组，其中仍有白石塘。3号线向东延长，白石塘成了低碳城和富坪之间的一站。名字里的“白石”具体指什么，仍待查访。",
     "folklore": "",
     "references": [
       {
@@ -4472,14 +5054,19 @@
         "title": "地铁3号线四期（东延）开通在即",
         "publisher": "深圳市交通运输局",
         "url": "https://jtys.sz.gov.cn/gkmlpt/content/11/11904/post_11904539.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》中心社区居民委员会条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/social/s-summary/2023-09-11/7364.html"
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-富坪",
-    "summary": "从工业园的地址到地铁站牌，坪地都能见到“富坪”。",
-    "etymology": "坪地街道的同富裕工业园坐落在富坪路。3号线东延工程也用了“富坪”二字，列在白石塘和坪地六联之间。工业园和道路的名字有相似之处，彼此的命名关系尚待核实。",
+    "summary": "坪地的同富裕工业园就在富坪路上。",
+    "etymology": "《深圳市龙岗区地名志》记载，坪地周围地势平坦，客家话用“坪”称平地。街道内的富坪路上有同富裕工业园。3号线东延，白石塘与坪地六联之间也多了一站富坪。“富坪”是否从园名和街道名各取一字，还缺直接的命名记录。",
     "folklore": "",
     "references": [
       {
@@ -4491,14 +5078,19 @@
         "title": "坪地同富裕工业区C4、B5厂房变压器安装工程施工单位遴选公告（富坪路记载）",
         "publisher": "深圳市龙岗区城市建设投资集团有限公司",
         "url": "https://www.lg.gov.cn/bmzz/ctjt/xxgk/qt/tzgg/content/post_8207749.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》坪地街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-30/7307.html"
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-坪地六联",
-    "summary": "名字里有个“六”，社区名册里却列着十五个居民小组。",
-    "etymology": "3号线东延的终点把街道名坪地和社区名六联合在一起。六联挨着惠阳新圩镇，辖发方、石碧、吉坑、新围、老围等十五个居民小组。名字里的“六”最初指什么，不能只从今天的数字推断。",
+    "summary": "六联的“六”，记的是上世纪五十年代的六个互助组。",
+    "etymology": "3号线东延的终点站，把街道名坪地和社区名六联合在一起。据龙岗融媒介绍，20世纪50年代，屯梓圩、石发、吉坑等六个互助组合并，留下了六联这个名字。地名志还记下吉坑村的往事，村里从前有许多水坑用来养鸭，取“吉”字寄托吉祥之意。",
     "folklore": "六联的吉坑村有一座四角楼式的客家围屋，叫吉坑世居。萧氏的这座老宅建于1824年，正值清道光年间。",
     "references": [
       {
@@ -4515,14 +5107,24 @@
         "title": "地铁3号线四期（东延）开通在即",
         "publisher": "深圳市交通运输局",
         "url": "https://jtys.sz.gov.cn/gkmlpt/content/11/11904/post_11904539.html"
+      },
+      {
+        "title": "龙岗这些“无厘头”地名，其实个个有来头",
+        "publisher": "龙岗融媒（南方+）",
+        "url": "https://static.nfnews.com/content/202602/14/c12172367.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》坪地街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-30/7307.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-黄木岗",
-    "summary": "黄木岗立交桥拆除后，这里把桥、车站和隧道建在了一起。",
-    "etymology": "福田东北部的黄木岗，曾经靠一座立交桥疏解路面交通。旧桥拆除后，建设者把地铁站、桥梁和隧道放在同一个枢纽里。交通设施几经改造，沿用的还是黄木岗这个老地名。",
+    "summary": "深圳地名里常见的“岗”，早年也写作“冈”。",
+    "etymology": "地名考述《深圳地名为什么有那么多岗？》把黄木岗列作一例。“冈”原指山脊或低山，深圳不少地名后来写作“岗”。福田东北部的黄木岗拆掉旧立交桥后，把地铁站、桥梁和隧道合入一个枢纽。地名留了下来，“黄木”二字仍待考。",
     "folklore": "",
     "references": [
       {
@@ -4534,6 +5136,11 @@
         "title": "黄木岗交通枢纽下沉隧道建成通车",
         "publisher": "深圳市交通运输局（深圳政府在线）",
         "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_10496824.html"
+      },
+      {
+        "title": "深圳地名为什么有那么多岗？",
+        "publisher": "人民日报客户端·人民号",
+        "url": "https://www.peopleapp.com/rmharticle/30022231620"
       }
     ],
     "namingEvidence": "partial"
@@ -4611,8 +5218,8 @@
   },
   {
     "stationId": "sz-坳背",
-    "summary": "在园山街道保安社区，“坳背”也是一片街区的名字。",
-    "etymology": "龙岗地名志把“坳”列为当地山地常见的用字。园山街道的更新公告写有保安社区坳背片区，地铁施工通告也用坳背站这个名字。旧时所指的山坳在哪里，还需地形和村史材料佐证。",
+    "summary": "在园山保安社区，地名里常能看到山坳的“坳”。",
+    "etymology": "龙岗地名志把“坳”列为当地山地常见的地名用字。园山街道更新公告里写有保安社区坳背片区，社区居民小组名册中还列着坳一、坳二。14号线沿用了坳背这个名字。旧时所指的山坳究竟在哪里，仍需地形和村史材料印证。",
     "folklore": "",
     "references": [
       {
@@ -4629,6 +5236,11 @@
         "title": "龙岗区境内地名特征和地名社会应用（引《深圳市龙岗区地名志》）",
         "publisher": "深圳百科",
         "url": "http://szbaike.com/humanity/place-name/2023-08-23/7245.html"
+      },
+      {
+        "title": "园山街道社区简介",
+        "publisher": "深圳市龙岗区园山街道办事处",
+        "url": "https://www.lg.gov.cn/bmzz/ysjdb/ysgk/sqjj/index.html"
       }
     ],
     "namingEvidence": "partial"
@@ -4649,8 +5261,8 @@
   },
   {
     "stationId": "sz-南约",
-    "summary": "南约村改制的记录里，有九个村民小组。",
-    "etymology": "南约的集体经济组织由村委会和九个村民小组的合作社等共同改制而来。龙岗地名中，“约”有时来自旧时的乡约制度。南约最初的范围和得名时间，还要靠早期村史确认。",
+    "summary": "南约村里有一座余氏宗祠，记得族人迁来水一村的年代。",
+    "etymology": "据深圳百科的南约余氏宗祠条，清雍正六年（1728年），余氏先人裴彰从惠州龙门县迁到水一村。村名今天还保留在水一居民小组的名字里。龙岗地名中的“约”有时来自乡约制度，但南约最初包括哪些地方、何时得名，尚待早期文献说明。",
     "folklore": "",
     "references": [
       {
@@ -4662,6 +5274,30 @@
         "title": "龙岗区境内地名特征和地名社会应用（引《深圳市龙岗区地名志》）",
         "publisher": "深圳百科",
         "url": "http://szbaike.com/humanity/place-name/2023-08-23/7245.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》南约余氏宗祠条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/travel/h-architecture/2023-10-11/7558.html",
+        "records": [
+          {
+            "date": "1728",
+            "kind": "村史",
+            "text": "余氏先人迁至水一村"
+          }
+        ]
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "南约站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -4692,8 +5328,8 @@
   },
   {
     "stationId": "sz-锦龙",
-    "summary": "锦龙大道和宝龙大道，曾一起见证工业片区向外延伸。",
-    "etymology": "宝龙、碧岭一带发展高新技术产业时，锦龙大道和宝龙大道陆续通车。后来坪山的公园建设规划又把锦龙大道列为公园连接道。站名与道路同用“锦龙”，取字的来历仍待考。",
+    "summary": "14号线两份名单里，牛角龙换成了锦龙。",
+    "etymology": "2021年公示的14号线站名方案中，宝龙和坪山围之间是牛角龙。2022年公布的批准名单里，同一位置改叫锦龙。坪山也有一条锦龙大道，列在当地公园连接道的规划中。站名变过，车站与道路为什么选用“锦龙”二字，公开名单没有细说。",
     "folklore": "",
     "references": [
       {
@@ -4705,6 +5341,35 @@
         "title": "《深圳市坪山区公园城市建设规划》政策解读（锦龙大道公园连接大道记载）",
         "publisher": "深圳市坪山区人民政府",
         "url": "https://www.szpsq.gov.cn/zwgk/zcjd/wzjd/content/post_11076646.html"
+      },
+      {
+        "title": "《深圳市轨道四期及四期调整相关线路站名规划》方案公示",
+        "publisher": "市规划和自然资源局（世界轨道交通资讯网转载）",
+        "url": "http://rail.ally.net.cn/html/2021/chengguijiaotong_0301/61450.html",
+        "records": [
+          {
+            "date": "2021-02-25",
+            "kind": "公示",
+            "text": "牛角龙站"
+          }
+        ]
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "锦龙站"
+          }
+        ]
+      },
+      {
+        "title": "坪山年鉴（2024） · PDF 第 292 页",
+        "publisher": "坪山年鉴编纂委员会（中国文史出版社）",
+        "url": "https://www.szpsq.gov.cn/attachment/1/1616/1616568/12271494.pdf#page=292"
       }
     ],
     "namingEvidence": "partial"
@@ -4730,14 +5395,36 @@
   },
   {
     "stationId": "sz-坪山广场",
-    "summary": "从坪山广场和坪山中心两站，都能步行去坪山美术馆。",
-    "etymology": "坪山美术馆坐落在文化聚落北区。馆方把坪山广场和坪山中心并列为到馆的地铁站，两座车站因而成了进入这片公共文化街区的不同入口。广场最初的命名还缺直接材料。",
+    "summary": "在两版14号线方案里，坪山广场一直排在坪山围与坪山中心之间。",
+    "etymology": "2021年公示的站名方案和2022年公布的批准名单里，坪山广场都排在坪山围与坪山中心之间。坪山美术馆坐落在文化聚落北区，馆方指引说，从坪山广场和坪山中心都能走到。车站最初具体以哪座广场为命名依据，仍待原始释名材料证实。",
     "folklore": "",
     "references": [
       {
         "title": "深圳市坪山区美术馆（公共交通及坪山广场站接驳指引）",
         "publisher": "深圳政府在线",
         "url": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_11114637.html"
+      },
+      {
+        "title": "《深圳市轨道四期及四期调整相关线路站名规划》方案公示",
+        "publisher": "市规划和自然资源局（世界轨道交通资讯网转载）",
+        "url": "http://rail.ally.net.cn/html/2021/chengguijiaotong_0301/61450.html"
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "坪山广场站"
+          }
+        ]
+      },
+      {
+        "title": "坪山年鉴（2024） · PDF 第 109 页",
+        "publisher": "坪山年鉴编纂委员会（中国文史出版社）",
+        "url": "https://www.szpsq.gov.cn/attachment/1/1616/1616568/12271494.pdf#page=109"
       }
     ],
     "namingEvidence": "partial"
@@ -4981,17 +5668,34 @@
   },
   {
     "stationId": "sz-兴东",
-    "summary": "在兴东社区，企业沙龙和居民的和事厅开在同一片街区。",
-    "etymology": "兴东社区里企业职工和外来居民较多。当地的公共服务既有供企业交流的沙龙，也有给街坊调解纠纷的和事厅、提供法律服务的“法律超市”。社区的名称最早如何选定仍待考。",
+    "summary": "“兴旺的东部”，说的是新安街道的禾顺坑和岭坑一带。",
+    "etymology": "《宝安日报》介绍，兴东位于新安街道东部，早年的地名有禾顺坑、岭坑。取名时借禾顺坑的“顺”字，取顺遂兴旺之意，再用一个“东”字点明方位，合成了兴东。1994年6月18日，兴东居委会成立。今天街坊们还可以到社区的和事厅调解纠纷。",
     "folklore": "",
     "references": [
       {
         "title": "深圳加强党建实体支撑能力建设：为党员群众打造“第二个家”（载兴东社区概况）",
         "publisher": "南方网",
         "url": "https://news.southcn.com/node_54a44f01a2/0cbed3fbf6.shtml"
+      },
+      {
+        "title": "从荒芜地带到“智创社区”的蝶变",
+        "publisher": "宝安日报",
+        "url": "https://barb.sznews.com/MB/content/202208/24/content_1243385.html",
+        "records": [
+          {
+            "date": "1994-06-18",
+            "kind": "社区",
+            "text": "兴东居委会成立"
+          },
+          {
+            "date": "2002-03-25",
+            "kind": "更名",
+            "text": "兴东社区居民委员会"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-西丽",
@@ -5103,22 +5807,27 @@
   },
   {
     "stationId": "sz-杨美",
-    "summary": "杨美村的草寮，曾是从香港转移出来的文化人士的临时住处。",
-    "etymology": "抗战时期的文化名人营救史料记载，人们在阳台山和杨美村等地搭起草寮，接应从香港转移出来的文化人士。杨美作为村名由此可见，更早的命名来历还要另找材料。",
+    "summary": "杨美村的炮楼和老屋，保留着战时交通站的记忆。",
+    "etymology": "抗战时期，接应文化人士从香港转移的人们，曾在阳台山和杨美村等地搭起草寮。《深圳侨报》走访坂田，在杨美村的老屋里找到了广东人民抗日游击队第五大队交通情报站遗址。村名在这段历史中清晰可见，早年取名的缘由还缺少村志原文。",
     "folklore": "",
     "references": [
       {
         "title": "中国文化名人大营救（摘自《徒步深圳——走读深圳100条特色步道》）",
         "publisher": "深圳市文化广电旅游体育局、深圳百科",
         "url": "http://szbaike.com/travel/t-summary/2026-01-12/10934.html"
+      },
+      {
+        "title": "红色坂田：不倒堡垒见证烽火岁月 斑驳炮楼述说红色印记",
+        "publisher": "深圳侨报（龙岗融媒）",
+        "url": "http://www.sz-qb.com/PC/content/202011/18/content_38492.html"
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-上水径",
-    "summary": "地图上有上水径，布吉河上游也有一条叫水径的支流。",
-    "etymology": "水务部门的河流记录里，水径和塘径两条支流在牛岭吓汇成布吉河干流。吉华街道水径社区里，另有上水径、下水径两个居民小组。村与河谁先用这个名字，尚未查明。",
+    "summary": "河里铺石方便过河，上游的村子叫上水径。",
+    "etymology": "《深圳市龙岗区地名志》写到一条村民下田时要过的河。河里铺着石头让人落脚，水从石间流过，乡人称为“水径”。上游的村子就叫上水径。今天的水务资料里，水径和塘径两条支流在牛岭吓汇成布吉河干流。",
     "folklore": "",
     "references": [
       {
@@ -5130,23 +5839,33 @@
         "title": "布吉河",
         "publisher": "深圳百科",
         "url": "http://szbaike.com/travel/scenery/2023-10-20/7661.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》吉华街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-23/7252.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-下水径",
-    "summary": "相邻两站上水径、下水径，也是同一社区里的两个居民小组。",
-    "etymology": "水径社区的六个居民小组中，有上水径和下水径，也有大坡头、大靓、石龙坑和细靓。在5号线站序里，前两个名字紧挨着。两地最初怎样划分上下，还有待村史印证。",
+    "summary": "同一条水径，下游的村子叫下水径。",
+    "etymology": "上水径和下水径是5号线上紧挨着的两站，也是吉华街道水径社区的两个居民小组。《深圳市龙岗区地名志》记载，村民到田里劳作，要踩着河中铺好的石头过河。这条河里的“水径”给两村留下了同一个名字，再按水流的方向分出上下。",
     "folklore": "",
     "references": [
       {
         "title": "水径社区",
         "publisher": "深圳市龙岗区吉华街道办事处",
         "url": "https://www.lg.gov.cn/bmzz/jhjdb/wmfw/ggfw/sqgzz/content/post_11365670.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》吉华街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-23/7252.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-长龙",
@@ -5164,14 +5883,36 @@
   },
   {
     "stationId": "sz-百鸽笼",
-    "summary": "在百鸽笼站附近，百合外国语学校也曾换过一次名字。",
-    "etymology": "地方地名资料用百鸽笼站标记百合外国语学校的位置。学校在2002年开办，起初叫深圳外国语学校龙岗分校，2014年才用现在的名字。至于百鸽笼与养鸽有无关联，还缺少可靠记载。",
+    "summary": "百鸽笼的站名，沿用布吉一带的古村名。",
+    "etymology": "2008年《深圳特区报》介绍地铁站名时，已把百鸽笼追溯到当地的古村落。今天在布吉一带查找百合外国语学校，地名资料用百鸽笼站来标记它的位置。古村为什么叫百鸽笼，仍要查早年的地名记录。",
     "folklore": "",
     "references": [
       {
         "title": "百合外国语学校（载百鸽笼站位置）",
         "publisher": "深圳百科",
         "url": "http://szbaike.com/social/education/middle-school/2023-10-12/7559.html"
+      },
+      {
+        "title": "深圳地铁线路有了个性化名字",
+        "publisher": "深圳特区报",
+        "url": "https://news.sina.cn/sa/2008-04-23/detail-ikknscsk3699072.d.html"
+      },
+      {
+        "title": "深圳奇葩地铁站名大盘点 最侠气十足是竹子林",
+        "publisher": "深圳新闻网（盐田网）",
+        "url": "https://iyantian.sznews.com/yantian-news/contents/2017-05/11/content_16199003_0.htm"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=2173",
+        "records": [
+          {
+            "date": "2008-04",
+            "kind": "名单",
+            "text": "百鸽笼站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -5197,8 +5938,8 @@
   },
   {
     "stationId": "sz-太安",
-    "summary": "太安路上的地址和布心路边的地下通道，都能指向太安站。",
-    "etymology": "翠达社区健康服务中心坐落在太安路，交通指引里写着从太安站抵达。另一份公示记下车站地下人行通道的工程，地点却在布心路北侧。两条路共同标出了车站周边的街区。",
+    "summary": "2008年的5号线命名名单里，已有太安站。",
+    "etymology": "2008年公布的地铁站名中，太安排在5号线布心与怡景之间。出了站，翠达社区健康服务中心的地址写在太安路上，车站地下人行通道的公示则把位置标在布心路北侧。道路和车站共用“太安”二字，名称的先后和取义还有待查考。",
     "folklore": "",
     "references": [
       {
@@ -5210,6 +5951,18 @@
         "title": "深圳市罗湖区翠达社区健康服务中心",
         "publisher": "深圳市罗湖区卫生健康局",
         "url": "https://www.szlh.gov.cn/dzfwdt/yljk/skzx/content/post_13077064.html"
+      },
+      {
+        "title": "深圳地铁5条线路及站点命名最终确定",
+        "publisher": "深圳新闻网（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=2173",
+        "records": [
+          {
+            "date": "2008-04",
+            "kind": "名单",
+            "text": "太安站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -5329,9 +6082,9 @@
   },
   {
     "stationId": "sz-龙井",
-    "summary": "旧县志里有龙井虎形山，今天又有通向大沙河的龙井河。",
-    "etymology": "郑氏宗祠的地方文献引用清代《新安县志》，其中有“龙井虎形山”这个地名。水务部门记录的龙井河碧道则一直延伸到大沙河入口。山名与河名之间的联系，尚待考证。",
-    "folklore": "",
+    "summary": "塘朗山脚的龙井村，得名于村口的一口古井。",
+    "etymology": "《广州日报》走访南山塘朗山脚的龙井村，记下村名的来历。村口有一口古井，村子便以井为名。郑氏宗祠的地方文献引清代《新安县志》，里面还出现了“龙井虎形山”的写法。今天循龙井河碧道，可以一直走到大沙河入口。",
+    "folklore": "离古井不远的一栋小楼里，二楼曾是街坊打麻将、上网的地方。后来这里办起了龙光书画院。",
     "references": [
       {
         "title": "郑氏宗祠（引清康熙《新安县志》载龙井虎形山）",
@@ -5342,9 +6095,14 @@
         "title": "龙井河碧道",
         "publisher": "深圳市水务局",
         "url": "https://swj.sz.gov.cn/ztzl/swhjs/bdfc/content/post_11740847.html"
+      },
+      {
+        "title": "龙井村：以古井得名 因书画扬名",
+        "publisher": "广州日报（人民网转载）",
+        "url": "https://www.people.com.cn/24hour/n/2014/0410/c25408-24865879.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-桃源村",
@@ -5500,8 +6258,8 @@
   },
   {
     "stationId": "sz-红岭北",
-    "summary": "红岭中路有一所红岭中学，往北还有一座两线交会的红岭北站。",
-    "etymology": "1981年，红岭中学在园岭一带创办，初中和高中起初在同一个校区。老校址在红岭中路与园岭九街一带。7号线和9号线交会的红岭北，又把相同的地名带到线网上。",
+    "summary": "梅园站改成红岭北，能在2011年两版方案中看到。",
+    "etymology": "2011年，深圳地铁三期的站名再次公示。调整清单里，梅林线上的梅园站改为红岭北站，今天的7号线和9号线在此交会。“红岭”早已见于街道和学校的名字。1981年创办的红岭中学，老校址就在红岭中路与园岭九街一带。地名的源头仍待查考。",
     "folklore": "",
     "references": [
       {
@@ -5513,6 +6271,23 @@
         "title": "深圳地铁线路信息",
         "publisher": "深圳市交通运输局",
         "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      },
+      {
+        "title": "深圳：地铁三期站点名再次公示",
+        "publisher": "深圳商报（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=27098",
+        "records": [
+          {
+            "date": "2011-06",
+            "kind": "初稿",
+            "text": "梅园站"
+          },
+          {
+            "date": "2011-12",
+            "kind": "再公示",
+            "text": "红岭北站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -5752,8 +6527,8 @@
   },
   {
     "stationId": "sz-香梅",
-    "summary": "香蜜湖街道的东界，是一条叫香梅路的干道。",
-    "etymology": "香蜜湖街道东到香梅路，西到侨城东路，南北分别以深南大道和北环大道为界。道路和地铁站都能找到“香梅”二字，路名中的“梅”具体指什么，仍待查考。",
+    "summary": "香梅路划出了香蜜湖街道的东界。",
+    "etymology": "香蜜湖街道有香梅社区，东边以香梅路为界。地名保护名录说，这一带原有香茅水库，后来把“茅”改成“蜜”，才有香蜜湖。亲历者叶澄海还记得，水库建在一片长着香茅的地上。附近的香梅路为何又用了“梅”字，仍待路名档案说明。",
     "folklore": "",
     "references": [
       {
@@ -5765,14 +6540,29 @@
         "title": "福田16个地铁站点实施高标准复绿",
         "publisher": "福田政府在线（转《深圳特区报》）",
         "url": "https://www.szft.gov.cn/xxgk/zwgk/gzxx/zdjsxm/xmjz/content/post_3965451.html"
+      },
+      {
+        "title": "深圳市第一批地名保护名录（第84条 香蜜湖）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://pnr.sz.gov.cn/attachment/1/1440/1440081/11261520.pdf"
+      },
+      {
+        "title": "亲历者叶澄海谈香蜜湖变迁 一湖水照见深圳60年",
+        "publisher": "深圳特区报（读特）",
+        "url": "https://www.dutenews.com/n/article/60133679"
+      },
+      {
+        "title": "《发现另一个深圳》香蜜湖街道条",
+        "publisher": "深圳出版社（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2024-12-20/10047.html"
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-梅景",
-    "summary": "景田和下梅林之间有个梅景站，从这里可以步行到梅林公园。",
-    "etymology": "福田区的赏花指引把梅景和下梅林列为去梅林公园流霞区的两处下车点。那里曾种下粉白的波斯菊和金黄的硫华菊。相邻两站各有一字与梅景相同，取名过程尚待查证。",
+    "summary": "9号线的早期方案里，梅景站曾叫梅山站。",
+    "etymology": "9号线的梅景站早先拟名梅山，2011年第二次公示时改作梅景。相邻两站是景田和下梅林。地名保护名录记载，梅林曾有大片杨梅树，村子因此得名。今天从梅景或下梅林下车，都能步行到梅林公园流霞区。梅景二字恰好各见于一座邻站，但是否出于这样的组合，仍要查当年的命名说明。",
     "folklore": "",
     "references": [
       {
@@ -5784,6 +6574,28 @@
         "title": "深圳地铁线路信息",
         "publisher": "深圳市交通运输局",
         "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      },
+      {
+        "title": "深圳市第一批地名保护名录（第5条 梅林）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://pnr.sz.gov.cn/attachment/1/1440/1440081/11261520.pdf"
+      },
+      {
+        "title": "深圳：地铁三期站点名再次公示",
+        "publisher": "深圳商报（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=27098",
+        "records": [
+          {
+            "date": "2011-06",
+            "kind": "初稿",
+            "text": "梅山站"
+          },
+          {
+            "date": "2011-12",
+            "kind": "再公示",
+            "text": "梅景站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -5809,8 +6621,8 @@
   },
   {
     "stationId": "sz-梅村",
-    "summary": "梅村路和梅林路、梅华路、梅秀路，都以“梅”开头。",
-    "etymology": "梅林的得名和当地的杨梅树有关系。后来街区铺开，梅村路、梅彩路、梅韵路也都写上这个“梅”字。至于梅村路是否另有同名旧村，还需查阅地名档案。",
+    "summary": "上梅林与下梅林都能追溯到古村，梅村还要再查。",
+    "etymology": "《深圳市第一批地名保护名录》把梅林的名字追溯到大片杨梅树。上梅林约在南宋末年立村，下梅林始建于明初。后来街区铺开，梅村路、梅彩路和梅韵路都用了这个“梅”字。梅村路是否还对应一个单独的旧村，仍待地名档案补证。",
     "folklore": "",
     "references": [
       {
@@ -5827,14 +6639,24 @@
         "title": "福田16个地铁站点实施高标准复绿",
         "publisher": "福田政府在线（转《深圳特区报》）",
         "url": "https://www.szft.gov.cn/xxgk/zwgk/gzxx/zdjsxm/xmjz/content/post_3965451.html"
+      },
+      {
+        "title": "深圳市第一批地名保护名录（第5条 梅林）",
+        "publisher": "深圳市规划和自然资源局",
+        "url": "https://pnr.sz.gov.cn/attachment/1/1440/1440081/11261520.pdf"
+      },
+      {
+        "title": "《发现另一个深圳》梅林街道条",
+        "publisher": "深圳出版社（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2024-12-20/10045.html"
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-孖岭",
-    "summary": "在梅林街道，孖岭和翰岭各有一个同名社区。",
-    "etymology": "孖岭是梅林街道下辖的社区之一，同属这个街道的还有翰岭。两座车站都保留了“岭”字。早年的孖岭指哪一处山岭，现有社区资料还不足以确定。",
+    "summary": "“孖”读作“妈”，两座相挨的山岭给了这里名字。",
+    "etymology": "广东人常把双胞胎叫作“孖”。据深圳地铁介绍，孖岭得名于两座紧挨着的山岭。2011年，9号线站名再次公示，原拟的孖岭一度改成梅林东。市规划和自然资源局主办的地名讲座谈到，后来这里又采用了社区名孖岭。如今9号线与10号线在此交会。",
     "folklore": "",
     "references": [
       {
@@ -5851,14 +6673,41 @@
         "title": "深圳地铁10号线最新进展",
         "publisher": "深圳市人民政府口岸办公室",
         "url": "https://ka.sz.gov.cn/xxgk/ghjh/zxgh/content/post_2288064.html"
+      },
+      {
+        "title": "深圳这些地铁站名，读对两个就封神！",
+        "publisher": "南方都市报（搜狐转载）",
+        "url": "https://m.sohu.com/a/1043614133_161795/"
+      },
+      {
+        "title": "深圳：地铁三期站点名再次公示",
+        "publisher": "深圳商报（城市轨道交通网转载）",
+        "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=27098",
+        "records": [
+          {
+            "date": "2011-06",
+            "kind": "初稿",
+            "text": "孖岭站"
+          },
+          {
+            "date": "2011-12",
+            "kind": "再公示",
+            "text": "梅林东站"
+          }
+        ]
+      },
+      {
+        "title": "深圳轨道“小站名”洞见大发展",
+        "publisher": "深圳商报（腾讯新闻转载）",
+        "url": "https://news.qq.com/rain/a/20251109A04IXF00"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-泥岗",
-    "summary": "同一片地方，社区写作“坭岗”，地铁站写作“泥岗”。",
-    "etymology": "清水河街道的社区名录里有坭岗，街道南边的道路却写作泥岗路。两种写法甚至出现在同一份园所介绍里，名叫坭岗的幼儿园，地址在泥岗村街心花园旁。",
+    "summary": "黄土山岗一遇雨便成泥，村名还写作“坭岗”。",
+    "etymology": "清水河街道的自然村落普查记下了坭岗的来历。村子靠山，附近的山岗多黄土，一下雨就成泥，村民便叫这里坭岗。今天，街道社区名录里写作“坭岗”，地铁站和泥岗路却用“泥”。两种写法还出现在同一份园所介绍里。",
     "folklore": "",
     "references": [
       {
@@ -5870,9 +6719,14 @@
         "title": "深圳市罗湖区坭岗幼儿园",
         "publisher": "深圳市罗湖区教育局",
         "url": "https://www.szlh.gov.cn/zwfw/jyfw/xqjy/yeyylb/content/post_9421402.html"
+      },
+      {
+        "title": "坭岗人：心更近情更浓 深港一家亲",
+        "publisher": "深圳侨报",
+        "url": "http://www.sz-qb.com/PC/content/202107/26/content_46091.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-园岭",
@@ -6037,8 +6891,8 @@
   },
   {
     "stationId": "sz-木古",
-    "summary": "平湖西部的上木古，西邻甘坑，南接上李朗。",
-    "etymology": "在车站周边找“木古”，可以找到上木古社区。它北面是华南工业原料城，东面是新木社区。地铁站少了一个“上”字，地名原来指什么，仍需从村史中寻证。",
+    "summary": "平湖的上木古村，名字里记下了从前的一片大树林。",
+    "etymology": "10号线木古站附近有上木古社区，北面是华南工业原料城，东面是新木社区。《深圳市龙岗区地名志》把上木古村列入按自然景象命名的例子，记载这里早年长着一片高大的树林。地名志解释的是村名，车站取名时为何省去“上”字，仍待站名批复说明。",
     "folklore": "",
     "references": [
       {
@@ -6050,9 +6904,14 @@
         "title": "地铁10号线实现全线贯通 公交12条线路下月将调整",
         "publisher": "龙岗政府在线",
         "url": "https://www.lg.gov.cn/hdjl/jdhy/content/post_2850282.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》平湖街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-23/7248.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-上李朗",
@@ -6113,8 +6972,8 @@
   },
   {
     "stationId": "sz-雪象",
-    "summary": "在坂田雪象，有上雪、下雪，也有一座围着水库建的公园。",
-    "etymology": "新雪社区的资料里有上雪和下雪，象角塘社区有雪象花园新村。当地的雪竹径公园依山傍水。几个地名共享了“雪”字，雪象二字最初如何组合还没有定论。",
+    "summary": "雪象的“雪”和“象”，来自上雪、下雪和象角塘。",
+    "etymology": "雪象村的名字，合在一起读像是一个词，拆开来却能找到三个居民小组。深圳市规划和自然资源部门在地名访谈中介绍，上雪和下雪共用的“雪”，加上象角塘的“象”，组成了雪象。读特另有一说，把站名连到“雪竹径”和“象脚塘”两处古村。两份材料所指的聚落范围有别。",
     "folklore": "",
     "references": [
       {
@@ -6131,9 +6990,19 @@
         "title": "赏花、露营、遛娃……深圳雪竹径公园邀你“五一”打卡！",
         "publisher": "深圳市城市管理和综合执法局",
         "url": "https://cgj.sz.gov.cn/zjcg/zh/content/post_10564918.html"
+      },
+      {
+        "title": "深圳不下雪，为什么有“雪象”？了解下你不知道的深圳地名",
+        "publisher": "南方+（南方日报）",
+        "url": "https://static.nfapp.southcn.com/content/201905/15/c2221208.html"
+      },
+      {
+        "title": "“我姥爷写的！”深圳地铁站名火出圈，网友越“挖”细节越上头",
+        "publisher": "读特客户端",
+        "url": "https://www.dutenews.com/n/article/8768610"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-岗头",
@@ -6213,8 +7082,8 @@
   },
   {
     "stationId": "sz-光雅园",
-    "summary": "五和社区里的光雅园，曾以“光雅园村”写进更新计划。",
-    "etymology": "五和社区把光雅园和五和新村等地列为城中村。查阅当地的城市更新公示，还能见到“光雅园村片区”这个长一些的写法。村名中“光雅”两字的来历有待补证。",
+    "summary": "光雅园是五和旧时的五个村子之一。",
+    "etymology": "坂田的五和原由和磡、光雅园、大光勘、大发埔、南坑五个村子组成。今天，五和社区仍把光雅园列为城中村，城市更新公示里还有“光雅园村片区”的写法。至于“光雅”两字从何而来，仍待村史或地名志补证。",
     "folklore": "",
     "references": [
       {
@@ -6226,14 +7095,19 @@
         "title": "关于《龙岗区坂田街道五和社区光雅园村片区城市更新单元计划（草案）》的公示",
         "publisher": "深圳市龙岗区城市更新和土地整备局",
         "url": "https://www.lg.gov.cn/bmzz/csgxj/xxgk/qt/tzgg/content/post_10456554.html"
+      },
+      {
+        "title": "龙岗这些“无厘头”地名，其实个个有来头",
+        "publisher": "龙岗融媒（南方+）",
+        "url": "https://static.nfnews.com/content/202602/14/c12172367.html"
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-南坑",
-    "summary": "在坂田南端，南坑既是村名，也是水库名。",
-    "etymology": "南坑社区的南边接罗湖和福田，西面接龙华。社区里有南坑村，附近另有南坑水库。要弄清村子和水库哪个先叫南坑，还得把老地图和村史放在一起看。",
+    "summary": "坂田最南边的山坑里有座村子，叫作南坑。",
+    "etymology": "据《深圳市龙岗区地名志》，村子坐落在坂田最南边的一处山坑里。方位取一个“南”，地形取一个“坑”，合起来就是南坑。今天的南坑社区向南与罗湖、福田相接，向西接龙华。村子附近还有一座同名的南坑水库。",
     "folklore": "",
     "references": [
       {
@@ -6245,9 +7119,14 @@
         "title": "打造水务创新高地，深圳市首个智能水务产业园挂牌",
         "publisher": "深圳市龙岗区水务局",
         "url": "https://www.lg.gov.cn/lghbswj/gkmlpt/content/11/11978/post_11978815.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》坂田街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-24/7265.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-雅宝",
@@ -6270,8 +7149,8 @@
   },
   {
     "stationId": "sz-冬瓜岭",
-    "summary": "上世纪九十年代，来深圳落脚，有人把第一站安在冬瓜岭。",
-    "etymology": "彩田村所在的地方，过去叫冬瓜岭。1993年前后，深圳建起一批临时安置区，冬瓜岭是其中较大的一处。房租便宜，很多来深建设者住过这里。岭上是否种过冬瓜，回忆文章也没有答案。",
+    "summary": "冬瓜岭站的名字里，也有早年来深建设者的安家记忆。",
+    "etymology": "彩田村一带过去叫冬瓜岭。1993年前后，深圳建起一批临时安置区，冬瓜岭是其中较大的一处。房租便宜，不少来深建设者住过这里。市规划和自然资源局主办的地名讲座介绍，10号线沿用冬瓜岭这一旧名，也为了纪念当年的安置区。岭上究竟种没种过冬瓜，仍无确证。",
     "folklore": "",
     "references": [
       {
@@ -6283,9 +7162,14 @@
         "title": "深圳地铁线路信息",
         "publisher": "深圳市交通运输局",
         "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html"
+      },
+      {
+        "title": "深圳轨道“小站名”洞见大发展",
+        "publisher": "深圳商报（腾讯新闻转载）",
+        "url": "https://news.qq.com/rain/a/20251109A04IXF00"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-园山西坑",
@@ -6308,8 +7192,8 @@
   },
   {
     "stationId": "sz-安良",
-    "summary": "地名志把园山的安良，归在寄托美好愿望的一类地名里。",
-    "etymology": "安良社区在园山街道南部，沙荷路和惠盐高速经过这里。《深圳市龙岗区地名志》把安良和保安并列为寄托愿望的地名，未细说“良”字当初取自何处。",
+    "summary": "为保一方平安，园山几个村子联合起来治理乡里。",
+    "etymology": "《深圳市龙岗区地名志》把安良和保安写在一起。早年几个村子为了地方平安，联合起来治理乡里。两个名字都留下了这份心愿，也都带一个“安”字。今天的安良社区位于园山街道南部，沙荷路和惠盐高速从这里经过。",
     "folklore": "龙岗许多村子都有麒麟队。安良舞麒麟和坂田永胜堂舞麒麟一样，都有了各自的非遗记录。",
     "references": [
       {
@@ -6328,7 +7212,7 @@
         "url": "https://www.lg.gov.cn/xxgk/xwzx/lgyw/bmdt/content/post_12194954.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-福坑",
@@ -6492,8 +7376,8 @@
   },
   {
     "stationId": "sz-回龙埔",
-    "summary": "回龙埔的兰著学校，校名取了余氏两位先人名字里的字。",
-    "etymology": "回龙埔的上角环村可追溯到清康熙年间。后来华侨捐资办学，为纪念余廷兰和余廷著，校名各取一字，叫兰著。学校的得名有记录，回龙埔的来历仍待考。",
+    "summary": "回龙埔附近还有一条回龙河，河名和村名谁先谁后？",
+    "etymology": "龙城街道的地名志条目中，回龙河与龙岗河、爱联河并列。回龙埔的上角环村可以追溯到清康熙年间。后来华侨捐资办学，为纪念余廷兰和余廷著，校名各取一字，叫兰著。学校有取名的记录，村子与河流共用的“回龙”二字还要再查。",
     "folklore": "",
     "references": [
       {
@@ -6505,6 +7389,23 @@
         "title": "龙城街道回龙埔社区以“绣花”功夫绘就幸福画卷（上角环新村与廷著公祖祠记载）",
         "publisher": "龙岗政府在线",
         "url": "https://www.lg.gov.cn/gab/zwdt/content/post_10697849.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》龙城街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-28/7281.html"
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "回龙埔站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -6576,14 +7477,26 @@
         "title": "《深圳市龙岗区地名志》龙新社区居民委员会条（深圳百科刊载）",
         "publisher": "深圳市规划和自然资源局龙岗管理局、深圳出版社",
         "url": "http://szbaike.com/humanity/place-name/2023-09-11/7363.html"
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "新塘围站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-龙东",
-    "summary": "龙东陈源盛村有座大田世居，建成于1825年。",
-    "etymology": "龙东社区在宝龙街道，北边相接的龙新社区曾是它的一部分。走进龙东的陈源盛村，还能看见清代的客家围屋大田世居。“东”以何处为参照，仍待地名志印证。",
+    "summary": "龙东的陈源盛村，藏着一座清代客家围屋。",
+    "etymology": "龙东社区在宝龙街道，北面的龙新社区曾是它的一部分。《深圳市龙岗区地名志》说，源盛村得名寄托了源远流长、长久兴盛的愿望。今天走进龙东的陈源盛村，还能看见清代的客家围屋大田世居。至于龙东的“东”以何处为参照，仍待早期地名资料说明。",
     "folklore": "大田世居里讲述着陈氏族人耕读传家的故事。陈家世代传下的德安义门陈家训传统，已被列入国家级非遗名录。",
     "references": [
       {
@@ -6595,6 +7508,11 @@
         "title": "宝龙街道龙新社区简介",
         "publisher": "深圳市龙岗区宝龙街道办事处",
         "url": "https://www.lg.gov.cn/lgbljdb/gkmlpt/content/12/12591/post_12591156.html"
+      },
+      {
+        "title": "《深圳市龙岗区地名志》宝龙街道条",
+        "publisher": "市规划和自然资源局龙岗局（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2023-08-28/7282.html"
       }
     ],
     "namingEvidence": "partial"
@@ -6639,8 +7557,8 @@
   },
   {
     "stationId": "sz-新和",
-    "summary": "坪山街道的新和社区，获批成立时是2019年。",
-    "etymology": "坪山区的社区创建记录里，新和在2019年7月获批，2023年5月居委会挂牌。当时社区由八个商品房小区组成。这些记录能追溯社区的成立，未说明地名出现得有多早。",
+    "summary": "社区成立的年份，不能当作新和村得名的年份。",
+    "etymology": "深圳史志网的坪山自然村落表把新和村列在六和社区之下，同列的还有飞东村、飞西村和正坑村。另有一份街道记录，记下新和社区于2019年7月获批成立，2023年5月居委会挂牌。村落与社区是两种不同的记录，不能把社区成立的日子当作村名的起点。",
     "folklore": "",
     "references": [
       {
@@ -6652,14 +7570,24 @@
         "title": "新和社区综治中心（坪山街道新和社区）",
         "publisher": "深圳市坪山区人民政府",
         "url": "https://www.szpsq.gov.cn/zwgk/psqfwdt/zzzx/psjd/content/post_12450638.html"
+      },
+      {
+        "title": "坪山区自然村落",
+        "publisher": "深圳市地方志办公室（深圳史志网）",
+        "url": "https://www.shenzhenshizhi.cn/a/740.html"
+      },
+      {
+        "title": "坪山年鉴（2024） · PDF 第 70 页",
+        "publisher": "坪山年鉴编纂委员会（中国文史出版社）",
+        "url": "https://www.szpsq.gov.cn/attachment/1/1616/1616568/12271494.pdf#page=70"
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-六和",
-    "summary": "坪山的六和与六联只差一个字，当地两家股份公司也有渊源。",
-    "etymology": "六和社区在正坑路设有服务机构，龙坪路和和政路交会处有同名公园。2012年，当地的六和股份公司从六联股份公司分出。公司沿革有据，“六和”本身的来历仍待考。",
+    "summary": "坪山既有六和，也有六联，两处都有各自的村落。",
+    "etymology": "翻开深圳史志网的坪山自然村落表，六和社区列着飞东、飞西、正坑、山吓、甲片、新和六个村。紧接着的一栏是六联，列着丰田、澳子头等村。2012年，六和股份合作公司从六联股份合作公司分出。“六和”是否对应表中的村数，仍待定名记录说明。",
     "folklore": "",
     "references": [
       {
@@ -6676,20 +7604,37 @@
         "title": "六和股份合作公司",
         "publisher": "深圳市坪山区坪山街道办事处",
         "url": "https://www.szpsq.gov.cn/zwgk/zdlyxxgk/ggqsydw/gfgsxxgk/content/post_12207742.html"
+      },
+      {
+        "title": "坪山区自然村落",
+        "publisher": "深圳市地方志办公室（深圳史志网）",
+        "url": "https://www.shenzhenshizhi.cn/a/740.html"
+      },
+      {
+        "title": "坪山年鉴（2024） · PDF 第 182 页",
+        "publisher": "坪山年鉴编纂委员会（中国文史出版社）",
+        "url": "https://www.szpsq.gov.cn/attachment/1/1616/1616568/12271494.pdf#page=182"
       }
     ],
     "namingEvidence": "partial"
   },
   {
     "stationId": "sz-坪环",
-    "summary": "坪环社区的大万世居，把九条街、十八个天井围进一座大宅。",
-    "etymology": "马峦街道坪环社区里，大万世居于1791年建成。四百多间房由街巷、天井和走马楼连在一起，端义公祠就在围屋中。围屋的年代可考，坪环一名还缺早期记录。",
+    "summary": "在坪环的村落名册里，大万与牛角龙、黄沙坑并列。",
+    "etymology": "深圳史志网的自然村落表在坪环名下列有牛角龙村、黄沙坑村和大万村等。今天马峦街道的坪环社区里，还能见到1791年建成的大万世居。四百多间房以街巷、天井和走马楼相连，围屋中还有端义公祠。坪环最初取名的缘由仍待考证。",
     "folklore": "曾氏家族把祖先牌位安放在祠堂正前方，围屋里还留有不少匾额和楹联。曾氏“大万祭祖”已列入深圳市非遗名录。",
     "references": [
       {
         "title": "《深圳市第一批地名保护名录》大万世居（PDF 第 23—24 页）",
         "publisher": "深圳市规划和自然资源局",
-        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=23"
+        "url": "https://www.sz.gov.cn/attachment/1/1440/1440081/11261522.pdf#page=23",
+        "records": [
+          {
+            "date": "1791",
+            "kind": "地标",
+            "text": "大万世居建成"
+          }
+        ]
       },
       {
         "title": "坪环社区党群服务中心",
@@ -6700,6 +7645,28 @@
         "title": "《深圳风物志》坪山曾氏（龙背村开基与辉公宗祠，深圳百科刊载）",
         "publisher": "深圳出版社（深圳百科刊载）",
         "url": "http://szbaike.com/humanity/village/2023-01-13/4163.html"
+      },
+      {
+        "title": "坪山区自然村落",
+        "publisher": "深圳市地方志办公室（深圳史志网）",
+        "url": "https://www.shenzhenshizhi.cn/a/740.html"
+      },
+      {
+        "title": "坪山年鉴（2024） · PDF 第 70 页",
+        "publisher": "坪山年鉴编纂委员会（中国文史出版社）",
+        "url": "https://www.szpsq.gov.cn/attachment/1/1616/1616568/12271494.pdf#page=70"
+      },
+      {
+        "title": "轨道四期6条线路100个站点官宣",
+        "publisher": "深圳特区报（深圳政府在线发布）",
+        "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_9730278.html",
+        "records": [
+          {
+            "date": "2022-04",
+            "kind": "定名",
+            "text": "坪环站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -6811,8 +7778,8 @@
   },
   {
     "stationId": "sz-田心",
-    "summary": "田心老围如今叫新联村，附近还留着个叫“对面喊”的村名。",
-    "etymology": "石井街道下辖田心社区。地名保护名录在记述对面喊村的由来时，提到村人原来住在田心老围，也就是今天的新联村。田心最早如何得名，名录没有展开。",
+    "summary": "今天的新联村，旧称田心老围。",
+    "etymology": "石井街道田心社区的新联村，过去叫田心老围。当地老人许冠沾向《深圳商报》介绍，这里是叶、许两姓早年定居的地方。按族谱推算，村史可以上溯到明嘉靖年间。《深圳市第一批地名保护名录》讲到对面喊村时，也特意提起族人原先住过的田心老围。",
     "folklore": "相传族人到对面开荒盖房后，老围的亲戚要捎东西、商量事情，就隔着两地大声招呼。喊得久了，新居便有了“对面喊”的名字。",
     "references": [
       {
@@ -6824,9 +7791,14 @@
         "title": "《发现另一个深圳》石井街道（深圳百科刊载）",
         "publisher": "《发现另一个深圳》编委会、深圳出版社",
         "url": "http://szbaike.com/course/politics/regions/2024-12-30/10202.html"
+      },
+      {
+        "title": "“深圳记忆”走进坪山田心社区：客家古村落，遗存粘米话",
+        "publisher": "深圳商报",
+        "url": "https://www.sznews.com/news/content/mb/2022-05/05/content_25102251.htm"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-坪山高铁站",
@@ -6949,8 +7921,8 @@
   },
   {
     "stationId": "sz-未来城",
-    "summary": "黄果坜村附近有正奇未来城，云巴站名也有“未来城”三字。",
-    "etymology": "坪山街道的工作记录里，正奇未来城获授坪山区人工智能产业园牌匾。区里也曾考察黄果坜村到这里的步行联系。车站是否直接取名自园区，还缺定名文件。",
+    "summary": "云巴命名方案里的未来城，在燕子岭与自然博物馆西之间。",
+    "etymology": "2021年6月，坪山云巴一期的车站命名方案公示，未来城已在十一个拟用站名之中。到了开通时，燕子岭与自然博物馆西之间仍是未来城。附近有正奇未来城，曾获授坪山区人工智能产业园牌匾。公示列出站名，尚不能据此断定车站直接取名自园区。",
     "folklore": "",
     "references": [
       {
@@ -6967,6 +7939,18 @@
         "title": "首条云巴市政线拟下月开通",
         "publisher": "深圳特区报、深圳政府在线",
         "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_10285798.html"
+      },
+      {
+        "title": "关于《坪山云巴（胶轮有轨电车）1号线一期项目车站命名方案》公示的通告",
+        "publisher": "深圳市东部城市轨道交通投资建设有限公司",
+        "url": "https://www.szpsq.gov.cn/attachment/0/798/798809/8901144.docx",
+        "records": [
+          {
+            "date": "2021-06-26",
+            "kind": "公示",
+            "text": "未来城站"
+          }
+        ]
       }
     ],
     "namingEvidence": "partial"
@@ -6992,22 +7976,53 @@
   },
   {
     "stationId": "sz-龙背",
-    "summary": "龙背村的曾氏家族，可以把迁居史追到清康熙年间。",
-    "etymology": "1704年，曾简辉与弟弟从五华迁到坪山龙背村，起初在赤坳烧木炭谋生。龙背村的辉公宗祠始建于1715年。村史留下了迁居的年份，村名由来尚待补证。",
+    "summary": "曾氏兄弟到龙背开基，比云巴站牌早了三百多年。",
+    "etymology": "《深圳风物志》记载，1704年，曾简辉和弟弟曾简良从五华迁到坪山龙背开基，起初在赤坳烧木炭谋生。村里的辉公宗祠始建于1715年。2021年的坪山云巴车站命名公示里，龙背排在自然博物馆西与比亚迪北之间。村名最初为何叫龙背，仍待查考。",
     "folklore": "",
     "references": [
       {
         "title": "《深圳风物志》坪山曾氏（龙背村开基与辉公宗祠，深圳百科刊载）",
         "publisher": "深圳出版社（深圳百科刊载）",
-        "url": "http://szbaike.com/humanity/village/2023-01-13/4163.html"
+        "url": "http://szbaike.com/humanity/village/2023-01-13/4163.html",
+        "records": [
+          {
+            "date": "1715",
+            "kind": "地标",
+            "text": "辉公宗祠始建"
+          }
+        ]
       },
       {
         "title": "首条云巴市政线拟下月开通",
         "publisher": "深圳特区报、深圳政府在线",
         "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_10285798.html"
+      },
+      {
+        "title": "《深圳风物志》第二辑 · 曾氏客家村落",
+        "publisher": "程建（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/village/2022-12-28/3596.html",
+        "records": [
+          {
+            "date": "1704",
+            "kind": "村史",
+            "text": "曾氏兄弟迁入龙背"
+          }
+        ]
+      },
+      {
+        "title": "关于《坪山云巴（胶轮有轨电车）1号线一期项目车站命名方案》公示的通告",
+        "publisher": "深圳市东部城市轨道交通投资建设有限公司",
+        "url": "https://www.szpsq.gov.cn/attachment/0/798/798809/8901144.docx",
+        "records": [
+          {
+            "date": "2021-06-26",
+            "kind": "公示",
+            "text": "龙背站"
+          }
+        ]
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-比亚迪北",
@@ -7187,8 +8202,8 @@
   },
   {
     "stationId": "sz-河西",
-    "summary": "街区名叫河西，城市更新公告里还有“横坑河西”四个字。",
-    "etymology": "观湖街道的观城社区有一个河西街区。区里公布的更新项目把范围写得更具体，称为观城横坑河西片区。两种写法为寻找这座电车站的旧地名提供了线索。",
+    "summary": "河西村与河东村，同在今天的观城社区。",
+    "etymology": "观湖街道的观城社区里，河西和河东各有一个同名村。区里公布的城市更新项目，把河西一带写作“观城横坑河西片区”。《深圳风物志》记述观澜古墟两岸的村落，也提到了横坑。旧村具体以哪段河道为界，仍要对照村志和早年地图。",
     "folklore": "",
     "references": [
       {
@@ -7200,6 +8215,11 @@
         "title": "深圳市龙华区观湖街道观城横坑河西片区城市更新项目实施主体确认公示",
         "publisher": "深圳市龙华区城市更新和土地整备局",
         "url": "https://www.szlhq.gov.cn/lhcsgxj/gkmlpt/content/11/11206/post_11206866.html"
+      },
+      {
+        "title": "《深圳风物志》第二辑 · 观澜",
+        "publisher": "程建（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2022-12-30/3659.html"
       }
     ],
     "namingEvidence": "partial"
@@ -7220,22 +8240,27 @@
   },
   {
     "stationId": "sz-大布头",
-    "summary": "村东、村西各有一座碉楼，名录里还记下了一间有门牌的老屋。",
-    "etymology": "松元厦社区的大布头村，在龙华区文物清单里留下了几处民国建筑。除了村东和村西的碉楼，还有一处叫作“大布头村121号民居”的老屋。村名本身的来历仍待查考。",
+    "summary": "松元厦陈氏分居，大布头从聚居点长成村落。",
+    "etymology": "据《发现另一个深圳》引松元厦陈氏族谱，陈振能于1751年从五华迁到宝安。家族渐大，分居上围、向西、大布头等处。大布头后来单独成村。今天，松元厦社区的大布头村还留有村东、村西两座碉楼，文物清单里也有一处民国时期的121号民居。",
     "folklore": "",
     "references": [
       {
         "title": "龙华区不可移动文物名单",
         "publisher": "龙华政府在线",
         "url": "https://www.szlhq.gov.cn/lhq/fwztgb/jmsh/wthd/whgc43/index.html"
+      },
+      {
+        "title": "《发现另一个深圳》观湖街道条",
+        "publisher": "深圳出版社（深圳百科刊载）",
+        "url": "http://szbaike.com/travel/t-summary/2025-01-02/10352.html"
       }
     ],
-    "namingEvidence": "partial"
+    "namingEvidence": "place-history"
   },
   {
     "stationId": "sz-河东",
-    "summary": "电车站牌上的河东，在文物清单里能细到33号和229号。",
-    "etymology": "龙华区文物名录把两座民国时期的碉楼分别记在河东村33号和229号。它们的地址都在观湖街道观城社区。村名是怎样变成站名的，还有待查找命名记录。",
+    "summary": "河东村的两座碉楼，在文物名录里各有一个门牌号。",
+    "etymology": "龙华区文物名录把两座民国时期的碉楼分别记在河东村33号和229号。观城社区资料把河东村、河西村并列在同一份村名表中。附近还有《深圳风物志》里提到的观澜旧村横坑。两个村名如何分出东西、怎样成为电车站名，仍待村史和命名记录印证。",
     "folklore": "",
     "references": [
       {
@@ -7247,6 +8272,11 @@
         "title": "观城社区",
         "publisher": "深圳市龙华区观湖街道办事处",
         "url": "https://www.szlhq.gov.cn/jdbxxgkml/ghjdb/jgzn_124583/sqgzz/content/post_12619001.html"
+      },
+      {
+        "title": "《深圳风物志》第二辑 · 观澜",
+        "publisher": "程建（深圳百科刊载）",
+        "url": "http://szbaike.com/humanity/place-name/2022-12-30/3659.html"
       }
     ],
     "namingEvidence": "partial"

@@ -5,6 +5,7 @@
  * - `nav` is the open station. `openLine` is the line whose page is open, or lies beneath
  *   that station. `tour.lineId` is the line the station is being read along.
  * - Esc goes up one level, × closes everything, → and ← travel along the line.
+ *   A platform date opens its archive temporarily, then returns to the station and tour.
  * - Every state has its link: ?line= ?station= ?view=era&year= ?districts=1 ?roads=1 ?hk=1 ?city=
  * - `spot` lights all lines at an interchange. Only `tour` controls where the arrows go.
  * - `compact` (720px and under) is the phone layout, with the panel as a sheet from below.
@@ -19,8 +20,9 @@ import { Hint, LineLegend, Masthead, Toolbar, ZoomControls } from './components/
 import { SearchPalette } from './components/ui/SearchPalette'
 import { HMR_RELOAD_FLAG, loadCity } from './data/cities'
 import { hasEras, loadEras } from './data/eras'
-import { scopeOf } from './lib/era'
-import { stationLines } from './lib/line'
+import { buildEra } from './lib/era'
+import { serviceEnds, stationLines } from './lib/line'
+import { crossingStop, crossingStops } from './lib/crossing'
 import type { CityEras } from './types/era'
 import type { MapLayers } from './types/network'
 import { useMediaQuery, useTheme, useViewport } from './hooks/useEnvironment'
@@ -71,19 +73,22 @@ function Atlas({ model }: { model: NetworkModel }) {
   const mapRef = useRef<MetroMapHandle>(null)
   const counter = useRef(1)
   const [intro] = useState(readIntroFlag)
+  const crossing = model.city.context?.crossing
 
   const [nav, setNav] = useState<MapNav | null>(() => {
+    if (new URL(location.href).searchParams.get('view') === 'era') return null
     const id = new URL(location.href).searchParams.get('station')
-    return id && model.stationById.has(id) ? { id, via: 'url', n: 0 } : null
+    return id && (model.stationById.has(id) || crossingStop(crossing, id)) ? { id, via: 'url', n: 0 } : null
   })
+  const borderStop = crossingStop(crossing, nav?.id)
   // The line whose page is open, or lies beneath the station opened from it.
   const [openLine, setOpenLine] = useState<string | null>(() => {
     const id = new URL(location.href).searchParams.get('line')
-    const lines = nav ? model.stationById.get(nav.id)!.lines : [...model.lineById.keys()]
+    const lines = nav ? model.stationById.get(nav.id)?.lines ?? [] : [...model.lineById.keys()]
     return id && lines.includes(id) ? id : null
   })
   const [tour, setTour] = useState<{ lineId: string; seq?: string } | null>(() =>
-    nav ? { lineId: openLine ?? model.stationById.get(nav.id)!.lines[0]! } : null,
+    nav && !borderStop ? { lineId: openLine ?? model.stationById.get(nav.id)!.lines[0]! } : null,
   )
   const [direction, setDirection] = useState(0)
   // Kept apart: a pointer reaches a legend tile before the map has seen it leave.
@@ -100,7 +105,7 @@ function Atlas({ model }: { model: NetworkModel }) {
     return {
       districts: !!model.city.districtOverlay && q.get('districts') === '1',
       roads: !!model.city.context?.roads?.length && q.get('roads') === '1',
-      hk: !!model.city.context?.crossing && q.get('hk') === '1',
+      hk: !!borderStop || (!!crossing && q.get('hk') === '1'),
     }
   })
   const [touched, setTouched] = useState(!!nav || !!openLine)
@@ -109,7 +114,9 @@ function Atlas({ model }: { model: NetworkModel }) {
   const [view, setView] = useState<'map' | 'era'>(() => (new URLSearchParams(location.search).get('view') === 'era' ? 'era' : 'map'))
   const [eraYear, setEraYear] = useState<number>()
   const [eras, setEras] = useState<CityEras | null>(null)
-  const eraOn = view === 'era' && !!eras
+  const archive = useMemo(() => eras && buildEra(model, eras), [model, eras])
+  const eraOn = view === 'era' && !!archive
+  const returnTo = useRef<{ id: string; line: string | null } | null>(null)
 
   useEffect(() => {
     if (!hasEras(model.city.cityId)) return
@@ -123,17 +130,17 @@ function Atlas({ model }: { model: NetworkModel }) {
   }, [model])
 
   const eraNote = useMemo(() => {
-    if (!eras) return undefined
-    const scope = scopeOf(model, eras)
-    return { tag: `年代 · ${scope.label}`, rest: scope.network ? '' : `其余 ${scope.missing.length} 条线路尚未核实，未绘入` }
-  }, [model, eras])
+    if (!archive) return undefined
+    const name = openLine && model.lineById.get(openLine)?.name
+    return { tag: `年代 · ${name || archive.scopeLabel}`, rest: archive.network ? '' : `其余 ${archive.missing.length} 条线路尚未核实，未绘入` }
+  }, [model, archive, openLine])
 
   const station = nav ? model.stationById.get(nav.id) : undefined
   const lineId = station && tour && station.lines.includes(tour.lineId) ? tour.lineId : station?.lines[0]
   // Touring onto another line takes the page beneath along.
   const homeLine = openLine && (lineId ?? openLine)
   const pageLine = station || eraOn ? null : openLine
-  const panelOpen = !!station || !!pageLine
+  const panelOpen = !!station || !!borderStop || !!pageLine
 
   const go = useCallback((id: string, via: NavVia, extra?: Partial<MapNav>) => {
     setNav({ id, via, n: ++counter.current, ...extra })
@@ -144,6 +151,13 @@ function Atlas({ model }: { model: NetworkModel }) {
 
   const select = useCallback(
     (id: string, via: NavVia) => {
+      if (crossingStop(crossing, id)) {
+        setLayers((l) => l.hk ? l : { ...l, hk: true })
+        setDirection(0)
+        setOpenLine(null)
+        setTour(null)
+        return go(id, via)
+      }
       const s = model.stationById.get(id)
       if (!s) return
       // Stay on the line being read when it stops here too.
@@ -153,7 +167,7 @@ function Atlas({ model }: { model: NetworkModel }) {
       if (same !== homeLine) setOpenLine(null)
       go(id, via)
     },
-    [model, homeLine, tour?.lineId, go],
+    [model, homeLine, tour?.lineId, go, crossing],
   )
 
   /** A line's page. Back from one of its own stops, it reopens at that stop. */
@@ -222,11 +236,12 @@ function Atlas({ model }: { model: NetworkModel }) {
     requestAnimationFrame(() => mapRef.current?.showPorts())
   }
 
-  // An open line stays open underneath, to come back to.
+  // A transfer's platform can have a different opening year and line from the reader's tour.
   const showEra = useCallback(
-    (year?: number) => {
+    (year?: number, platformLine?: string) => {
+      returnTo.current = station && platformLine ? { id: station.id, line: homeLine } : null
       setNav(null)
-      setOpenLine(homeLine)
+      setOpenLine(platformLine ?? homeLine)
       setPlace(null)
       setPeek(null)
       setTileLine(null)
@@ -236,19 +251,28 @@ function Atlas({ model }: { model: NetworkModel }) {
       setView('era')
       setTouched(true)
     },
-    [homeLine],
+    [homeLine, station],
   )
-  const toggleEra = useCallback(() => (view === 'map' ? showEra() : setView('map')), [view, showEra])
+  const toggleEra = useCallback(() => {
+    if (view === 'map') return showEra()
+    const back = returnTo.current
+    if (back) {
+      returnTo.current = null
+      setOpenLine(back.line)
+      go(back.id, 'link')
+    }
+    setView('map')
+  }, [view, showEra, go])
 
   // Keep independent layers in the link, including when returning from 年代.
   useEffect(() => {
     const url = new URL(location.href)
     const keep = (key: string, value?: string | null | false) => (value ? url.searchParams.set(key, value) : url.searchParams.delete(key))
-    keep('line', !eraOn && homeLine)
-    keep('station', station?.id)
+    keep('line', homeLine)
+    keep('station', nav?.id)
     for (const [key, enabled] of Object.entries(layers)) keep(key, enabled && '1')
     history.replaceState(null, '', url)
-  }, [homeLine, station, eraOn, layers])
+  }, [homeLine, nav, eraOn, layers])
 
   useEffect(() => {
     /** Keyboard navigation takes over from the pointer, including a pending track preview. */
@@ -282,11 +306,17 @@ function Atlas({ model }: { model: NetworkModel }) {
           if (station) {
             e.preventDefault()
             step(dir)
+          } else if (borderStop) {
+            e.preventDefault()
+            const stops = crossingStops(crossing)
+            const next = stops[stops.indexOf(borderStop) + dir]
+            if (next) select(next.id, 'link')
           } else if (pageLine && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
             // Set off from the end the key points away from.
             const seq = model.sequencesByLine.get(pageLine)?.[0]
-            const end = seq?.stationIds.at(dir === 1 ? 0 : -1)
-            if (end) board(end, seq!.key, dir)
+            const { first, last } = serviceEnds(model, pageLine)
+            const end = dir === 1 ? first : last
+            if (end) board(end.id, seq?.key, dir)
           }
           break
         }
@@ -308,14 +338,15 @@ function Atlas({ model }: { model: NetworkModel }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [searchOpen, aboutOpen, model, station, pageLine, homeLine, panelOpen, close, showLine, board, step, eraOn])
+  }, [searchOpen, aboutOpen, model, station, pageLine, homeLine, panelOpen, close, showLine, board, step, eraOn, borderStop, crossing, select])
 
   const spot: Spot | null = useMemo(() => {
     if (hoverLine) return { lineId: hoverLine, lines: [hoverLine], mode: 'hover' }
+    if (borderStop && crossing) return { lineId: crossing.id, lines: [], mode: 'read' }
     if (station && lineId) return { lineId, lines: stationLines(model, station, lineId), mode: 'read' }
     if (pageLine) return { lineId: pageLine, lines: [pageLine], mode: 'line' }
     return null
-  }, [hoverLine, pageLine, station, lineId, model])
+  }, [hoverLine, pageLine, station, lineId, model, borderStop, crossing])
 
   const occlusion = useMemo(() => {
     if (!panelOpen) return { right: 0, bottom: 0 }
@@ -364,6 +395,7 @@ function Atlas({ model }: { model: NetworkModel }) {
         layers={layers}
         onToggleLayer={(key) => {
           setTouched(true)
+          if (key === 'hk' && borderStop) close()
           setLayers((l) => ({ ...l, [key]: !l[key] }))
         }}
         onLocate={showPorts}
@@ -385,7 +417,9 @@ function Atlas({ model }: { model: NetworkModel }) {
           <EraView
             key="era"
             model={model}
-            eras={eras!}
+            archive={archive!}
+            lineId={homeLine}
+            onLine={setOpenLine}
             compact={compact}
             reducedMotion={reducedMotion}
             viewportHeight={viewport.h}
@@ -401,14 +435,18 @@ function Atlas({ model }: { model: NetworkModel }) {
             key="lore"
             model={model}
             station={station}
-            lineId={(pageLine ?? lineId)!}
+            borderStop={borderStop}
+            lineId={(pageLine ?? lineId ?? crossing?.id)!}
             seqKey={tour?.seq}
-            eras={eras}
+            archive={archive}
             place={place}
             direction={direction}
             compact={compact}
             viewportHeight={viewport.h}
-            onLineChange={(id) => setTour({ lineId: id })}
+            onLineChange={(id) => {
+              setTour({ lineId: id })
+              if (station) go(station.id, 'platform')
+            }}
             onLine={showLine}
             onBoard={board}
             onPeek={setPeek}

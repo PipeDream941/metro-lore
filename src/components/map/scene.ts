@@ -361,13 +361,13 @@ export interface OverviewLabel {
 /** Reserve room for visible map captions in the same coordinate space as station labels. */
 function captionZones(city: CityNetwork, layers: MapLayers | undefined, k: number): Box[] {
   const zones: Box[] = []
-  const reserve = ({ x, y }: Coord, chars: number, angled = false) => {
+  const reserve = ({ x, y }: Coord, chars: number) => {
     const w = (chars * 8 + 4) / k
-    const h = angled ? w : 11 / k
+    const h = 11 / k
     zones.push({ x0: x - w, x1: x + w, y0: y - h, y1: y + h })
   }
   if (layers?.districts) for (const region of city.districtOverlay?.regions ?? []) reserve(region.label, region.name.length)
-  if (layers?.roads) for (const road of city.context?.roads ?? []) reserve(road.label, road.name.length, !!road.label.angle)
+  // Road captions are placed last so turning roads on never moves a hub name.
   if (layers?.hk) for (const port of city.context?.crossing?.ports ?? []) reserve({ ...port, y: port.y - 14 / k }, port.name.length)
   return zones
 }

@@ -53,7 +53,7 @@ export function SearchPalette({ open, model, onClose, onPick }: { open: boolean;
   )
   // Spread the opening suggestions across the city instead of listing the start of the first line.
   const featured = useMemo(() => {
-    const entries = items.filter((it) => it.hasLore)
+    const entries = items.filter((it) => it.hasLore && !it.railway)
     const count = Math.min(entries.length, examples.length ? 6 : 12)
     return Array.from({ length: count }, (_, i) => entries[Math.floor((i * entries.length) / count)]!)
   }, [items, examples])
@@ -144,6 +144,7 @@ export function SearchPalette({ open, model, onClose, onPick }: { open: boolean;
                         <span className="pi-en">{r.nameEn}</span>
                       )}
                       <span className="pi-lines">
+                        {r.railway && <span className="pi-crossing">{r.railway}</span>}
                         {r.lines.map((id) => {
                           const l = model.lineById.get(id)
                           return l ? <LineMark key={id} line={l} size="sm" /> : null

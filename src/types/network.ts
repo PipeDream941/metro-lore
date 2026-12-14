@@ -75,24 +75,46 @@ export interface DistrictOverlay {
   regions: { id: string; name: string; boundary: string; label: Coord }[]
 }
 
-/** Supplementary geography has no route IDs, stops, fares or tour steps of its own. */
+/** A station beyond the city's network, with its own identifier even for a shared name. */
+export interface CrossingStop extends Coord {
+  id: string
+  name: string
+  localName: string
+  nameEn: string
+  summary: string
+  history: string
+  note: string
+  references: LoreReference[]
+}
+
+/** These stations are readable but never participate in passenger routing or city totals. */
+export interface RailCrossing {
+  id: string
+  name: string
+  ports: (CrossingStop & { checkpoint: string; stationIds: string[] })[]
+  via: CrossingStop
+  towards: string
+  references: MapReference[]
+  roadAccess?: { stationId: string; text: string; references: MapReference[] }
+}
+
+/** One schematic corridor. The kind sets its visual priority, not its legal road class. */
+export interface Road {
+  name: string
+  kind: 'motorway' | 'express' | 'arterial'
+  code?: string
+  extent: string
+  path: string
+  label: Coord & { angle?: number }
+  reference: MapReference
+}
+
+/** Optional geographic context for a city. */
 export interface MapContext {
   /** Old place names and themes found in the station texts. */
   searchExamples?: string[]
-  roads?: {
-    name: string
-    extent: string
-    path: string
-    label: Coord & { angle?: number }
-    reference: MapReference
-  }[]
-  crossing?: {
-    name: string
-    ports: (Coord & { name: string; checkpoint: string; stationIds: string[] })[]
-    via: Coord & { name: string }
-    towards: string
-    references: MapReference[]
-  }
+  roads?: Road[]
+  crossing?: RailCrossing
 }
 
 export type MapLayers = Record<'districts' | 'roads' | 'hk', boolean>
@@ -116,6 +138,8 @@ export interface LoreReference {
   title: string
   url?: string
   publisher?: string
+  /** Local events supported by this page. Grouping them here keeps the link intact on reordering. */
+  records?: { date: string; kind: string; text: string }[]
 }
 
 export interface LoreEntry {

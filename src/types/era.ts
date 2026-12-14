@@ -16,7 +16,7 @@ export interface EraSource {
   url?: string
 }
 
-/** A stretch of track that opened on one day, between two stations of the line. */
+/** A stretch of track, or one previously skipped stop (from === to). */
 export interface EraSection {
   id: string
   from: string
@@ -25,6 +25,10 @@ export interface EraSection {
   opened: string
   /** Stations this stretch added, as stated by its sources. */
   newStations: number
+  /** Shown with the date if first passenger service preceded the formal opening. */
+  serviceLabel?: string
+  /** The track is in service but these platforms do not yet take passengers. */
+  deferredStationIds?: string[]
   sources: string[]
   note?: string
 }
@@ -34,6 +38,8 @@ export interface EraMilestone {
   /** YYYY, YYYY-MM or YYYY-MM-DD; null when no source settles it (shown as 待考). */
   date: string | null
   text: string
+  /** Only a name used in passenger service before this change, never a draft or working name. */
+  formerName?: { stationId: string; name: string }
   sources?: string[]
   note?: string
 }
@@ -46,6 +52,8 @@ export interface EraPhase {
 
 export interface EraLine {
   lineId: string
+  /** Present-day passenger operator, including section-specific arrangements. */
+  operator: { name: string; note?: string; sources: string[] }
   sections: EraSection[]
   phases: EraPhase[]
 }

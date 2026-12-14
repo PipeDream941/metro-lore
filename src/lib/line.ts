@@ -48,6 +48,13 @@ export function serves(model: NetworkModel, station: Station, lineId: string): b
   return !!line && station.lines.includes(lineId) && station.status !== 'not-open' && !line.unopenedStationIds?.includes(station.id)
 }
 
+/** Only stops already taking passengers can be advertised as today's termini. */
+export function serviceEnds(model: NetworkModel, lineId: string) {
+  const trunk = model.sequencesByLine.get(lineId)?.[0]
+  const stops = trunk?.stationIds.map((id) => model.stationById.get(id)!).filter((s) => serves(model, s, lineId)) ?? []
+  return { first: stops[0], last: stops.at(-1) }
+}
+
 /** Lines at this stop, including explicit out-of-gate pairs but not nearby stops or through trains. */
 export function stationLines(model: NetworkModel, station: Station, current: string): string[] {
   if (!serves(model, station, current)) return [current]
@@ -94,13 +101,11 @@ export function lineFacts(model: NetworkModel, lineId: string): LineFacts {
       }),
     }
   })
-  const trunk = runs.find((r) => r.key === lineId)?.stops ?? []
   const stops = [...new Map(runs.flatMap((r) => r.stops).map((s) => [s.station.id, s])).values()]
   const through = model.through.flatMap((t) => (t.lineA === lineId ? [t.lineB] : t.lineB === lineId ? [t.lineA] : []))
   return {
     runs,
-    first: trunk[0]?.station,
-    last: trunk[trunk.length - 1]?.station,
+    ...serviceEnds(model, lineId),
     stations: stops.length,
     transfers: stops.filter((s) => s.links.some((l) => l.kind === 'transfer' || l.kind === 'out-of-gate')).length,
     lore: stops.filter((s) => model.lore.has(s.station.id)).length,

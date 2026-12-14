@@ -7,7 +7,8 @@ const contents = () => page.evaluate(() => {
   })
   return {
     districts: count('.district-layer[data-visible="true"] .district-label'),
-    roads: count('.road-label'),
+    roads: count('[data-kind="motorway"] .road-edge'),
+    streets: count('[data-kind="arterial"] .road-edge'),
     hk: count('.crossing-stop'),
     credit: !!document.querySelector('.map-credit[href="https://www.openstreetmap.org/copyright"]'),
     menu: !!count('.layer-menu'),
@@ -17,7 +18,7 @@ const contents = () => page.evaluate(() => {
 })
 const layersButton = () => el('.tool-layers')
 const switchLayer = async (name) => press(await el('.layer-option[aria-label="' + name + '"]'))
-const all = { districts: 10, roads: 4, hk: 3, credit: true }
+const all = { districts: 10, roads: 18, hk: 3, credit: true }
 await open('/', { still: true })
 await expect('a clean network at first', { districts: 0, roads: 0, hk: 0, credit: false }, await contents())
 await press(await layersButton())
@@ -40,8 +41,27 @@ await expect('the toolbar and key fit beside the article', { clear: true }, awai
   return { clear: rect('.masthead').right < rect('.toolbar').left && rect('.layer-menu').right < rect('.drawer').left }
 }))
 await open('/?districts=1&roads=1&hk=1', { still: true, phone: true })
-await expect('restore at phone size', { ...all, areas: true }, await contents())
+await expect('restore at phone size', { ...all, streets: 0, areas: true }, await contents())
 await load('/?station=sz-福田口岸-10')
 await press(await el('.port-link'))
 await expect('show the crossing from a station', { page: null, url: '?hk=1' })
 await expect('both port labels fit a phone', { districts: 0, roads: 0, hk: 3, gates: true }, await contents())
+
+// Opening a link with several overlays must still zoom the camera to reading distance.
+for (const phone of [false, true]) {
+  await open('/?station=sz-西乡&districts=1&roads=1', { phone, still: true })
+  await expect('reading with local streets', { roads: 18, streets: 47, districts: 10 }, await contents())
+  await expect('road shields, street names and station stay aligned', { near: true, signs: true, xixiang: true }, await page.evaluate(() => {
+    const signs = new Set([...document.querySelectorAll('.road-shield text')].map((t) => t.textContent))
+    const visible = [...document.querySelectorAll('[data-road="西乡大道"] .road-label')].some((t) => {
+      const r = t.getBoundingClientRect()
+      return r.left >= 0 && r.right <= innerWidth && r.top > 0 && r.bottom < innerHeight
+    })
+    return { near: Math.abs(window.__view().k - 1.32) < 0.02, signs: ['G4', 'G15', 'S33'].every((s) => signs.has(s)), xixiang: visible }
+  }))
+  await press(await layersButton())
+  await switchLayer('主要道路')
+  await expect('toggling the layer preserves the reader’s view', { near: true, hidden: true }, await page.evaluate(() => ({
+    near: Math.abs(window.__view().k - 1.32) < 0.02, hidden: !document.querySelector('.road-layer'),
+  })))
+}

@@ -7,6 +7,8 @@
  * more to ask of its track, and its stops take all the room they can get.
  */
 import type { Pt } from '../../lib/path'
+import { crossingStops } from '../../lib/crossing'
+import type { RailCrossing } from '../../types/network'
 import { LOD_LABELS, type OverviewLabel, type Scene, type SceneStation } from './scene'
 
 export type Pointer = 'mouse' | 'touch'
@@ -26,6 +28,7 @@ export interface PickView {
   openLine?: string | null
   /** At the smallest district view only highlighted terminal plates are visible. */
   visiblePlates?: string[]
+  crossing?: RailCrossing
 }
 
 interface Reach {
@@ -59,7 +62,7 @@ function nearestOn(a: Pt, b: Pt, p: Pt): Pt {
 }
 
 /** `p` is in map units. */
-export function pickAt(scene: Scene, p: Pt, { k, pointer, names, openLine, visiblePlates }: PickView): Hit | null {
+export function pickAt(scene: Scene, p: Pt, { k, pointer, names, openLine, visiblePlates, crossing }: PickView): Hit | null {
   const reach = REACH[pointer]
   const overview = k < LOD_LABELS
   const named = new Set(overview ? names.map((n) => n.id) : [])
@@ -87,6 +90,25 @@ export function pickAt(scene: Scene, p: Pt, { k, pointer, names, openLine, visib
   const station = (s: { id: string }): Hit => ({ kind: 'station', id: s.id })
 
   const stop = nearest(claim)
+  // The two terminal labels sit above their markers, the junction label to its right.
+  if (!stop && crossing) {
+    const radius = pointer === 'touch' ? 22 : 13
+    let nearestId: string | undefined
+    let distance = Infinity
+    for (const s of crossingStops(crossing)) {
+      const x = (p.x - s.x) * k
+      const y = (p.y - s.y) * k
+      const d = Math.hypot(x, y)
+      const onLabel = k >= 0.27 && (s === crossing.via
+        ? x >= 10 && x <= 46 && Math.abs(y) <= 12
+        : Math.abs(x) <= 24 && y >= -23 && y <= -4)
+      if (d < distance && (d <= radius || onLabel)) {
+        nearestId = s.id
+        distance = d
+      }
+    }
+    if (nearestId) return station({ id: nearestId })
+  }
   // The open line's stops come first, even under the plate of a line that has receded.
   if (stop && onOpenLine(stop)) return station(stop)
 

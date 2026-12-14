@@ -1,3 +1,4 @@
+/** Icons of the 年代 view. */
 import type { SVGProps } from 'react'
 
 const base = (props: SVGProps<SVGSVGElement>) => ({

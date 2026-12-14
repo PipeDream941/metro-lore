@@ -101,7 +101,10 @@ const broken = async ({ pointing, nameless }, moved) => {
   const fit = await page.evaluate(() => {
     const open = document.querySelector('.drawer-article')
     const ring = document.querySelector('.st.is-selected .st-ring')?.getBoundingClientRect()
-    const under = ring && document.elementFromPoint(ring.x + ring.width / 2, ring.y + ring.height / 2)
+    // A temporary layer menu can cover the ring. Still check the map underneath it,
+    // including whether the station has slipped behind the sheet or off the screen.
+    const under = ring && document.elementsFromPoint(ring.x + ring.width / 2, ring.y + ring.height / 2)
+      .find((el) => !el.closest('.layer-menu'))
     return { wide: document.documentElement.scrollWidth > innerWidth || (!!open && open.scrollWidth > open.clientWidth), hidden: !!ring && !under?.closest('.map'), covered: !!document.querySelector('.about, .palette, [role="dialog"]') }
   })
   const lit = s.spot?.split('/')
@@ -135,9 +138,12 @@ for (let i = 1; i <= STEPS && !wrong.length; i++) {
   const took = await step()
   trail.push(took.did)
   const { url } = await state()
-  if (url !== was) moved = false
+  // A layer switch edits the link but deliberately preserves a manually panned view.
+  const location = new URLSearchParams(url)
+  const place = [location.get('view'), location.get('line'), location.get('station')].join('/')
+  if (place !== was) moved = false
   if (took.camera) moved = true
-  was = url
+  was = place
   wrong = await broken(took, moved)
   checks++
   if (!wrong.length && i % 15 === 0) {

@@ -1,3 +1,7 @@
+/**
+ * The network as the app uses it: stations and lines by id, each route as an ordered run of
+ * stops on its drawn track, and the steps between stops, through services included.
+ */
 import type { CityNetwork, Line, LoreEntry, Station } from '../types/network'
 import { Polyline, emptyBox, flattenPath, growBox, type Box, type Pt } from './path'
 

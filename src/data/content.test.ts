@@ -38,6 +38,22 @@ describe.each(Object.entries(networks).map(([path, m]) => [path.split('/').at(-2
     }))
   })
 
+  it('links dated local records to their own source and retains the supplied precision', () => {
+    for (const e of lore) {
+      const seen = new Set<string>()
+      for (const ref of e.references ?? []) for (const row of ref.records ?? []) {
+        expect(ref.url && isPublicLink(ref.url), e.stationId).toBe(true)
+        expect(row.kind.trim() && row.text.trim(), e.stationId).toBeTruthy()
+        expect(row.date, e.stationId).toMatch(/^\d{4}(-\d{2}(-\d{2})?)?$/)
+        const date = new Date(row.date)
+        expect(date.toISOString().slice(0, row.date.length), e.stationId).toBe(row.date)
+        const key = row.date + row.text
+        expect(seen.has(key), e.stationId).toBe(false)
+        seen.add(key)
+      }
+    }
+  })
+
   // Folklore may stay empty: better none than one without a source.
   it('says where the name comes from, and how sure that is', () => {
     none(each((e) => (['summary', 'etymology'] as const).some((k) => !e[k]?.trim()) && `${e.stationId}: no summary or no etymology`))

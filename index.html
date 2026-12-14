@@ -7,6 +7,11 @@
     <meta name="description" content="Metro Lore · 城市地下风物志：可交互的深圳地铁线网图，点开车站读站名由来与民俗掌故。" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Metro Lore · 深圳地铁风物志</title>
+    <style>
+      /* Match the paper while the app stylesheet loads. */
+      html { background: var(--paper, #f3efe6) }
+      html[data-theme="dark"] { background: var(--paper, #121211) }
+    </style>
     <script>
       // Pick the theme before first paint: saved choice, else the system's.
       ;(function () {
