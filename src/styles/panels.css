@@ -148,6 +148,10 @@ kbd {
 .tool:active {
   transform: scale(0.96);
 }
+.tool-era:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
 .tool-search {
   padding: 0 10px 0 12px;
 }
@@ -528,9 +532,16 @@ kbd {
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--hairline-strong) transparent;
+  /* Pages of any length are as wide, so the one that leaves keeps its line breaks. */
+  scrollbar-gutter: stable;
 }
 .drawer-article {
   padding: 26px 30px 30px;
+}
+/* On its way out, with the next page in its place. LoreDrawer makes up for the scroll. */
+.drawer-article[inert] {
+  position: absolute;
+  inset: 0 0 auto;
 }
 .is-sheet .drawer-article {
   padding: 4px 22px 26px;

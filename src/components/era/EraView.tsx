@@ -2,7 +2,7 @@
  * The 年代 view, laid over the map: the network at the end of a chosen year. Owns the year,
  * its playback and its own keys, and keeps ?view=era&year= in the URL.
  */
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useIsPresent } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { buildEra, eraAt, yearOf, type EraModel } from '../../lib/era'
 import type { NetworkModel } from '../../lib/model'
@@ -33,6 +33,7 @@ function initialYear(start: number, end: number, fallback: number, asked?: numbe
 }
 
 export function EraView({ model, archive, lineId, onLine, compact, reducedMotion, viewportHeight, startYear, paused, onExit }: Props) {
+  const present = useIsPresent()
   const eras = archive.data
   const lines = useMemo(() => archive.lines.map((l) => l.line), [archive])
   const focus = lineId && lines.some((l) => l.id === lineId) ? lineId : null
@@ -87,7 +88,7 @@ export function EraView({ model, archive, lineId, onLine, compact, reducedMotion
 
   // Playback lingers on years that open track, long enough for the stroke to finish.
   useEffect(() => {
-    if (!playing) return
+    if (!present || !playing) return
     const fresh = era.eventYears.get(year) ?? []
     const dwell = fresh.length && !reducedMotion ? Math.max(...fresh.map((s) => s.dur)) + 1300 : 620
     const t = window.setTimeout(() => {
@@ -95,7 +96,7 @@ export function EraView({ model, archive, lineId, onLine, compact, reducedMotion
       else go(yearRef.current + 1, true)
     }, dwell)
     return () => window.clearTimeout(t)
-  }, [playing, year, replay, era, reducedMotion, go])
+  }, [present, playing, year, replay, era, reducedMotion, go])
 
   const showSource = useCallback((id: string) => {
     setCardOpen(true)
@@ -111,25 +112,25 @@ export function EraView({ model, archive, lineId, onLine, compact, reducedMotion
     return () => window.clearTimeout(t)
   }, [highlight, reducedMotion])
 
-  // Shareable: ?view=era&year=2009
+  // Clear the archive link when exit starts. Effect cleanup can also run on mount in Strict Mode,
+  // which used to remove and reinsert these keys after the line in a shared link.
   useEffect(() => {
     const url = new URL(location.href)
-    url.searchParams.set('view', 'era')
-    url.searchParams.set('year', String(year))
-    history.replaceState(null, '', url)
-  }, [year])
-  useEffect(
-    () => () => {
-      const url = new URL(location.href)
+    if (present) {
+      url.searchParams.delete('station')
+      if (lineId) url.searchParams.set('line', lineId)
+      else url.searchParams.delete('line')
+      url.searchParams.set('view', 'era')
+      url.searchParams.set('year', String(year))
+    } else {
       url.searchParams.delete('view')
       url.searchParams.delete('year')
-      history.replaceState(null, '', url)
-    },
-    [],
-  )
+    }
+    if (url.href !== location.href) history.replaceState(null, '', url)
+  }, [present, lineId, year])
 
   useEffect(() => {
-    if (paused) return
+    if (paused || !present) return
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
       if (target?.closest?.('input, textarea, select, [contenteditable="true"]') || e.metaKey || e.ctrlKey || e.altKey) return
@@ -185,7 +186,7 @@ export function EraView({ model, archive, lineId, onLine, compact, reducedMotion
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [paused, era, go, togglePlay, compact, cardOpen, onExit])
+  }, [present, paused, era, go, togglePlay, compact, cardOpen, onExit])
 
   // What the panels cover, so new track is framed in the open part of the screen.
   const dock = compact ? 132 : 142

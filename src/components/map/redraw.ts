@@ -15,6 +15,11 @@
  * Adding names to a drawing that is carried has the browser make all of it again, at the zoom of
  * that moment. A flight therefore has every name it will pass from the start.
  *
+ * While a new drawing is made the old one stays up, so for a moment both are held. The browser has
+ * the same memory for a large window as for a small one, and in a large sharp one the lines and
+ * both languages made again together do not fit: it drops whole areas of the map for a few frames.
+ * So the drawings take turns, and English leaves a flight that ends without it at the start.
+ *
  * Out in the overview the whole map is small enough to hold. Its one drawing is kept at any zoom,
  * finer than the screen: thin rings come out crisper that way than when drawn to size.
  */
@@ -26,10 +31,11 @@ export type Tongue = 'cn' | 'en'
 
 /** A drawing is shown up to this much larger than it was made. */
 const LARGER = 2
-/** And this much smaller. Lines and stops fill every tile, so they are made again early. */
-const SMALLER = 1.8
-/** Names are mostly gaps and take less to hold. Drawn from closer than CLOSE they are made again
- *  once, early on the way out: both languages that large don't fit beside the rest. */
+/** Lines and stops fill every tile. Leave some headroom under three screens of pixels. */
+const SMALLER = 1.65
+/** The English layer keeps travelling during its fade. Limit it to two screens when the fade starts. */
+const ENGLISH_FADE_LIMIT = LOD_ENGLISH * Math.SQRT2
+/** Sparse names take less to hold except when drawn from very close up. */
 const SMALLER_NAMES = 3
 const SMALLER_CLOSE = 2
 const CLOSE = 3
@@ -38,8 +44,35 @@ const REACH = 500
 /** Names have to be there before they come this close to the screen, px. */
 const EDGE = 64
 
-/** Which names the network shows at a zoom: none, 2 for Chinese, 3 for English as well. */
-export const detailAt = (k: number) => (k < LOD_LABELS ? 0 : k < LOD_ENGLISH ? 2 : 3)
+/** Long enough for a new drawing to be up and the memory of the old one given back, ms. */
+export const TURN = 48
+/** A drawing this much finer than the screen takes more memory to keep than to replace out of turn. */
+const OVERDUE = 2.5
+
+/**
+ * Which names the network shows at a zoom: none, 2 for Chinese, 3 for English as well. On a flight
+ * that will `end` without English, it goes at once: it has faded before the rest is drawn again.
+ */
+export const detailAt = (k: number, end = k) => (k < LOD_LABELS ? 0 : Math.min(k, end) < LOD_ENGLISH ? 2 : 3)
+
+/** Whether the names of a language show at zoom `k`, on a flight that will `end` at another. */
+export const shows = (tongue: Tongue, k: number, end = k) => detailAt(k, end) >= (tongue === 'cn' ? 2 : 3)
+
+/**
+ * Has drawings that are due give way to coarser ones one at a time. Asked for each with the zoom
+ * it was made at, the zoom and time of now; a drawing that is refused is asked for again later.
+ */
+export function inTurn() {
+  let last = -Infinity
+  return (drawn: number, k: number, now: number) => {
+    // Zooming in, the drawing given up is the small one, and the blur should not last.
+    if (drawn <= k) return true
+    // Even an overdue layer must leave the current update to the one already drawing.
+    if (now === last || (now < last + TURN && drawn <= k * OVERDUE)) return false
+    last = now
+    return true
+  }
+}
 
 /** The zoom from which a language shows. */
 export const SHOWN_FROM: Record<Tongue, number> = { cn: LOD_LABELS, en: LOD_ENGLISH }
@@ -64,7 +97,15 @@ export function isFine(drawn: number, k: number, resting = false) {
 /** The same for the names of one language, of which `drawn` is 0 before the first drawing. Never again just to fade out. */
 export function namesAreFine(tongue: Tongue, drawn: number, k: number, resting = false) {
   const from = SHOWN_FROM[tongue]
-  return k < from || (resting ? k === drawn : lasts(drawn, k, from, drawn > CLOSE ? SMALLER_CLOSE : SMALLER_NAMES))
+  if (k < from) return true
+  if (resting) return k === drawn
+  if (tongue === 'en' && drawn > ENGLISH_FADE_LIMIT) {
+    // Take one step halfway down the zoom range, or wait until the new drawing will fit.
+    // That leaves room for the new track tiles without drawing either language during its fade.
+    const next = Math.min(ENGLISH_FADE_LIMIT, Math.sqrt(drawn * from))
+    return k > next && k <= drawn * LARGER
+  }
+  return lasts(drawn, k, from, drawn > CLOSE ? SMALLER_CLOSE : SMALLER_NAMES)
 }
 
 /** The part of the map on screen, and `pad` px beyond it. */

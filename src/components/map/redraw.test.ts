@@ -1,7 +1,7 @@
 /** Check how often the map is drawn again as the camera moves, and that names are there in time. */
 import { expect, it } from 'vitest'
 import { Camera, type View } from '../../lib/camera'
-import { detailAt, hasNames, isFine, namesAlong, namesAreFine, namesAround, SHOWN_FROM, type Tongue } from './redraw'
+import { detailAt, hasNames, inTurn, isFine, namesAlong, namesAreFine, namesAround, shows, SHOWN_FROM, TURN, type Tongue } from './redraw'
 
 const camera = new Camera()
 camera.width = 1664
@@ -31,10 +31,10 @@ function travelNames(tongue: Tongue, views: View[]) {
   return drawings
 }
 
-it('never carries a drawing of many screens back to the overview', () => {
-  for (const from of [4, 2.64]) {
-    const { drawings, screens } = travel(zoom(from, 0.72))
-    expect(screens).toBeLessThan(4)
+it('keeps the track drawing under three screens of pixels on the way back', () => {
+  for (const from of [4, 3, 2.9, 2.8, 2.64, 2.55]) {
+    const { drawings, screens } = travel(zoom(from, 0.72, 100))
+    expect(screens).toBeLessThan(3)
     expect(drawings.length).toBeLessThanOrEqual(3)
   }
 })
@@ -49,13 +49,20 @@ it('draws lines and stops to size when they enter or leave the overview, not whe
   expect(travel(zoom(1.7, 1.8)).drawings).toEqual([])
 })
 
-it('draws names as seldom as can be on the way out, and never to fade out', () => {
+it('keeps the Chinese names on the way out except from the closest zooms', () => {
   expect(travelNames('cn', zoom(2.64, 0.72))).toEqual([])
-  expect(travelNames('en', zoom(2.64, 0.72))).toEqual([])
-  for (const tongue of ['cn', 'en'] as const) {
-    const drawings = travelNames(tongue, zoom(4, 0.72))
+  const drawings = travelNames('cn', zoom(4, 0.72))
+  expect(drawings).toHaveLength(1)
+  expect(drawings[0]).toBeGreaterThan(SHOWN_FROM.cn * 1.4)
+})
+
+it('allows at most two screens of English names when their fade starts, without drawing during it', () => {
+  expect(travelNames('en', zoom(2.4, 0.72))).toEqual([])
+  for (const from of [2.55, 2.64, 2.8, 3, 4]) {
+    const drawings = travelNames('en', zoom(from, 0.72))
     expect(drawings).toHaveLength(1)
-    expect(drawings[0]).toBeGreaterThan(SHOWN_FROM[tongue] * 1.4)
+    expect(drawings[0]).toBeGreaterThan(SHOWN_FROM.en)
+    expect((drawings[0]! / SHOWN_FROM.en) ** 2).toBeLessThanOrEqual(2)
   }
 })
 
@@ -115,4 +122,37 @@ it('leaves out names far from a map at rest', () => {
   const v = camera.viewAt({ x: 900, y: 1400 }, 4)
   const names = namesAround(v, camera.width, camera.height, false)
   expect((names.x1 - names.x0) * v.k).toBeCloseTo(camera.width + 1000)
+})
+
+it('drawings give way to coarser ones one at a time, and at once where waiting costs more', () => {
+  const takes = inTurn()
+  expect(takes(4, 2.4, 0)).toBe(true)
+  expect(takes(4, 2.4, 0)).toBe(false)
+  expect(takes(4, 2, TURN - 1)).toBe(false)
+  expect(takes(4, 2, TURN)).toBe(true)
+  // Zooming in, and after a leap out.
+  expect(takes(1.5, 3, TURN + 1)).toBe(true)
+  expect(takes(4, 1.2, TURN + 1)).toBe(true)
+})
+
+it('defers an overdue name layer when the same camera update already drew the lines', () => {
+  const takes = inTurn()
+  // A slow wheel zoom from 4x. The second frame starts too soon to update the names.
+  expect(takes(4, 2.436, 100)).toBe(true)
+  expect(takes(4, 1.811, 134)).toBe(false)
+  expect(takes(2.436, 1.472, 198)).toBe(true)
+  expect(takes(4, 1.472, 198)).toBe(false)
+  // The names can still catch up on the very next frame.
+  expect(takes(4, 1.4, 214)).toBe(true)
+})
+
+it('English leaves with a flight that ends without it, and stays with any other', () => {
+  expect(shows('en', 4, 0.86)).toBe(false)
+  expect(shows('en', 2.64, 1.32)).toBe(false)
+  expect(shows('en', 4, 2.4)).toBe(true)
+  expect(shows('en', 4)).toBe(true)
+  // Chinese stays up to the zoom it belongs to, and nothing shows ahead of its zoom on the way in.
+  expect(shows('cn', 4, 0.5)).toBe(true)
+  expect(shows('cn', 0.8, 1.32)).toBe(false)
+  expect(shows('en', 1.5, 4)).toBe(false)
 })

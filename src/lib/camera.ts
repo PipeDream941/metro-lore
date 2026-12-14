@@ -71,9 +71,9 @@ export class Camera {
   private raf = 0
   private last = 0
   private mode: 'idle' | 'flight' | 'zoom' | 'inertia' | 'chase' = 'idle'
-  /** Told of a flight before its first frame, with the view still where it was. */
-  onFlight?: () => void
-  private flight?: { t0: number; begun: boolean; dur: number; to: View; at: (t: number) => [number, number, number]; ease: Ease; done?: () => void }
+  /** Return true if the current view needs one paint before the flight starts moving. */
+  onFlight?: () => boolean
+  private flight?: { t0: number; hold: boolean; dur: number; to: View; at: (t: number) => [number, number, number]; ease: Ease; done?: () => void }
   private zoomTarget?: { k: number; px: number; py: number; mx: number; my: number }
   private velocity: Pt = { x: 0, y: 0 }
   private chaseTarget?: { x: number; y: number; k: number }
@@ -163,6 +163,14 @@ export class Camera {
     return this.mode !== 'idle'
   }
 
+  /** A late animation frame is not a pause. While moving, the next frame will call the drawing again. */
+  redrawAfter(ms: number, draw: Listener) {
+    if (this.busy) return 0
+    return window.setTimeout(() => {
+      if (!this.busy) draw(this.view)
+    }, ms)
+  }
+
   /** Where a flight under way will land, unless something cuts it short. */
   get destination(): View | undefined {
     return this.flight?.to
@@ -192,6 +200,9 @@ export class Camera {
   zoomAround(px: number, py: number, factor: number, smooth = true) {
     const base = this.mode === 'zoom' && this.zoomTarget ? this.zoomTarget.k : this.view.k
     const k = clamp(base * factor, this.kMin, this.kMax)
+    // Wheel momentum at a limit must not put settled layers back in motion.
+    // An input during a flight or fling still needs to take over.
+    if (!this.busy && k === this.view.k) return
     const m = this.toMap(px, py)
     if (!smooth) {
       this.stop()
@@ -229,9 +240,9 @@ export class Camera {
         ? (p) => [c0.x + (c1.x - c0.x) * p, c0.y + (c1.y - c0.y) * p, w0 * (w1 / w0) ** p]
         : zoom.at
     this.stop()
-    this.flight = { t0: performance.now(), begun: false, dur, to: t, at, ease: opts.ease ?? easeInOutCubic, done: opts.done }
+    this.flight = { t0: performance.now(), hold: false, dur, to: t, at, ease: opts.ease ?? easeInOutCubic, done: opts.done }
     this.mode = 'flight'
-    this.onFlight?.()
+    this.flight.hold = this.onFlight?.() ?? false
     this.kick()
   }
 
@@ -258,10 +269,10 @@ export class Camera {
     switch (this.mode) {
       case 'flight': {
         const f = this.flight!
-        // The first frame stays put. What onFlight got ready is then drawn at the zoom everything
-        // else already is, and a frame timestamped before the click can't move the map backwards.
-        if (!f.begun || now < f.t0) {
-          f.begun = true
+        // Paint newly prepared content at the current zoom. A callback timestamped before
+        // the click can serve as that frame, but must never move the camera backwards.
+        if (f.hold || now < f.t0) {
+          f.hold = false
           this.raf = requestAnimationFrame(this.loop)
           return
         }

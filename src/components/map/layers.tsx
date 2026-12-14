@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { memo, type CSSProperties, type ReactNode } from 'react'
 import type { DistrictOverlay } from '../../types/network'
 import type { Tongue } from './redraw'
-import type { OverviewLabel, Scene } from './scene'
+import type { OverviewLabel, Scene, SceneStation } from './scene'
 
 const cls = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
 const vars = (v: Record<string, string | number>) => v as CSSProperties
@@ -55,8 +55,8 @@ function Highlight({ lines, children }: { lines: string[]; children: ReactNode }
   )
 }
 
-/** The whole network fades as a unit. Reuse the tracks in the map's original paint order. */
-export const Tracks = memo(function Tracks({ scene, lines, playing }: LayerProps & { playing: boolean }) {
+/** Keep the tracks, tour trail and stops in paint order within a single highlight. */
+export const Network = memo(function Network({ scene, lines, playing }: LayerProps & { playing: boolean }) {
   return (
     <>
       <g className="map-base">
@@ -66,11 +66,20 @@ export const Tracks = memo(function Tracks({ scene, lines, playing }: LayerProps
       </g>
       {lines && (
         <Highlight lines={lines}>
-          {scene.lines.map((l) => lines.includes(l.id) && <use key={l.id} href={`#metro-track-${l.id}`} />)}
+          {scene.lines.map((l) => lines.includes(l.id) && <use key={`track-${l.id}`} href={`#metro-track-${l.id}`} />)}
           {scene.through.map((t, i) => belongs(t.lines, lines) && <use key={t.key} href={`#metro-through-${i}`} />)}
           {scene.outOfGate.map((t, i) => belongs(t.lines, lines) && <use key={t.key} href={`#metro-transfer-${i}`} />)}
+          <use href="#metro-trail" />
+          {meeting(scene, lines).map((group) => <use key={group} href={`#${groupId('stop', group)}`} />)}
         </Highlight>
       )}
+      {/* Only these few stops need to sit above unrelated tracks. Fade each in its own small
+          bounds rather than keeping a second drawing of the entire network. */}
+      {Array.from(scene.aboveTracks, (s) => (
+        <g key={s.id} className="map-base" style={{ opacity: lines && belongs(s.lines, lines) ? 1 : undefined }}>
+          {marker(s)}
+        </g>
+      ))}
     </>
   )
 })
@@ -81,18 +90,6 @@ function meeting(scene: Scene, lines: string[]) {
   for (const s of scene.stations) if (belongs(s.lines, lines)) groups.add(s.lines)
   return Array.from(groups)
 }
-
-export const Stops = memo(function Stops({ scene, lines }: LayerProps) {
-  return (
-    <>
-      {lines && (
-        <Highlight lines={lines}>
-          {meeting(scene, lines).map((group) => <use key={group} href={`#${groupId('stop', group)}`} />)}
-        </Highlight>
-      )}
-    </>
-  )
-})
 
 /** The names along the lines, in one language. Each language is a drawing of its own: see redraw.ts. */
 export const Names = memo(function Names({ scene, lines, tongue }: LayerProps & { tongue: Tongue }) {
@@ -218,24 +215,29 @@ const Links = memo(function Links({ scene, playing }: { scene: Scene; playing: b
  * each, the browser splits them over a dozen layers as large as the map, and close up those
  * alone take a good part of the memory it has for drawings.
  */
+function marker(s: SceneStation) {
+  return (
+    <g
+      key={s.id}
+      className={cls('st lc', s.xfer && 'is-xfer', s.planned && 'is-planned')}
+      data-sid={s.id}
+      data-lines={s.lines}
+      style={vars({ '--c': s.color, '--r': `${s.r}px`, '--d': `${Math.round(s.delay)}ms` })}
+    >
+      <g className="st-pop">
+        {s.hasNote && <circle className="st-glow" cx={s.x} cy={s.y} r={s.r + 5.5} />}
+        <circle className="st-ring" cx={s.x} cy={s.y} r={s.r} />
+        {s.hasNote && <circle className="st-lore" cx={s.x} cy={s.y} r={s.xfer ? 2 : 1.55} />}
+      </g>
+    </g>
+  )
+}
+
+/** All stops safe to paint below the bright tracks share the same dimming layer as the lines. */
 const Stations = memo(function Stations({ scene }: { scene: Scene }) {
   return (
     <g className="stations">
-      {byLines('stop', scene.stations, (s) => (
-        <g
-          key={s.id}
-          className={cls('st lc', s.xfer && 'is-xfer', s.planned && 'is-planned')}
-          data-sid={s.id}
-          data-lines={s.lines}
-          style={vars({ '--c': s.color, '--r': `${s.r}px`, '--d': `${Math.round(s.delay)}ms` })}
-        >
-          <g className="st-pop">
-            {s.hasNote && <circle className="st-glow" cx={s.x} cy={s.y} r={s.r + 5.5} />}
-            <circle className="st-ring" cx={s.x} cy={s.y} r={s.r} />
-            {s.hasNote && <circle className="st-lore" cx={s.x} cy={s.y} r={s.xfer ? 2 : 1.55} />}
-          </g>
-        </g>
-      ))}
+      {byLines('stop', scene.stations, (s) => scene.aboveTracks.has(s) ? null : marker(s))}
     </g>
   )
 })

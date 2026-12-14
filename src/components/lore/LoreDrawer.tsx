@@ -18,10 +18,25 @@ export const DRAWER_WIDTH = 408
 
 const spring = { type: 'spring' as const, stiffness: 340, damping: 34, mass: 0.9 }
 
+/** How one page gives way to the next. */
+interface Turn {
+  /** The way travelled along the line, 0 for up or down a level. */
+  dir: number
+  /** The next page opens scrolled to the stop the reader came back from, not at its top. */
+  midway: boolean
+}
+
+/**
+ * The old page fades as a whole, the new one block by block. Were a page and its blocks to fade
+ * at once, the two would multiply and leave next to nothing to read halfway. Blocks come in one
+ * after another from the top, except on a page that opens midway: all it shows there is its last
+ * block, and the panel would stay blank until the turn of that one. The short wait it has keeps
+ * the two pages from being read through each other.
+ */
 const article: Variants = {
-  enter: (dir: number) => ({ opacity: 0, x: dir * 26, y: dir ? 0 : 10 }),
-  center: { opacity: 1, x: 0, y: 0, transition: { ...spring, staggerChildren: 0.045, delayChildren: 0.03 } },
-  exit: (dir: number) => ({ opacity: 0, x: dir * -22, transition: { duration: 0.16, ease: 'easeIn' } }),
+  enter: ({ dir }: Turn) => ({ opacity: 1, x: dir * 26, y: dir ? 0 : 10 }),
+  center: ({ midway }: Turn) => ({ opacity: 1, x: 0, y: 0, transition: { ...spring, ...(midway ? { delayChildren: 0.04 } : { staggerChildren: 0.045, delayChildren: 0.03 }) } }),
+  exit: ({ dir }: Turn) => ({ opacity: 0, x: dir * -22, transition: { duration: 0.16, ease: 'easeIn' } }),
 }
 
 const EVIDENCE: Record<string, string> = {
@@ -71,7 +86,7 @@ export function LoreDrawer(props: Props) {
   const page = borderStop?.id ?? station?.id ?? `line:${lineId}`
   const label = borderStop ? `${borderStop.name} · ${crossing?.name}` : station ? `${station.name} · 站点风物` : `${line?.name ?? ''} · 线路`
 
-  // A new page starts at its top; a line's page the reader comes back to, at the stop they left.
+  // Return to the stop the reader left, including when a layout change replaces the scroll container.
   useLayoutEffect(() => {
     const el = scrollRef.current
     if (!el) return
@@ -83,22 +98,24 @@ export function LoreDrawer(props: Props) {
     el.scrollTop = top - el.clientHeight * 0.3
     const moved = el.scrollTop - scrolled.current
     scrolled.current = el.scrollTop
-    // The page on its way out holds still while the scroll moves under it. Motion pins it
-    // in place in a microtask of its own, so this has to come after.
-    queueMicrotask(() => {
-      for (const a of pages) if (a !== entering) a.style.translate = `0 ${(parseFloat(a.style.translate.split(' ')[1] ?? '') || 0) + moved}px`
-    })
-  }, [page])
+    // The page on its way out holds still while the scroll moves under it.
+    for (const a of pages) if (a !== entering) a.style.translate = `0 ${(parseFloat(a.style.translate.split(' ')[1] ?? '') || 0) + moved}px`
+  }, [page, compact])
+
+  const turn: Turn = { dir: direction, midway: !station && !borderStop && !!place }
 
   const body = (
     <>
       <div ref={scrollRef} className="drawer-scroll" onScroll={(e) => void (scrolled.current = e.currentTarget.scrollTop)}>
-        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+        {/* Not popLayout, which adds a stylesheet to the document for every page that leaves and
+            takes it out again. After either, the same style update of the map takes a third longer,
+            within the click. .drawer-article[inert] in panels.css takes the page out of the flow. */}
+        <AnimatePresence initial={false} custom={turn}>
           <motion.article
             key={page}
             data-page={page}
             className="drawer-article"
-            custom={direction}
+            custom={turn}
             variants={article}
             initial="enter"
             animate="center"

@@ -6,7 +6,7 @@ import { inkOn } from '../../lib/color'
 import { serves } from '../../lib/line'
 import { labelsTouching, placeLabels, wrapEnglish, type Dir, type LabelInput, type Obstacles, type Placement } from '../../lib/labels'
 import type { NetworkModel } from '../../lib/model'
-import { emptyBox, growBox, unionBox, type Box, type Pt } from '../../lib/path'
+import { emptyBox, growBox, nearestOn, unionBox, type Box, type Pt } from '../../lib/path'
 import { bezierTimeAt } from '../../lib/timing'
 import type { CityNetwork, Coord, MapLayers } from '../../types/network'
 
@@ -103,6 +103,7 @@ export interface Scene {
   lines: SceneLine[]
   tracks: SceneTrack[]
   stations: SceneStation[]
+  aboveTracks: Set<SceneStation>
   stationById: Map<string, SceneStation>
   labels: SceneLabel[]
   labelById: Map<string, SceneLabel>
@@ -113,6 +114,17 @@ export interface Scene {
   obstacles: Obstacles
   bounds: Box
   introEnd: number
+}
+
+/** A bright track can cover a station it does not serve. Include the casing and ring in the test. */
+function crossesStop(s: SceneStation, { a, b, half, lineId }: SceneTrack) {
+  // Match the largest .st-ring and the extra width of .ln-casing in map.css.
+  const reach = s.r * 1.35 + 2.55 / 2 + half + 3.6 / 2
+  if (s.x < Math.min(a.x, b.x) - reach || s.x > Math.max(a.x, b.x) + reach) return false
+  if (s.y < Math.min(a.y, b.y) - reach || s.y > Math.max(a.y, b.y) + reach) return false
+  if (s.lines.split(' ').includes(lineId)) return false
+  const at = nearestOn(a, b, s)
+  return Math.hypot(at.x - s.x, at.y - s.y) < reach
 }
 
 export type Measure = (text: string, size: number, weight: number, latin?: boolean) => number
@@ -332,6 +344,7 @@ export function buildScene(model: NetworkModel, measure: Measure): Scene {
     lines,
     tracks,
     stations,
+    aboveTracks: new Set(stations.filter((s) => tracks.some((t) => crossesStop(s, t)))),
     stationById,
     labels,
     labelById: new Map(labels.map((l) => [l.id, l])),

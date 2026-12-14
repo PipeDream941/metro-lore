@@ -31,16 +31,21 @@ import { buildModel, sequenceOf, stepFrom, type NetworkModel } from './lib/model
 const DEFAULT_CITY = 'shenzhen'
 
 export default function App() {
+  const [entry] = useState(() => new URLSearchParams(location.search))
   const [state, setState] = useState<{ model: NetworkModel } | { error: string } | null>(null)
+  const [eras, setEras] = useState<CityEras | null>()
 
   useEffect(() => {
-    const city = new URL(location.href).searchParams.get('city') ?? DEFAULT_CITY
+    const city = entry.get('city') ?? DEFAULT_CITY
     loadCity(city)
       .then(({ network, lore }) => setState({ model: buildModel(network, lore) }))
       .catch((e: unknown) => setState({ error: e instanceof Error ? e.message : String(e) }))
-  }, [])
+    loadEras(city).then(setEras).catch(() => setEras(null))
+  }, [entry])
 
-  if (!state) return <div className="boot" aria-busy="true" />
+  // Only a direct archive link needs the dates at first paint. Otherwise show the map as soon as it loads.
+  const waiting = entry.get('view') === 'era' && eras === undefined
+  if (!state || ('model' in state && waiting)) return <div className="boot" aria-busy="true" />
   if ('error' in state)
     return (
       <div className="boot is-error" role="alert">
@@ -50,7 +55,7 @@ export default function App() {
     )
   return (
     <MotionConfig reducedMotion="user">
-      <Atlas model={state.model} />
+      <Atlas model={state.model} eras={eras ?? null} />
     </MotionConfig>
   )
 }
@@ -65,7 +70,7 @@ function readIntroFlag() {
   }
 }
 
-function Atlas({ model }: { model: NetworkModel }) {
+function Atlas({ model, eras }: { model: NetworkModel; eras: CityEras | null }) {
   const { theme, toggle: toggleTheme } = useTheme()
   const compact = useMediaQuery('(max-width: 720px)')
   const viewport = useViewport()
@@ -113,21 +118,9 @@ function Atlas({ model }: { model: NetworkModel }) {
   // 年代: the network year by year, from sourced opening dates (?view=era&year=2009).
   const [view, setView] = useState<'map' | 'era'>(() => (new URLSearchParams(location.search).get('view') === 'era' ? 'era' : 'map'))
   const [eraYear, setEraYear] = useState<number>()
-  const [eras, setEras] = useState<CityEras | null>(null)
   const archive = useMemo(() => eras && buildEra(model, eras), [model, eras])
   const eraOn = view === 'era' && !!archive
   const returnTo = useRef<{ id: string; line: string | null } | null>(null)
-
-  useEffect(() => {
-    if (!hasEras(model.city.cityId)) return
-    let live = true
-    loadEras(model.city.cityId)
-      .then((data) => live && setEras(data))
-      .catch(() => undefined)
-    return () => {
-      live = false
-    }
-  }, [model])
 
   const eraNote = useMemo(() => {
     if (!archive) return undefined
@@ -264,14 +257,16 @@ function Atlas({ model }: { model: NetworkModel }) {
     setView('map')
   }, [view, showEra, go])
 
-  // Keep independent layers in the link, including when returning from 年代.
+  // The archive writes its line and year together. Either view keeps the independent layers.
   useEffect(() => {
     const url = new URL(location.href)
     const keep = (key: string, value?: string | null | false) => (value ? url.searchParams.set(key, value) : url.searchParams.delete(key))
-    keep('line', homeLine)
-    keep('station', nav?.id)
+    if (!eraOn) {
+      keep('line', homeLine)
+      keep('station', nav?.id)
+    }
     for (const [key, enabled] of Object.entries(layers)) keep(key, enabled && '1')
-    history.replaceState(null, '', url)
+    if (url.href !== location.href) history.replaceState(null, '', url)
   }, [homeLine, nav, eraOn, layers])
 
   useEffect(() => {
@@ -402,7 +397,7 @@ function Atlas({ model }: { model: NetworkModel }) {
         onSearch={() => setSearchOpen(true)}
         onTheme={toggleTheme}
         onAbout={() => setAboutOpen((o) => !o)}
-        era={eras ? { on: eraOn, onToggle: toggleEra } : undefined}
+        era={hasEras(model.city.cityId) ? { on: eraOn, onToggle: eras ? toggleEra : undefined } : undefined}
       />
       {!eraOn && (
         <LineLegend lines={model.lines} spot={spot?.lines} current={pageLine ?? lineId ?? null} onHover={setTileLine} onToggle={toggleLine} />

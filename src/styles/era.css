@@ -27,22 +27,36 @@
 .era-map {
   position: absolute;
   inset: 0;
-  pointer-events: auto;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
-.era-map.is-grabbing {
+/* Beside the drawings, not around them. Below an element with touch-action or a wheel listener every
+   name and stop counts as a region for touches, added up again on each frame: on a slow phone that
+   alone made a zoom drop frames. */
+.era-surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+.era-surface.is-grabbing {
   cursor: grabbing;
 }
-.era-map.is-pointing {
+.era-surface.is-pointing {
   cursor: pointer;
 }
 .era-map svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
+  pointer-events: none;
+}
+/* Moved as pictures, and drawn again now and then: see drawing.ts. */
+.era-carried {
+  transform-origin: 0 0;
 }
 .era-map text {
   font-family: var(--font-sans);
@@ -82,20 +96,20 @@
 .era-sec-body.is-empty {
   visibility: hidden;
 }
-/* --zs (set per frame by the camera) keeps marks from thinning out when a whole line is in view. */
+/* --grow (set by the camera, see drawing.ts) keeps marks from thinning out when a whole line is in view. */
 .era-casing {
   stroke: var(--paper);
-  stroke-width: calc((var(--lw) + 3.6px) * var(--zs, 1));
+  stroke-width: calc((var(--lw) + 3.6px) * var(--grow, 1));
   transition: stroke 0.5s ease;
 }
 .era-stroke {
   stroke: var(--lc);
-  stroke-width: calc(var(--lw) * var(--zs, 1));
+  stroke-width: calc(var(--lw) * var(--grow, 1));
 }
 /* This year's track wears a soft halo of its own colour. */
 .era-glow {
   stroke: var(--lc);
-  stroke-width: calc((var(--lw) + 13px) * var(--zs, 1));
+  stroke-width: calc((var(--lw) + 13px) * var(--grow, 1));
   opacity: 0;
   transition: opacity 1.1s ease;
 }
@@ -117,7 +131,7 @@
   transition-duration: 0.1s;
 }
 .era-head circle {
-  transform: scale(var(--zs, 1));
+  transform: scale(var(--grow, 1));
 }
 .era-head-glow {
   fill: var(--lc);
@@ -142,11 +156,11 @@
 }
 @keyframes era-ripple {
   from {
-    transform: scale(calc(0.6 * var(--zs, 1)));
+    transform: scale(calc(0.6 * var(--grow, 1)));
     opacity: 0.9;
   }
   to {
-    transform: scale(calc(3.6 * var(--zs, 1)));
+    transform: scale(calc(3.6 * var(--grow, 1)));
     opacity: 0;
   }
 }
@@ -174,7 +188,7 @@
   fill: var(--paper);
   stroke: var(--lc);
   stroke-width: 1.9px;
-  transform: scale(var(--zs, 1));
+  transform: scale(var(--grow, 1));
   transition:
     fill 0.5s ease,
     stroke-width 0.3s ease;
@@ -202,14 +216,34 @@
     opacity 0.55s ease 0.06s,
     fill 0.4s ease;
 }
-.era-lb[data-end] {
-  font-weight: 650;
-  /* Drawn relative to its station, so it grows away from the dot. */
-  transform: scale(var(--zl, 1));
+/* Far out every name but those of the termini goes, all in one fade. */
+.era-names {
+  transition:
+    opacity 0.55s ease 0.06s,
+    visibility 0s;
 }
-.era-map[data-lod='far'] .era-lb:not([data-end]),
-.era-lb[data-end][data-crowded] {
+.era-map[data-lod='far'] .era-names {
   opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.55s ease 0.06s,
+    visibility 0s linear 0.61s;
+}
+/* A terminus has its name in a drawing apart. It is relative to its station, so it grows away from the dot. */
+.era-ends .era-lb {
+  font-weight: 650;
+  transform: scale(var(--grow, 1));
+}
+.era-ends .era-lb:not([data-end]),
+.era-ends .era-lb[data-crowded] {
+  opacity: 0;
+}
+/* The plain name underneath stays until the bold one has come in over it. */
+.era-lb[data-covered] {
+  visibility: hidden;
+}
+.era-lb.is-on[data-covered] {
+  transition: visibility 0s linear 0.61s;
 }
 
 .era-tip {
@@ -290,6 +324,18 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+/* What is on its way out keeps its place, with what follows already in it: see EraDock.tsx. */
+.era-news-list[inert],
+.era-digit[inert],
+.era-btn-icon[inert] {
+  position: absolute;
+}
+/* As wide as before, for the same line breaks, and standing on the same bottom edge. */
+.era-news-list[inert] {
+  inset: 0;
+  padding: inherit;
+  justify-content: flex-end;
 }
 .era-news-item {
   display: flex;

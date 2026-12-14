@@ -14,7 +14,13 @@ await expect('open the story from the keyboard', { page: '水贝', spot: 'line-3
 await expect('read the evidence', { cited: true }, await page.evaluate(() => ({
   cited: document.querySelector('.drawer').textContent.includes('水背') && !!document.querySelector('.drawer .refs a'),
 })))
+// The archive data arrives separately. Its button must not move under a finger aiming at search.
+await watchFirstLayout()
 await open('/', { still: true, phone: true })
+await page.waitForSelector('.tool-era:enabled')
+await expect('search stays put while dates load', { shift: 0 }, await page.evaluate(() => ({
+  shift: Math.round(document.querySelector('.tool-search').getBoundingClientRect().left - window.__firstLayout.searchLeft),
+})))
 await press(await el('.tool-search'))
 await press(await el('.pf-keywords .pf-chip', '鱼灯舞'))
 await expect('a local custom on a phone', { name: '沙头角', word: '鱼灯舞', overflow: false }, await match())

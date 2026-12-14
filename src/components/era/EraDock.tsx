@@ -15,6 +15,11 @@ const TRACK_INSET = 12
 /** Closest two year labels may sit, centre to centre: a four-digit label plus air. */
 const LABEL_GAP = 34
 
+/*
+ * What leaves the dock gives up its place by way of [inert] in era.css, not popLayout. That adds a
+ * stylesheet to the document for each digit and each year's news, measures them, and takes it out
+ * again: on every change of year, the whole map is styled and laid out once more before it shows.
+ */
 const roll = {
   enter: (dir: number) => ({ y: dir < 0 ? '-0.7em' : '0.7em', opacity: 0 }),
   center: { y: '0em', opacity: 1 },
@@ -29,7 +34,7 @@ function RollingYear({ year, dir }: { year: number; dir: number }) {
         .split('')
         .map((d, i) => (
           <span key={i} className="era-digit-slot">
-            <AnimatePresence initial={false} custom={dir} mode="popLayout">
+            <AnimatePresence initial={false} custom={dir}>
               <motion.span
                 key={d}
                 className="era-digit"
@@ -126,7 +131,7 @@ export function EraDock(props: Props) {
   return (
     <div className="era-dock">
       <div className="era-news" aria-live="polite">
-        <AnimatePresence mode="popLayout" initial={false}>
+        <AnimatePresence initial={false}>
           <motion.ul
             key={state.year}
             className="era-news-list"
@@ -189,7 +194,7 @@ export function EraDock(props: Props) {
           aria-label={playing ? '暂停' : atEnd ? '从头播放' : '播放'}
           title={playing ? '暂停（空格）' : atEnd ? '从头播放（空格）' : '播放（空格）'}
         >
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence initial={false}>
             <motion.span
               key={playing ? 'pause' : atEnd ? 'replay' : 'play'}
               className="era-btn-icon"

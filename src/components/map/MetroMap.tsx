@@ -14,9 +14,9 @@ import type { MapLayers } from '../../types/network'
 import { LineMark } from '../ui/LineChip'
 import { Crossing, Roads } from './Geography'
 import { roadAtlas } from './roads'
-import { Districts, Frames, Fx, Names, Pins, Stops, Tracks } from './layers'
+import { Districts, Frames, Fx, Names, Network, Pins } from './layers'
 import { pickAt, type Hit, type Pointer } from './pick'
-import { detailAt, hasNames, isFine, namesAlong, namesAreFine, namesAround, SHOWN_FROM, type Tongue } from './redraw'
+import { detailAt, hasNames, inTurn, isFine, namesAlong, namesAreFine, namesAround, shows, TURN, type Tongue } from './redraw'
 import { buildOverview, buildScene, canvasMeasure, FOCUS_ZOOM, LOD_LABELS } from './scene'
 
 export type NavVia = 'map' | 'search' | 'tour' | 'link' | 'url' | 'platform'
@@ -236,36 +236,53 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
       }))
       return { tongue, svg, labels, drawn: 0, names: emptyBox() }
     })
+    /** Whether the drawing changed and needs a fresh paint. */
     const write = (sheet: (typeof sheets)[number], names: Box) => {
       sheet.names = names
+      let changed = false
       for (const label of sheet.labels) {
         const hidden = !boxesOverlap(label.box, names)
         if (hidden === label.hidden) continue
+        changed = true
         label.hidden = hidden
         label.node.style.visibility = hidden ? 'hidden' : ''
       }
+      return changed
     }
     /** The zoom the lines and stops were last drawn at. */
     let drawn = 0
     let resting = 0
+    const takesTurn = inTurn()
     /** Move the drawings as pictures, making one again only where it no longer does, and at rest. */
     const move = (v: View, rest = false) => {
       window.clearTimeout(resting)
-      if (!rest) resting = window.setTimeout(() => move(cam.view, true), REST)
-      const redraw = !isFine(drawn, v.k, rest)
+      const now = performance.now()
+      let waiting = false
+      /** Whether a drawing made at zoom `from` is made again now. */
+      const isDue = (from: number, fine: boolean) => {
+        if (fine) return false
+        const due = takesTurn(from, v.k, now)
+        if (!due) waiting = true
+        return due
+      }
+      const redraw = isDue(drawn, isFine(drawn, v.k, rest))
       if (redraw) drawn = v.k
-      carry(network, v, redraw)
+      // At rest the others are in place already. Those just drawn without the hint stay that way.
+      if (redraw || !rest) carry(network, v, redraw)
       for (const sheet of sheets) {
-        const again = !namesAreFine(sheet.tongue, sheet.drawn, v.k, rest)
+        const shown = shows(sheet.tongue, v.k, cam.destination?.k)
+        const again = shown && isDue(sheet.drawn, namesAreFine(sheet.tongue, sheet.drawn, v.k, rest))
         if (again) sheet.drawn = v.k
-        carry(sheet.svg, v, again)
+        if (again || !rest) carry(sheet.svg, v, again)
         // Those on their way out are left as they are.
-        if (v.k < SHOWN_FROM[sheet.tongue]) {
+        if (!shown) {
           if (rest) sheet.drawn = 0
         } else if (rest || (again && !cam.destination) || !hasNames(sheet.names, v, cam.width, cam.height)) {
           write(sheet, namesAround(v, cam.width, cam.height, !rest))
         }
       }
+      if (waiting) resting = cam.redrawAfter(TURN, (view) => move(view, rest))
+      else if (!rest) resting = cam.redrawAfter(REST, (view) => move(view, true))
     }
     /** The zoom a flight in or out of the overview has the hub names laid out for: that of its far
      *  end from the start. Laid out for each zoom on the way, they come and go within a few frames. */
@@ -274,10 +291,16 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
       const course = cam.course()
       const end = cam.destination!.k
       layOut = Math.max(cam.view.k, end) < LOD_LABELS ? undefined : end
+      let repaint = false
       for (const sheet of sheets) {
+        const shown = shows(sheet.tongue, cam.view.k)
+        if (shown && !shows(sheet.tongue, cam.view.k, end)) continue
         const names = namesAlong(sheet.tongue, course, cam.width, cam.height)
-        if (names.x0 < names.x1) write(sheet, names)
+        if (names.x0 >= names.x1) continue
+        const changed = write(sheet, names)
+        if (changed && shown) repaint = true
       }
+      return repaint
     }
     let lod = -1
     let ks = ''
@@ -293,7 +316,7 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
         const detail = v.k < 0.27 ? 'small' : v.k < 0.52 ? 'medium' : 'large'
         if (el.dataset.detail !== detail) el.dataset.detail = detail
       }
-      const next = detailAt(v.k)
+      const next = detailAt(v.k, cam.destination?.k)
       if (next !== lod) {
         // Keep placing the outgoing hub names through the 250 ms .ov fade.
         if (lod === 0) overviewFadeUntil.current = performance.now() + 300
@@ -691,9 +714,11 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
         </g>
       </svg>
       <svg ref={networkRef} className={playing ? 'map-network intro' : 'map-network'} aria-hidden="true">
-        <Tracks scene={scene} lines={highlight} playing={playing} />
-        <path ref={trailRef} className="ln train-trail lc" pointerEvents="none" />
-        <Stops scene={scene} lines={highlight} />
+        {/* Keep the tour's path alive when a new highlight replaces the old one. */}
+        <defs>
+          <path id="metro-trail" ref={trailRef} className="ln train-trail lc" pointerEvents="none" />
+        </defs>
+        <Network scene={scene} lines={highlight} playing={playing} />
       </svg>
       {(['cn', 'en'] as const).map((tongue) => (
         <svg key={tongue} ref={(svg) => void (namesRef.current[tongue] = svg)} className={`map-names is-${tongue}`} aria-hidden="true">

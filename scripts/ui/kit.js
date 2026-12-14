@@ -77,6 +77,22 @@ const errors = async () => {
   for (const e of await page.evaluate(() => (window.__errors ?? []).splice(0)).catch(() => [])) failed.push(`console: ${e}`)
 }
 
+/** Record the first layout, before a separately loaded archive can move the controls or replace the view. */
+const watchFirstLayout = () => page.cdp('Page.addScriptToEvaluateOnNewDocument', {
+  source: `{
+    const first = new MutationObserver(() => {
+      const app = document.querySelector('.app')
+      if (!app) return
+      window.__firstLayout = {
+        view: app.dataset.view ?? 'map',
+        searchLeft: app.querySelector('.tool-search')?.getBoundingClientRect().left,
+      }
+      first.disconnect()
+    })
+    first.observe(document, { childList: true, subtree: true })
+  }`,
+})
+
 /** Goes to a path and waits until it has come to rest. */
 const load = async (path) => {
   await page.goto(new URL(path, BASE).href)

@@ -6,7 +6,7 @@
  * stretch between two stops belongs to the line. Once that line is open there is nothing
  * more to ask of its track, and its stops take all the room they can get.
  */
-import type { Pt } from '../../lib/path'
+import { nearestOn, type Pt } from '../../lib/path'
 import { crossingStops } from '../../lib/crossing'
 import type { RailCrossing } from '../../types/network'
 import { LOD_LABELS, type OverviewLabel, type Scene, type SceneStation } from './scene'
@@ -52,14 +52,6 @@ const REACH: Record<Pointer, Reach> = {
 
 /** Share of the way to its nearest neighbour that a stop claims along the track. */
 const SHARE = 0.36
-
-function nearestOn(a: Pt, b: Pt, p: Pt): Pt {
-  const dx = b.x - a.x
-  const dy = b.y - a.y
-  const len2 = dx * dx + dy * dy
-  const t = len2 ? Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0
-  return { x: a.x + dx * t, y: a.y + dy * t }
-}
 
 /** `p` is in map units. */
 export function pickAt(scene: Scene, p: Pt, { k, pointer, names, openLine, visiblePlates, crossing }: PickView): Hit | null {

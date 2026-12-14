@@ -286,6 +286,10 @@
   opacity: 0;
   transition: opacity 0.3s ease;
 }
+/* Gone, with the memory it takes, before the rest is drawn again on the way out: see redraw.ts. */
+.map > .is-en {
+  transition-duration: 0.2s;
+}
 .map[data-lod='2'] > .is-cn,
 .map[data-lod='3'] > :is(.is-cn, .is-en) {
   opacity: 1;

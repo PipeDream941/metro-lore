@@ -8,6 +8,15 @@ export interface Pt {
   y: number
 }
 
+/** The closest point to p on the segment ab, including either end. */
+export function nearestOn(a: Pt, b: Pt, p: Pt): Pt {
+  const dx = b.x - a.x
+  const dy = b.y - a.y
+  const len2 = dx * dx + dy * dy
+  const t = len2 ? Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0
+  return { x: a.x + dx * t, y: a.y + dy * t }
+}
+
 export interface Box {
   x0: number
   y0: number

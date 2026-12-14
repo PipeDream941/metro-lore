@@ -5,12 +5,13 @@
 import { animate } from 'motion/react'
 import { forwardRef, memo, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Camera, type Insets, type View } from '../../lib/camera'
-import { dotDate, type EraModel, type EraStretch, type EraYearState } from '../../lib/era'
+import { dotDate, eraAt, type EraModel, type EraStretch, type EraYearState } from '../../lib/era'
 import { bindGestures } from '../../lib/gestures'
 import { placeLabels, type LabelInput, type Obstacles, type Placement } from '../../lib/labels'
 import type { NetworkModel } from '../../lib/model'
 import { boxesOverlap, emptyBox, growBox, unionBox, type Box, type Pt } from '../../lib/path'
 import { canvasMeasure } from '../map/scene'
+import { carrier, grow, REST } from './drawing'
 
 export interface EraMapHandle {
   fit(): void
@@ -43,7 +44,6 @@ const FLOOR_MARKS = 0.6
 const CITY_MARKS = 0.38
 /** Likewise for the names at the ends of open track: never smaller than FS × 0.82 ≈ 10.7 px. */
 const FLOOR_NAMES = 0.82
-const floor = (at: number, k: number) => Math.max(1, at / k)
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties
 
@@ -120,10 +120,16 @@ const Ghost = memo(function Ghost({ model, era }: { model: NetworkModel; era: Er
 export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref) {
   const { model, era, state, replay, settled, reducedMotion, insets } = props
   const containerRef = useRef<HTMLDivElement>(null)
-  const viewportRef = useRef<SVGGElement>(null)
+  const surfaceRef = useRef<HTMLDivElement>(null)
+  const ghostRef = useRef<SVGGElement>(null)
+  const networkRef = useRef<SVGSVGElement>(null)
+  const namesRef = useRef<SVGSVGElement>(null)
+  const endsRef = useRef<SVGSVGElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
   const cam = useMemo(() => new Camera(), [])
   const labels = useMemo(() => layoutLabels(model, era), [model, era])
+  /** Stations that are a terminus in some year: those with a name in the drawing of termini too. */
+  const termini = useMemo(() => new Set([...era.eventYears.keys()].flatMap((year) => [...eraAt(era, year).ends])), [era])
   const [tip, setTip] = useState<{ id: string; pinned: boolean } | null>(null)
 
   const live = useRef({ props, userMoved: false, sized: false })
@@ -135,7 +141,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
   const els = useRef<{
     sec: Map<string, { body: SVGGElement; paths: SVGPathElement[]; head: SVGGElement; ripple: SVGCircleElement }>
     st: Map<string, SVGGElement>
-    lb: Map<string, SVGTextElement>
+    lb: Map<string, SVGTextElement[]>
   }>({ sec: new Map(), st: new Map(), lb: new Map() })
 
   useLayoutEffect(() => {
@@ -149,8 +155,8 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
     }
     const st = new Map<string, SVGGElement>()
     root.querySelectorAll<SVGGElement>('.era-st').forEach((n) => st.set(n.dataset.sid!, n))
-    const lb = new Map<string, SVGTextElement>()
-    root.querySelectorAll<SVGTextElement>('.era-lb').forEach((n) => lb.set(n.dataset.sid!, n))
+    const lb = new Map<string, SVGTextElement[]>()
+    root.querySelectorAll<SVGTextElement>('.era-lb').forEach((n) => lb.set(n.dataset.sid!, [...(lb.get(n.dataset.sid!) ?? []), n]))
     els.current = { sec, st, lb }
     for (const s of era.stretches) apply(s, progress.current.get(s.id) ?? 0, false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -176,7 +182,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
       if (era.openedBy.get(stop.id) !== s) continue
       const on = p > 0 && p >= stop.at - 1e-4
       els.current.st.get(stop.id)?.classList.toggle('is-on', on)
-      els.current.lb.get(stop.id)?.classList.toggle('is-on', on)
+      for (const name of els.current.lb.get(stop.id) ?? []) name.classList.toggle('is-on', on)
     }
     progress.current.set(s.id, p)
   }
@@ -237,8 +243,8 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
     }
     let v = fit(box)
     // That far out the end names are drawn larger than placed (FLOOR_NAMES), so leave room for them.
-    for (let i = 0; i < 5 && floor(FLOOR_NAMES, v.k) > 1; i++) {
-      const s = floor(FLOOR_NAMES, v.k)
+    for (let i = 0; i < 5 && grow(FLOOR_NAMES, v.k) > 1; i++) {
+      const s = grow(FLOOR_NAMES, v.k)
       let grown = box
       for (const id of st.ends) {
         const l = labels.get(id)
@@ -268,13 +274,18 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
    * Size the camera from the container and the panels as they are now. A resize and the panel change
    * it causes (sheet ↔ side card) arrive in either order, and a flight planned on one visible width
    * but played on another zooms wildly.
+   *
+   * A new year leaves the size as it was and goes without `measure`. Asked right after the year's
+   * changes, the browser has to lay them all out to answer, within the key press or tap.
    */
-  const sync = () => {
+  const sync = (measure = true) => {
     const el = containerRef.current
-    if (!el || el.clientWidth < 2 || el.clientHeight < 2) return false
+    if (!el) return false
+    const [width, height] = measure ? [el.clientWidth, el.clientHeight] : [cam.width, cam.height]
+    if (width < 2 || height < 2) return false
     const { insets, pad } = live.current.props
-    cam.width = el.clientWidth
-    cam.height = el.clientHeight
+    cam.width = width
+    cam.height = height
     cam.insets = { ...insets }
     cam.content = { ...model.bounds }
     const all = cam.fitView(model.bounds, pad)
@@ -283,8 +294,8 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
     return true
   }
 
-  const frame = (smooth: boolean) => {
-    if (!sync()) return
+  const frame = (smooth: boolean, measure = true) => {
+    if (!sync(measure)) return
     const target = fitFor(live.current.props.state)
     // A flight under way is headed for the old target: always replan it.
     if (!cam.busy && near(cam.view, target)) return
@@ -295,23 +306,36 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
   }
 
   useLayoutEffect(() => {
-    const g = viewportRef.current!
     const el = containerRef.current!
+    const ghost = ghostRef.current!
+    const carry = [
+      // 3% of a track two pixels wide can't be seen. Of a name it can: it would tremble.
+      carrier(networkRef.current!, { floor: era.lines.length > 1 ? CITY_MARKS : FLOOR_MARKS, slack: 0.03 }),
+      carrier(namesRef.current!),
+      carrier(endsRef.current!, { floor: FLOOR_NAMES, slack: 0 }),
+    ]
     let lod = ''
-    let zs = 0
-    let zl = 0
+    let resting = 0
+    const move = (v: View, rest = false) => {
+      window.clearTimeout(resting)
+      if (!rest) resting = cam.redrawAfter(REST, (view) => move(view, true))
+      for (const to of carry) to(v, rest)
+    }
     const paint = (v: View) => {
-      g.setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.k})`)
+      move(v)
+      // Hairlines, as wide at any zoom: a few paths, quick to draw each time.
+      ghost.setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.k})`)
       const next = v.k < LOD_NAMES ? 'far' : 'near'
       if (next !== lod) el.dataset.lod = lod = next
-      const s = floor(era.lines.length > 1 ? CITY_MARKS : FLOOR_MARKS, v.k)
-      const l = floor(FLOOR_NAMES, v.k)
-      if (s !== zs) el.style.setProperty('--zs', String((zs = s)))
-      if (l !== zl) el.style.setProperty('--zl', String((zl = l)))
       placeTip(v)
     }
-    paint(cam.view)
-    return cam.subscribe(paint)
+    // Until it is sized the camera is at k = 1, which would have every name flash on the way in.
+    if (cam.width > 1) paint(cam.view)
+    const off = cam.subscribe(paint)
+    return () => {
+      off()
+      window.clearTimeout(resting)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cam])
 
@@ -326,9 +350,9 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
       const step = Math.min(FLOOR_NAMES, Math.floor(k * 50) / 50)
       if (step === last) return
       last = step
-      const factor = floor(FLOOR_NAMES, Math.max(0.01, step))
+      const factor = grow(FLOOR_NAMES, Math.max(0.01, step))
       const taken: Box[] = []
-      const halo = R * floor(CITY_MARKS, Math.max(0.01, step))
+      const halo = R * grow(CITY_MARKS, Math.max(0.01, step))
       for (const id of ends) {
         const label = labels.get(id)
         if (!label) continue
@@ -339,7 +363,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
         }
         const busy = factor > 1 && (taken.some((b) => boxesOverlap(b, area)) || stations.some((s) =>
           s.x > area.x0 - halo && s.x < area.x1 + halo && s.y > area.y0 - halo && s.y < area.y1 + halo))
-        els.current.lb.get(id)?.toggleAttribute('data-crowded', busy)
+        for (const name of els.current.lb.get(id) ?? []) name.toggleAttribute('data-crowded', busy)
         if (!busy) taken.push(area)
       }
     }
@@ -382,7 +406,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
     for (const s of state.fresh) for (const p of s.poly.pts) growBox(freshBox, p.x, p.y)
     if (live.current.userMoved && (!isFinite(freshBox.x0) || inView(freshBox))) return
     live.current.userMoved = false
-    frame(true)
+    frame(true, false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.year, settled])
 
@@ -394,7 +418,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
   }, [model, era])
 
   useEffect(() => {
-    const el = containerRef.current!
+    const el = surfaceRef.current!
     const pick = (px: number, py: number, radius: number) => {
       const v = cam.view
       const p = cam.toMap(px, py)
@@ -449,7 +473,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
     const c = id ? coords.get(id) : undefined
     if (!card || !c) return
     const p = cam.toScreen(c.x, c.y, v)
-    card.style.transform = `translate(${p.x}px, ${p.y - R * v.k * floor(FLOOR_MARKS, v.k) * 1.4 - 10}px) translate(-50%, -100%)`
+    card.style.transform = `translate(${p.x}px, ${p.y - R * v.k * grow(FLOOR_MARKS, v.k) * 1.4 - 10}px) translate(-50%, -100%)`
   }
   useLayoutEffect(() => placeTip(), [tip]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -474,11 +498,35 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
   const tipStretch = tip ? era.openedBy.get(tip.id) : undefined
   const tipLines = tip ? era.lines.filter((l) => state.byLine.get(l.line.id)?.has(tip.id)) : []
 
+  const label = (l: EraLabel, bold: boolean) => {
+    const end = state.ends.has(l.id) || undefined
+    return (
+      <g key={l.id} transform={`translate(${l.x} ${l.y})`}>
+        <text
+          className="era-lb"
+          data-sid={l.id}
+          data-end={bold ? end : undefined}
+          data-covered={bold ? undefined : end}
+          data-fresh={state.freshStations.has(l.id) || undefined}
+          x={l.p.tx - l.x}
+          y={l.p.cnY - l.y}
+          fontSize={FS}
+          textAnchor={l.p.anchor}
+        >
+          {state.nameOf(l.id)}
+        </text>
+      </g>
+    )
+  }
+
   return (
-    <div ref={containerRef} className="era-map" data-lod="near" role="application" aria-label={`${era.scopeLabel} · ${state.year} 年底`}>
+    <div ref={containerRef} className="era-map" data-lod="far" role="application" aria-label={`${era.scopeLabel} · ${state.year} 年底`}>
       <svg aria-hidden="true">
-        <g ref={viewportRef}>
+        <g ref={ghostRef}>
           <Ghost model={model} era={era} />
+        </g>
+      </svg>
+      <svg ref={networkRef} className="era-carried" aria-hidden="true">
           <g className="era-tracks">
             {era.stretches.map((s) => {
               const len = s.poly.length
@@ -530,26 +578,15 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
               )
             })}
           </g>
-          <g className="era-labels">
-            {[...labels.values()].map((l) => (
-              <g key={l.id} transform={`translate(${l.x} ${l.y})`}>
-                <text
-                  className="era-lb"
-                  data-sid={l.id}
-                  data-end={state.ends.has(l.id) || undefined}
-                  data-fresh={state.freshStations.has(l.id) || undefined}
-                  x={l.p.tx - l.x}
-                  y={l.p.cnY - l.y}
-                  fontSize={FS}
-                  textAnchor={l.p.anchor}
-                >
-                  {state.nameOf(l.id)}
-                </text>
-              </g>
-            ))}
-          </g>
-        </g>
       </svg>
+      <svg ref={namesRef} className="era-carried era-names" aria-hidden="true">
+        {[...labels.values()].map((l) => label(l, false))}
+      </svg>
+      <svg ref={endsRef} className="era-carried era-ends" aria-hidden="true">
+        {[...labels.values()].filter((l) => termini.has(l.id)).map((l) => label(l, true))}
+      </svg>
+      {/* Takes every gesture, beside the drawings rather than around them: see .era-surface. */}
+      <div ref={surfaceRef} className="era-surface" />
       <div ref={tipRef} className={`era-tip${tipStation ? ' is-on' : ''}`} data-sid={tip?.id} aria-hidden="true">
         {tipStation && (
           <>

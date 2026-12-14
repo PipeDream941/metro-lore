@@ -44,21 +44,27 @@ await page.evaluate(() => new Promise((done) => setTimeout(done, 400)))
 const trees = (await page.events()).map((e) => e.params ?? e).filter((e) => Array.isArray(e.layers))
 await page.cdp('LayerTree.disable')
 const large = trees.map(({ layers }) => layers.filter((l) => l.drawsContent && l.width * l.height > 200_000).length)
-// As this is written 16 at rest, panels included, and 4 more for each highlight: lines, stops and
-// the names of each language are drawn apart. Names are mostly gaps, which take no memory. Lines
-// and stops fill their tiles: with a layer for every few stops they didn't fit.
+// One highlight adds three drawings: tracks with stops, Chinese names and English names.
+// A separate highlight just for stops can exhaust the tile budget on a large display.
 const most = Math.max(...large)
-await expect('few large layers', { seen: true, atRest: true, betweenLines: true }, {
+await expect('few large layers', { seen: true, atRest: true, betweenLines: true, together: true }, {
   seen: large.length > 0,
-  atRest: large.at(-1) <= 16 || large.at(-1),
-  betweenLines: most <= 24 || most,
+  atRest: large.at(-1) <= 15 || large.at(-1),
+  betweenLines: most <= 21 || most,
+  together: await page.evaluate(() => {
+    const group = document.querySelector('.map-network > .map-highlight > g')
+    const uses = [...group.querySelectorAll('use')].map((el) => el.getAttribute('href'))
+    const trail = uses.indexOf('#metro-trail')
+    return uses[0].startsWith('#metro-track-') && trail > 0 && uses[trail + 1]?.startsWith('#metro-stop-')
+  }),
 })
 
 /** Watches every frame of what `act` sets off, and adds up what was wrong in any of them. */
 const during = async (act) => {
   await page.evaluate(() => {
     const map = document.querySelector('.map')
-    const seen = { frames: 0, missing: 0, astray: 0, details: new Set() }
+    const seen = { frames: 0, missing: 0, astray: 0, crowded: 0, details: new Set() }
+    let last = ''
     window.__seen = seen
     const shown = { 0: [], 2: ['cn'], 3: ['cn', 'en'] }
     const look = () => {
@@ -77,6 +83,11 @@ const during = async (act) => {
       // Lines and names are drawings apart, which move as one.
       const { transform } = map.querySelector('.map-network').style
       for (const names of map.querySelectorAll('.map-names')) if (names.style.transform !== transform) seen.astray++
+      // Made again in the same frame, they need more memory than a large window leaves them.
+      // English should have gone by then, as it takes as much as the others even while it fades.
+      const again = [...map.querySelectorAll('.map-network, .map-names')].filter((svg) => !svg.style.willChange && +getComputedStyle(svg).opacity > 0.01)
+      if (last && transform !== last && again.length > 1) seen.crowded++
+      last = transform
       // The old names are still visible for a few frames after the level changes.
       const pins = [...map.querySelectorAll('.bdg')]
       for (const group of map.querySelectorAll('.ov')) {
@@ -93,17 +104,22 @@ const during = async (act) => {
   })
   await act()
   return page.evaluate(() => {
-    const { frames, missing, astray, details } = window.__seen
+    const { frames, missing, astray, crowded, details } = window.__seen
     window.__seen = null
-    return { moved: frames > 10, missing, astray, details: [...details].join(' ') }
+    return { moved: frames > 10, missing, astray, crowded, details: [...details].join(' ') }
   })
 }
 
+// A pinch or wheel ends who knows where, so there English is still up when the rest is made again.
+const out = await during(() => wheel(anchor, 36, 3))
+await expect('zoomed out by hand, one drawing at a time', { moved: true, missing: 0, astray: 0, crowded: 0, details: '3 2' }, out)
+await wheel(await stop('景田'), -36, 8)
+await expect('at rest, all are drawn to size', { closest: true, hinted: false }, { closest: Math.abs((await zoomOf()) - 4) < 0.01, hinted: await hinted() })
 for (const name of ['莲花西', '香梅北', '景田']) {
   await expect(`to ${name} close up`, { moved: true, missing: 0, astray: 0, details: '3' }, await during(async () => press(await stop(name))))
 }
 const back = await during(() => key('Escape'))
-await expect('back to the line, names and pins in every frame', { moved: true, missing: 0, astray: 0, details: '3 2 0' }, back)
+await expect('back to the line, names and pins in every frame', { moved: true, missing: 0, astray: 0, crowded: 0, details: '3 2 0' }, back)
 await expect('the line is spotlit', { spot: 'line-2/line' })
 // Changing the spotlight rebuilds the list of pins mid-flight. The fading names must keep moving.
 const tile = await el('.legend-btn', '13号线')
@@ -118,3 +134,16 @@ const inward = await during(async () => {
 })
 await expect('change spotlight as overview names fade', { moved: true, missing: 0, astray: 0, details: '0 2' }, inward)
 await expect('the legend preview took over', { spot: 'line-13/hover', page: '景田' })
+
+// Check the ring at full size too: a selected stop grows while a different line is previewed.
+for (const [line, names] of [[11, ['市民中心', '临海', '下沙', '深湾']], [8, ['莲塘']], [6, ['白石龙']], [14, ['八卦岭']]]) {
+  await rest(await el(`.legend-btn[title="${line}号线"]`))
+  const covered = await page.evaluate(({ line, names }) => {
+    const track = document.querySelector(`.map-highlight use[href="#metro-track-line-${line}"]`)
+    return names.filter((name) => {
+      const rings = document.querySelectorAll(`.st[data-sid="sz-${name}"] .st-ring`)
+      return rings.length !== 1 || !(track?.compareDocumentPosition(rings[0]) & Node.DOCUMENT_POSITION_FOLLOWING)
+    })
+  }, { line, names })
+  await expect(`other stops above line ${line}`, { covered: '' }, { covered: covered.join() })
+}

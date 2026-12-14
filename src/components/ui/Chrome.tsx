@@ -76,8 +76,8 @@ export function Toolbar({
   onSearch(): void
   onTheme(origin: { x: number; y: number }): void
   onAbout(): void
-  /** 年代 toggle, when the city has opening dates. */
-  era?: { on: boolean; onToggle(): void }
+  /** Reserve the 年代 button beside search before the city's dates finish loading. */
+  era?: { on: boolean; onToggle?(): void }
 }) {
   return (
     <motion.div className="toolbar" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}>
@@ -96,6 +96,7 @@ export function Toolbar({
         <button
           type="button"
           className={cls('tool tool-era glass', era.on && 'is-on')}
+          disabled={!era.onToggle}
           onClick={era.onToggle}
           aria-pressed={era.on}
           aria-label={era.on ? '回到现状线网' : '年代：按年份看线路开通'}
