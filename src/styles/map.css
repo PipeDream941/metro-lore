@@ -42,6 +42,11 @@
   overflow: visible;
   transform-origin: 0 0;
 }
+/* Keep the markers in their own coordinate system. Otherwise Chromium can skip the first
+   terminal badge moving back on screen until a second one enters the viewport. */
+.map > .map-markers {
+  transform: translate(0);
+}
 .map text {
   font-family: var(--font-sans);
   /* Keeps glyphs at their map size so zooming never re-lays out ~900 labels per frame. */

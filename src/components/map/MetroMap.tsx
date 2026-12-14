@@ -725,7 +725,7 @@ export const MetroMap = forwardRef<MetroMapHandle, Props>(function MetroMap(prop
           <Names scene={scene} lines={highlight} tongue={tongue} />
         </svg>
       ))}
-      <svg className={playing ? 'intro' : undefined} aria-hidden="true">
+      <svg className={playing ? 'map-markers intro' : 'map-markers'} aria-hidden="true">
         {/* Above the names, and out of their drawing: each step would have part of it made again. */}
         <g ref={tourRef}>
           <g ref={trainRef} className="train lc">
