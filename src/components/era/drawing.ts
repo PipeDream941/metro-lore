@@ -25,6 +25,8 @@ export interface Marks {
   floor: number
   /** How far off that size they may be while the camera moves, as a share of it. */
   slack: number
+  /** Their sizes are in percent of the drawing, 1% for each px on the map. See `carrier`. */
+  percent?: boolean
 }
 
 /** Whether what was drawn at zoom `drawn` still does at zoom `k` while the camera moves. */
@@ -39,11 +41,15 @@ export function isFine(drawn: number, k: number, { floor, slack }: Marks) {
 export const grow = (floor: number, k: number) => Math.max(1, floor / k)
 
 /**
- * Moves one drawing with the camera. The factor its marks grow by is set as --grow on this drawing
- * alone, and only when it is drawn again: each change has the style of everything below worked out
- * again, which for the whole view took a third of every frame.
+ * Moves one drawing with the camera. The factor its marks grow by is set on this drawing alone, and
+ * only when it is drawn again.
+ *
+ * Names get it as --grow, which has the style of everything below worked out again. For the tracks
+ * and stops of the whole city that took half of every frame on a flight far out. Those have their
+ * sizes in percent instead: the drawing, 100 px wide and high, is made larger, and the browser
+ * measures what is in it without a look at its style.
  */
-export function carrier(svg: SVGSVGElement, marks: Marks = { floor: 0, slack: 0 }) {
+export function carrier(svg: Pick<SVGSVGElement, 'style'>, marks: Marks = { floor: 0, slack: 0 }) {
   let drawn = 0
   let grown = 1
   return (v: View, resting: boolean) => {
@@ -55,6 +61,9 @@ export function carrier(svg: SVGSVGElement, marks: Marks = { floor: 0, slack: 0 
     if (!redraw) return
     drawn = v.k
     const g = grow(marks.floor, drawn)
-    if (g !== grown) svg.style.setProperty('--grow', String((grown = g)))
+    if (g === grown) return
+    grown = g
+    if (marks.percent) svg.style.width = svg.style.height = `${100 * g}px`
+    else svg.style.setProperty('--grow', String(g))
   }
 }

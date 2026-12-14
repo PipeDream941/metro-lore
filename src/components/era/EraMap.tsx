@@ -310,7 +310,7 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
     const ghost = ghostRef.current!
     const carry = [
       // 3% of a track two pixels wide can't be seen. Of a name it can: it would tremble.
-      carrier(networkRef.current!, { floor: era.lines.length > 1 ? CITY_MARKS : FLOOR_MARKS, slack: 0.03 }),
+      carrier(networkRef.current!, { floor: era.lines.length > 1 ? CITY_MARKS : FLOOR_MARKS, slack: 0.03, percent: true }),
       carrier(namesRef.current!),
       carrier(endsRef.current!, { floor: FLOOR_NAMES, slack: 0 }),
     ]
@@ -526,13 +526,13 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
           <Ghost model={model} era={era} />
         </g>
       </svg>
-      <svg ref={networkRef} className="era-carried" aria-hidden="true">
+      <svg ref={networkRef} className="era-carried era-network" aria-hidden="true">
           <g className="era-tracks">
             {era.stretches.map((s) => {
               const len = s.poly.length
               const dash = vars({ strokeDasharray: `${len} ${len + 40}`, strokeDashoffset: len })
               return (
-                <g key={s.id} className={state.fresh.includes(s) ? 'era-sec lc is-fresh' : 'era-sec lc'} data-line={s.lineId} style={vars({ '--c': s.color, '--lw': `${s.lw}px` })}>
+                <g key={s.id} className={state.fresh.includes(s) ? 'era-sec lc is-fresh' : 'era-sec lc'} data-line={s.lineId} style={vars({ '--c': s.color, '--lw': s.lw })}>
                   <g className="era-sec-body is-empty" data-body={s.id}>
                     <path className="era-glow" d={s.d} style={dash} />
                     <path className="era-casing" d={s.d} style={dash} />
@@ -554,12 +554,9 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
                   data-end={end || undefined}
                   data-fresh={state.freshStations.has(id) || undefined}
                   data-tip={tip?.id === id || undefined}
-                  transform={`translate(${c.x} ${c.y})`}
-                  style={vars({ '--c': opening.color })}
+                  style={vars({ '--c': opening.color, '--r': `${end ? R_END : R}%` })}
                 >
-                  <g className="era-st-pop">
-                    <circle r={end ? R_END : R} />
-                  </g>
+                  <circle cx={c.x} cy={c.y} />
                 </g>
               )
             })}
@@ -570,10 +567,10 @@ export const EraMap = forwardRef<EraMapHandle, Props>(function EraMap(props, ref
               return (
                 <g key={s.id} className="lc" style={vars({ '--c': s.color })}>
                   <g className="era-head" data-head={s.id}>
-                    <circle className="era-head-glow" r={13} />
-                    <circle className="era-head-body" r={5} />
+                    <circle className="era-head-glow" r="13%" />
+                    <circle className="era-head-body" r="5%" />
                   </g>
-                  <circle className="era-ripple" data-ripple={s.id} cx={tail.x} cy={tail.y} r={R_END + 2} />
+                  <circle className="era-ripple" data-ripple={s.id} cx={tail.x} cy={tail.y} r={`${R_END + 2}%`} />
                 </g>
               )
             })}

@@ -1,6 +1,6 @@
 /** Check how often the 年代 map is drawn again as it is zoomed, and that marks keep their size far out. */
 import { expect, it } from 'vitest'
-import { grow, isFine, type Marks } from './drawing'
+import { carrier, grow, isFine, type Marks } from './drawing'
 
 const zoom = (from: number, to: number, steps = 60) => Array.from({ length: steps + 1 }, (_, i) => from * (to / from) ** (i / steps))
 
@@ -50,4 +50,18 @@ it('carries any drawing along with a drag', () => {
     expect(isFine(k, k, marks)).toBe(true)
     expect(isFine(0, k, marks)).toBe(false)
   }
+})
+
+it('grows tracks and stops by the size of their drawing alone, which leaves the styles in it be', () => {
+  const set = new Map<string, string>()
+  const style = { setProperty: (name: string, value: string) => void set.set(name, value) } as unknown as CSSStyleDeclaration
+  const move = carrier({ style }, { ...tracks, percent: true })
+  move({ x: 0, y: 0, k: 0.19 }, false)
+  expect([style.width, style.height]).toEqual(['200px', '200px'])
+  // Within the slack nothing changes, until the map comes to rest.
+  move({ x: 0, y: 0, k: 0.186 }, false)
+  expect(style.width).toBe('200px')
+  move({ x: 0, y: 0, k: 0.76 }, true)
+  expect(style.width).toBe('100px')
+  expect(set.size).toBe(0)
 })
