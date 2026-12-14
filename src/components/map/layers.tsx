@@ -1,6 +1,6 @@
 /** The SVG of the map, one memoised layer for each kind of thing in scene.ts. */
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { memo, type CSSProperties, type ReactNode } from 'react'
+import { animate, AnimatePresence, usePresence, usePresenceData, useReducedMotion } from 'motion/react'
+import { Fragment, memo, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import type { DistrictOverlay } from '../../types/network'
 import type { Tongue } from './redraw'
 import type { OverviewLabel, Scene, SceneStation } from './scene'
@@ -35,42 +35,95 @@ const belongs = (group: string, lines: string[]) => group.split(' ').some((id) =
 /** Match a highlight to its source without copying paths, text or live station classes. */
 const groupId = (kind: string, lines: string) => `metro-${kind}-${lines.replaceAll(' ', '+')}`
 
+/** What a highlight shows: a set of lines, with no names, Chinese ones or both languages (see detailAt). */
+interface Lit {
+  lines: string
+  detail: number
+}
+
+const opacityOf = (el: Element) => Number(getComputedStyle(el).opacity)
+
 /** Crossfade whole sets, leaving the backing layer untouched. */
-function Highlight({ lines, children }: { lines: string[]; children: ReactNode }) {
-  const reduced = useReducedMotion()
+function Highlight({ lines, detail = 0, children }: { lines: string[]; detail?: number; children: ReactNode }) {
+  const lit: Lit = { lines: lines.join(' '), detail }
   return (
     <g className="map-highlight">
-      <AnimatePresence initial={false}>
-        <motion.g
-          key={lines.join(' ')}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reduced ? 0 : 0.36, ease: [0.22, 1, 0.36, 1] }}
-        >
+      <AnimatePresence custom={lit}>
+        <HighlightSet key={`${lit.lines}|${detail}`} {...lit}>
           {children}
-        </motion.g>
+        </HighlightSet>
       </AnimatePresence>
     </g>
   )
 }
 
-/** Keep the tracks, tour trail and stops in paint order within a single highlight. */
-export const Network = memo(function Network({ scene, lines, playing }: LayerProps & { playing: boolean }) {
+/**
+ * One set, painted over those it takes over from. Two sets of the same lines differ only in their
+ * names. Faded through each other the lines would dim halfway, so the one with fewer names is
+ * there in full throughout, and only the names that differ are seen to come or go.
+ */
+function HighlightSet({ lines, detail, children }: Lit & { children: ReactNode }) {
+  const ref = useRef<SVGGElement>(null)
+  const reduced = useReducedMotion()
+  const [present, remove] = usePresence()
+  const next = usePresenceData() as Lit
+  const seen = useRef(false)
+  const to = present || (next.lines === lines && next.detail > detail) ? 1 : 0
+  useLayoutEffect(() => {
+    const g = ref.current!
+    const below = g.previousElementSibling as SVGGElement | null
+    let from = 1
+    if (seen.current) from = opacityOf(g)
+    else if (below) from = below.dataset.lines === lines && Number(below.dataset.detail) > detail ? opacityOf(below) : 0
+    seen.current = true
+    const show = (opacity: number) => (g.style.opacity = String(opacity))
+    const end = () => {
+      show(to)
+      if (!present) remove()
+    }
+    // One replaced before it was ever seen has nothing to fade, and need not be drawn.
+    if (reduced || (from === to && (present || !to))) return end()
+    show(from)
+    // Faded by hand rather than by the browser, which makes a drawing that is new and already in
+    // an animation of its own at two sizes as the camera sets off, for twice the memory.
+    const fade = animate(from, to, { duration: present ? 0.36 : 0.24, ease: [0.22, 1, 0.36, 1], onUpdate: show, onComplete: end })
+    return () => fade.stop()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [present, to])
+  return (
+    <g ref={ref} data-lines={lines} data-detail={detail}>
+      {children}
+    </g>
+  )
+}
+
+/** The whole network, as it recedes under a spotlight. */
+export const Network = memo(function Network({ scene, playing }: { scene: Scene; playing: boolean }) {
+  return (
+    <g className="map-base">
+      <Lines scene={scene} playing={playing} />
+      <Links scene={scene} playing={playing} />
+      <Stations scene={scene} />
+    </g>
+  )
+})
+
+/**
+ * The lines in the spotlight, with their tour trail, stops and names in paint order. All of it is
+ * one drawing: tracks, names and each language apart, every one took as much memory as the whole map.
+ */
+export const Spotlight = memo(function Spotlight({ scene, lines, detail }: LayerProps & { detail: number }) {
+  const groups = lines && meeting(scene, lines)
   return (
     <>
-      <g className="map-base">
-        <Lines scene={scene} playing={playing} />
-        <Links scene={scene} playing={playing} />
-        <Stations scene={scene} />
-      </g>
-      {lines && (
-        <Highlight lines={lines}>
+      {lines && groups && (
+        <Highlight lines={lines} detail={detail}>
           {scene.lines.map((l) => lines.includes(l.id) && <use key={`track-${l.id}`} href={`#metro-track-${l.id}`} />)}
           {scene.through.map((t, i) => belongs(t.lines, lines) && <use key={t.key} href={`#metro-through-${i}`} />)}
           {scene.outOfGate.map((t, i) => belongs(t.lines, lines) && <use key={t.key} href={`#metro-transfer-${i}`} />)}
           <use href="#metro-trail" />
-          {meeting(scene, lines).map((group) => <use key={group} href={`#${groupId('stop', group)}`} />)}
+          {groups.map((group) => <use key={group} href={`#${groupId('stop', group)}`} />)}
+          {detail > 0 && groups.map((group) => <use key={`name-${group}`} href={`#${groupId(detail > 2 ? 'en' : 'cn', group)}`} />)}
         </Highlight>
       )}
       {/* Only these few stops need to sit above unrelated tracks. Fade each in its own small
@@ -90,22 +143,6 @@ function meeting(scene: Scene, lines: string[]) {
   for (const s of scene.stations) if (belongs(s.lines, lines)) groups.add(s.lines)
   return Array.from(groups)
 }
-
-/** The names along the lines, in one language. Each language is a drawing of its own: see redraw.ts. */
-export const Names = memo(function Names({ scene, lines, tongue }: LayerProps & { tongue: Tongue }) {
-  return (
-    <>
-      <g className="map-base">
-        <Labels scene={scene} tongue={tongue} />
-      </g>
-      {lines && (
-        <Highlight lines={lines}>
-          {meeting(scene, lines).map((group) => <use key={group} href={`#${groupId(tongue, group)}`} />)}
-        </Highlight>
-      )}
-    </>
-  )
-})
 
 /**
  * The lines' own pins are drawn again rather than referenced like the rest: each move of the
@@ -242,35 +279,34 @@ const Stations = memo(function Stations({ scene }: { scene: Scene }) {
   )
 })
 
-const Labels = memo(function Labels({ scene, tongue }: { scene: Scene; tongue: Tongue }) {
+/** The names along the lines: the Chinese ones, or both languages in one drawing. See redraw.ts. */
+export const Names = memo(function Names({ scene, tongue }: { scene: Scene; tongue: Tongue }) {
   return (
     <g className="labels">
-      {tongue === 'cn'
-        ? byLines('cn', scene.labels, (l) => (
-            <text
-              key={l.id}
-              className={cls('lb lb-cn', l.xfer && 'is-xfer', l.planned && 'is-planned', l.halo && 'has-halo')}
-              data-sid={l.id}
-              data-lines={l.lines}
-              x={l.p.tx}
-              y={l.p.cnY}
-              fontSize={l.fsCn}
-              textAnchor={l.p.anchor}
-            >
-              {l.cn}
+      {byLines(tongue, scene.labels, (l) => (
+        <Fragment key={l.id}>
+          <text
+            className={cls('lb lb-cn', l.xfer && 'is-xfer', l.planned && 'is-planned', l.halo && 'has-halo')}
+            data-sid={l.id}
+            data-lines={l.lines}
+            x={l.p.tx}
+            y={l.p.cnY}
+            fontSize={l.fsCn}
+            textAnchor={l.p.anchor}
+          >
+            {l.cn}
+          </text>
+          {tongue === 'en' && l.en.length > 0 && (
+            <text className={cls('lb lb-en', l.halo && 'has-halo')} data-sid={l.id} data-lines={l.lines} fontSize={l.fsEn} textAnchor={l.p.anchor}>
+              {l.en.map((t, i) => (
+                <tspan key={i} x={l.p.tx} y={l.p.enY[i]}>
+                  {t}
+                </tspan>
+              ))}
             </text>
-          ))
-        : byLines('en', scene.labels, (l) =>
-            l.en.length ? (
-              <text key={l.id} className={cls('lb lb-en', l.halo && 'has-halo')} data-sid={l.id} data-lines={l.lines} fontSize={l.fsEn} textAnchor={l.p.anchor}>
-                {l.en.map((t, i) => (
-                  <tspan key={i} x={l.p.tx} y={l.p.enY[i]}>
-                    {t}
-                  </tspan>
-                ))}
-              </text>
-            ) : null,
           )}
+        </Fragment>
+      ))}
     </g>
   )
 })

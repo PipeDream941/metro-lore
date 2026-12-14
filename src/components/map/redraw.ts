@@ -39,6 +39,13 @@ const ENGLISH_FADE_LIMIT = LOD_ENGLISH * Math.SQRT2
 const SMALLER_NAMES = 3
 const SMALLER_CLOSE = 2
 const CLOSE = 3
+/** Screens of up to this many device pixels have room for the above. */
+const ROOMY = 8.5e6
+/**
+ * A larger one takes more memory for each screen of a drawing, out of the same sum. There drawings
+ * may be zoomed out less far, by this factor, so that they take the same number of pixels.
+ */
+export const tightness = (pixels: number) => Math.min(1, Math.sqrt(ROOMY / pixels))
 /** A map at rest has names this far beyond the screen, px. */
 const REACH = 500
 /** Names have to be there before they come this close to the screen, px. */
@@ -56,7 +63,7 @@ const OVERDUE = 2.5
 export const detailAt = (k: number, end = k) => (k < LOD_LABELS ? 0 : Math.min(k, end) < LOD_ENGLISH ? 2 : 3)
 
 /** Whether the names of a language show at zoom `k`, on a flight that will `end` at another. */
-export const shows = (tongue: Tongue, k: number, end = k) => detailAt(k, end) >= (tongue === 'cn' ? 2 : 3)
+export const shows = (tongue: Tongue, k: number, end = k) => detailAt(k, end) === (tongue === 'cn' ? 2 : 3)
 
 /**
  * Has drawings that are due give way to coarser ones one at a time. Asked for each with the zoom
@@ -66,7 +73,11 @@ export function inTurn() {
   let last = -Infinity
   return (drawn: number, k: number, now: number) => {
     // Zooming in, the drawing given up is the small one, and the blur should not last.
-    if (drawn <= k) return true
+    if (drawn <= k) {
+      // Names that take over on the way out are new, and the others wait for them.
+      if (!drawn) last = now
+      return true
+    }
     // Even an overdue layer must leave the current update to the one already drawing.
     if (now === last || (now < last + TURN && drawn <= k * OVERDUE)) return false
     last = now
@@ -89,13 +100,13 @@ function lasts(drawn: number, k: number, end: number, most: number) {
 }
 
 /** Whether lines and stops drawn at zoom `drawn` still do at zoom `k`. Close up, a map at rest is drawn to size. */
-export function isFine(drawn: number, k: number, resting = false) {
+export function isFine(drawn: number, k: number, resting = false, tight = 1) {
   if (!detailAt(k) !== !detailAt(drawn)) return false
-  return !detailAt(k) || (resting ? k === drawn : lasts(drawn, k, LOD_LABELS, SMALLER))
+  return !detailAt(k) || (resting ? k === drawn : lasts(drawn, k, LOD_LABELS, SMALLER * tight))
 }
 
 /** The same for the names of one language, of which `drawn` is 0 before the first drawing. Never again just to fade out. */
-export function namesAreFine(tongue: Tongue, drawn: number, k: number, resting = false) {
+export function namesAreFine(tongue: Tongue, drawn: number, k: number, resting = false, tight = 1) {
   const from = SHOWN_FROM[tongue]
   if (k < from) return true
   if (resting) return k === drawn
@@ -105,7 +116,7 @@ export function namesAreFine(tongue: Tongue, drawn: number, k: number, resting =
     const next = Math.min(ENGLISH_FADE_LIMIT, Math.sqrt(drawn * from))
     return k > next && k <= drawn * LARGER
   }
-  return lasts(drawn, k, from, drawn > CLOSE ? SMALLER_CLOSE : SMALLER_NAMES)
+  return lasts(drawn, k, from, (drawn > CLOSE ? SMALLER_CLOSE : SMALLER_NAMES) * tight)
 }
 
 /** The part of the map on screen, and `pad` px beyond it. */

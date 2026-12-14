@@ -19,8 +19,7 @@ for (const css of ['.map', '.map-network', '.map-names.is-cn', '.map-names.is-en
 }
 await expect('gestures are taken beside the drawing', { by: '.map-surface' }, { by: around.join() })
 
-// The first pin can have the right screen coordinates yet be missing from Chromium's painting.
-// Keep its containing SVG on an independent, unscaled transform as the map passes beneath it.
+// A badge can have the correct screen coordinates while Chromium omits it from the drawing.
 await expect('pins keep their own unscaled transform', { separate: true }, await page.evaluate(() => {
   const transform = getComputedStyle(document.querySelector('.bdg').ownerSVGElement).transform
   return { separate: transform !== 'none' && new DOMMatrixReadOnly(transform).isIdentity }
